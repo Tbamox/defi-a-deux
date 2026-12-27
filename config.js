@@ -1,4 +1,4 @@
 window.DEFI_CONFIG = {
   url: "https://hfuulpmchinauzejwcfa.supabase.co",
-  key: "COLLEZ_LA_CLE_ICI"
+  key: "sb_publishable_QZH8DFAWYM7P5zsrpzn_Kw_azIoxjOb"
 };
