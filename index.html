@@ -436,6 +436,13 @@ html nav a{font-size:10.5px;padding-left:1px;padding-right:1px;letter-spacing:0}
 #sysq{position:fixed;z-index:30;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));width:min(420px,calc(100% - 24px));max-height:70vh;overflow:auto;box-sizing:border-box;padding:14px;background:#081733;color:#e8f4ff;border:2px solid #46b4ff;border-radius:6px;box-shadow:0 0 28px -4px #46b4ff;text-align:center}
 #sysq p{margin:0 0 6px}#sysq .sys{letter-spacing:.2em;color:#7fd4ff;font-size:12px}
 #sysq ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px;text-align:left}
+.top h1{display:flex;align-items:center;gap:10px}.top h1 span{min-width:0}
+.eveil{--e1:#6ff4ff;--e2:#2a7bff;width:52px;height:52px;flex:none;overflow:visible;filter:drop-shadow(0 0 7px var(--e2))}
+.eveil[data-t="violet"]{--e1:#d3b0ff;--e2:#8a4dff}
+.eveil[data-t="or"]{--e1:#ffd45e;--e2:#ff3b4e}
+@media (prefers-reduced-motion:no-preference){.eveil .etin{animation:eveil 3.2s ease-in-out infinite}}
+@keyframes eveil{50%{opacity:.62}}
+@media (max-width:480px){.top h1{font-size:23px;gap:8px}.eveil{width:44px;height:44px}}
 #sysq li{border-left:2px solid #46b4ff;padding-left:8px}#sysq small{display:block;color:#a9c6e8}
 @media (max-width:560px){html body nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-radius:16px}html body nav a{font-size:11px}}
 </style>
@@ -446,12 +453,15 @@ html nav a{font-size:10.5px;padding-left:1px;padding-right:1px;letter-spacing:0}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Épreuves d'Éveil">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="icon" href="icon-192.png">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 </head>
 <body>
 
 <div class="wrap">
-  <div class="top"><div><h1>Épreuves d'Éveil</h1><p class="mute" id="sub"></p></div><button class="acct" id="acct" type="button">Se connecter</button></div>
+  <div class="top"><div><h1><svg class="eveil" id="eveil" data-t="cyan" viewBox="62 62 388 388" role="img" aria-label="Emblème d'éveil"><defs><linearGradient id="ev-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--e1)"/><stop offset="1" style="stop-color:var(--e2)"/></linearGradient>
+<radialGradient id="ev-p" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#173a7a"/><stop offset=".55" stop-color="#0d2150"/><stop offset="1" stop-color="#081230"/></radialGradient></defs><g><polygon points="232,78 280,78 434,232 434,280 280,434 232,434 78,280 78,232" fill="url(#ev-p)" stroke="url(#ev-g)" stroke-width="22" stroke-linejoin="bevel"/></g>
+<polygon points="240,118 272,118 394,240 394,272 272,394 240,394 118,272 118,240" fill="none" stroke="url(#ev-g)" stroke-width="8.8" opacity=".55"/><path d="M372 108l32 32M140 108l-32 32M404 372l-32 32M108 372l32 32" fill="none" stroke="url(#ev-g)" stroke-width="14.3" stroke-linecap="square"/><g class="etin"><polygon points="286.6,151.6 202,274 248.8,274 225.4,360.4 310,238 263.2,238" style="fill:#eafdff;stroke:var(--e1)" stroke-width="9.9" stroke-linejoin="miter"/><path d="M322 292L327.3 308.7L344 314L327.3 319.3L322 336L316.7 319.3L300 314L316.7 308.7ZM194 183L197.6 194.4L209 198L197.6 201.6L194 213L190.4 201.6L179 198L190.4 194.4Z" style="fill:var(--e1)"/></g></svg><span>Épreuves d'Éveil</span></h1><p class="mute" id="sub"></p></div><button class="acct" id="acct" type="button">Se connecter</button></div>
   <nav id="nav" aria-label="Sections">
     <a href="#jour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Jour</a><a href="#quetes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg>Quêtes</a><a href="#stats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>Stats</a><a href="#programme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Programme</a><a href="#suivi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V5M16 19v-6M3 20h18"/></svg>Suivi</a><a href="#journal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Journal</a><a href="#mois"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Mois</a><a href="#regles"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Règles</a>
   </nav>
@@ -1627,6 +1637,8 @@ function render(){
   if(keep&&$("imp")) $("imp").value=keep;
   if(r==="suivi") bindChart();
   clearTimeout(qT); qT=setTimeout(majQuetes,0);
+  const ev=document.getElementById("eveil");
+  if(ev){const j=typeof lien!=="undefined"&&lien?lien.player:moi(),rg=S.players[j]?rangJ(stats(j).days):"E";ev.dataset.t=rg==="S"||rg==="Nation"?"or":rg==="A"||rg==="B"?"violet":"cyan";ev.setAttribute("aria-label","Emblème d'éveil, rang "+rg);}
 }
 
 function doImport(text){
