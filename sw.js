@@ -1,6 +1,6 @@
 /* Fichiers de l'application : réseau d'abord (mises à jour immédiates), cache si hors ligne.
    Les échanges avec Supabase ne passent jamais par ce cache. */
-const CACHE="defi-app-2";
+const CACHE="defi-app-6";
 const FICHIERS=["./","config.js","supabase.js","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 const POLICES=["fonts.googleapis.com","fonts.gstatic.com"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FICHIERS.map(u=>new Request(u,{cache:"reload"})))).then(()=>self.skipWaiting())));

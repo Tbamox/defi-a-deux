@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>:root{color-scheme:light}body{margin:0}[hidden]{display:none!important}</style>
-<title>Défi à deux</title>
-<meta name="claude:search" content="Suivi d'un défi sportif à deux au poids du corps : pompes, squats, gainage en rotation. On valide sa séance en un tap, avec jokers, report avec malus, pause santé, gage, calendrier et résumé à copier.">
+<title>Épreuves d'Éveil</title>
+<meta name="claude:search" content="Épreuves d'Éveil : suivi d'un challenge sportif en guilde au poids du corps : pompes, squats, gainage en rotation. On valide sa séance en un tap, avec jokers, report avec malus, pause santé, gage, calendrier et résumé à copier.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Exo+2:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
@@ -22,6 +22,7 @@ html.app body{padding-top:env(safe-area-inset-top,0px);overscroll-behavior-y:con
 html.app .wrap{padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 html.app nav{position:fixed;z-index:5;left:max(8px,env(safe-area-inset-left,0px));right:max(8px,env(safe-area-inset-right,0px));bottom:max(8px,env(safe-area-inset-bottom,0px));max-width:664px;margin:0 auto}
 html.app nav a{min-height:48px}
+@media (max-width:560px){html.app .wrap{padding-bottom:calc(132px + env(safe-area-inset-bottom,0px))}html.app body nav a{min-height:44px;padding-block:3px}}
 html.app .toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
 .code{font:700 30px/1.1 var(--disp);letter-spacing:.14em;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;user-select:all}
 form{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
@@ -385,29 +386,81 @@ button.chrono-jour{background:none;border:0;width:100%}
 .paliers li{border:1px solid var(--line);padding:7px 8px;border-radius:4px}
 .paliers li[aria-current]{border-color:var(--rouge);box-shadow:0 0 10px -3px var(--rouge)}
 .paliers b{display:block;font-weight:600}.paliers small{color:var(--mute)}
+.pdp{width:40px;height:40px;border-radius:50%;object-fit:cover;display:grid;place-items:center;flex:none;border:2px solid var(--c,#46b4ff);font:700 19px var(--disp);color:var(--ink);background:var(--soft)}
+.pdp.g{width:84px;height:84px;font-size:38px;box-shadow:0 0 20px -4px var(--c)}
+.fiche .tete{display:flex;gap:14px;align-items:center;margin:4px 0;text-align:left}
+.fiche .tete>div{min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}
+.fiche .tete b{font:700 26px/1.1 var(--disp)}
+.fiche .tete small,.fiche .tete em{color:var(--mute)}
+.classement,.log{list-style:none;padding:0;margin:0}
+.classement{display:grid;gap:8px}
+.classement.duo,.classement.grille{grid-template-columns:repeat(2,minmax(0,1fr))}
+.classement button{display:flex;align-items:center;gap:8px;width:100%;height:100%;text-align:left;padding:8px}
+.classement button>span:last-child{display:grid;min-width:0;overflow-wrap:anywhere}
+.classement small,.podium small,.nivs small{color:var(--mute);font-weight:500;font-size:12px}
+.classement.duo button,.classement.grille button{flex-direction:column;text-align:center}
+.classement button[aria-pressed="true"],.nivs button[aria-pressed="true"]{border-color:#46b4ff;box-shadow:0 0 14px -3px #46b4ff}
+.podium{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.podium button{display:grid;justify-items:center;gap:3px;padding:8px 4px;overflow-wrap:anywhere;min-width:0}
+.histo{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.histo span{display:grid;justify-items:center;font-size:12px}
+.histo small{color:var(--mute);font-size:10px}
+.nivs{display:grid;gap:8px}
+.nivs button{display:grid;gap:1px;text-align:left;padding:10px}
+.edit{font-size:13px;justify-self:center;display:block;margin:0 auto}
+.pgrid.solo{grid-template-columns:46px minmax(0,1fr) 72px}
+.fiche dl>div{display:grid;gap:0;align-content:start}
+html nav a{font-size:10.5px;padding-left:1px;padding-right:1px;letter-spacing:0}
+.emblemes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.emblemes button{display:grid;justify-items:center;gap:2px;padding:8px}
+.emblemes svg{width:28px;height:28px}
+.emblemes button[aria-pressed="true"]{border-color:#46b4ff;box-shadow:0 0 14px -3px #46b4ff}
+.pdp svg{width:58%;height:58%;color:var(--c,#46b4ff)}
+.auras button:disabled{opacity:.45}
+.puces{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-start}
+.puces span{border:1px solid var(--line);border-radius:4px;padding:2px 8px;font-size:12px}
+.quete{border:1px solid var(--line);border-radius:6px;padding:10px;margin-top:10px;display:grid;gap:6px;text-align:left}
+.quete .qt{display:flex;justify-content:space-between;gap:8px;align-items:start}
+.quete h3{margin:0;font:700 17px/1.2 var(--disp);min-width:0}
+.quete p{margin:0}
+.quete .etat{font-size:12px;font-weight:700;white-space:nowrap}
+.quete.ok{border-color:#2ee59d;box-shadow:0 0 14px -6px #2ee59d}.quete.ok .etat{color:#2ee59d}
+.quete.cours{border-color:#46b4ff}.quete.cours .etat{color:#7fd4ff}
+.quete.non h3,.quete.non .etat{color:var(--mute)}
+.qf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:8px}
+.qf.qs{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+.qf button{display:grid;align-content:center;justify-items:center;padding:8px 4px;font-size:13px;line-height:1.2;min-width:0}
+.qf small{font-size:11px;color:var(--mute)}
+.qf button[aria-pressed="true"]{border-color:#46b4ff;box-shadow:0 0 14px -3px #46b4ff,inset 0 0 14px -8px #46b4ff}
+.qg{margin:16px 0 2px;font:700 18px/1.2 var(--disp);text-align:left}
+#sysq{position:fixed;z-index:30;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top,0px));width:min(420px,calc(100% - 24px));max-height:70vh;overflow:auto;box-sizing:border-box;padding:14px;background:#081733;color:#e8f4ff;border:2px solid #46b4ff;border-radius:6px;box-shadow:0 0 28px -4px #46b4ff;text-align:center}
+#sysq p{margin:0 0 6px}#sysq .sys{letter-spacing:.2em;color:#7fd4ff;font-size:12px}
+#sysq ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px;text-align:left}
+#sysq li{border-left:2px solid #46b4ff;padding-left:8px}#sysq small{display:block;color:#a9c6e8}
+@media (max-width:560px){html body nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-radius:16px}html body nav a{font-size:11px}}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111a2b" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111a2b" media="(prefers-color-scheme: dark)">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Défi à deux">
+<meta name="apple-mobile-web-app-title" content="Épreuves d'Éveil">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 </head>
 <body>
 
 <div class="wrap">
-  <div class="top"><div><h1>Défi à deux</h1><p class="mute" id="sub"></p></div><button class="acct" id="acct" type="button">Se connecter</button></div>
+  <div class="top"><div><h1>Épreuves d'Éveil</h1><p class="mute" id="sub"></p></div><button class="acct" id="acct" type="button">Se connecter</button></div>
   <nav id="nav" aria-label="Sections">
-    <a href="#jour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Jour</a><a href="#programme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Programme</a><a href="#suivi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V5M16 19v-6M3 20h18"/></svg>Suivi</a><a href="#journal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Journal</a><a href="#mois"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Mois</a><a href="#regles"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Règles</a>
+    <a href="#jour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Jour</a><a href="#quetes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg>Quêtes</a><a href="#stats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>Stats</a><a href="#programme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Programme</a><a href="#suivi"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V11M10 19V5M16 19v-6M3 20h18"/></svg>Suivi</a><a href="#journal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Journal</a><a href="#mois"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Mois</a><a href="#regles"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Règles</a>
   </nav>
   <div id="storewarn" class="note bad" hidden>La sauvegarde automatique est indisponible sur cet appareil. Téléchargez une sauvegarde avant de fermer la page.</div>
   <main id="view"></main>
 </div>
 <div id="gate" class="gate" hidden role="dialog" aria-modal="true" aria-labelledby="gt"><form class="win" id="gform" tabindex="-1">
   <div class="ntitle"><span aria-hidden="true"></span><h2 id="gt">Notification</h2></div>
-  <p class="msg">Le Système vous a assigné un défi à deux.<br><b>Voulez-vous accepter ?</b></p>
+  <p class="msg">Le Système vous a assigné les Épreuves d'Éveil.<br><b>Voulez-vous accepter ?</b></p>
   <p class="rouge" id="grouge"></p>
   <div id="gbody" style="display:grid;gap:10px"></div><p id="gerr" role="alert"></p>
   <div class="grid2 gbtns"><button class="cta" id="gyes">Accepter</button><button type="button" id="gno">Refuser</button></div>
@@ -421,7 +474,20 @@ button.chrono-jour{background:none;border:0;width:100%}
 /* valeurs lues dans config.js */
 const SUPABASE_URL=window.DEFI_CONFIG?.url||"";
 const SUPABASE_KEY=window.DEFI_CONFIG?.key||"";
-const KEY="defi-a-deux-v1", PL=["A","B"], EXS=["p","s","g"];
+const KEY="defi-a-deux-v1", EXS=["p","s","g"];
+let PL=["A","B"];
+const ID=/^[A-Z]$/, idsDe=o=>[...new Set(["A","B",...Object.keys(o||{}).filter(k=>ID.test(k))])].sort();
+function majPL(){PL=idsDe(S.players);}
+const coul=p=>p==="A"?"var(--a)":p==="B"?"var(--b)":`hsl(${(PL.indexOf(p)*67+10)%360} 75% 60%)`;
+const PDP=/^data:image\/jpeg;base64,[A-Za-z0-9+\/=]{10,24000}$/;
+/* niveau : [nom, repère, multiplicateur quête du jour, multiplicateur raid], visible par la guilde */
+const NIVEAUX={debutant:["Débutant","Jamais de sport ou presque",.5,.75],intermediaire:["Intermédiaire","Sport de temps en temps",.75,1],sportif:["Sportif","Régulièrement, club, etc.",1,1.25]};
+const niveauDe=p=>NIVEAUX[S.players[p]?.niv]?S.players[p].niv:"";
+const multQ=p=>niveauDe(p)?NIVEAUX[niveauDe(p)][2]:1, multM=p=>niveauDe(p)?NIVEAUX[niveauDe(p)][3]:1;
+/* raid mensuel : [nom, unité, points par unité] */
+const RK={course:["Course à pied","km",1],velo:["Vélo","km",1/6],natation:["Natation","km",3.5],corde:["Corde à sauter","tours",.0012]};
+const RANGS12=["Nation","Nation","S","S","A","A","B","B","C","C","D","E"];
+const r1=x=>Math.round(x*100)/100, pct=(f,t)=>t>0?Math.min(100,Math.round(100*f/t)):100;
 const EX={p:{n:"Pompes",u:"reps"},s:{n:"Squats",u:"reps"},g:{n:"Gainage",u:"s"}};
 const VARS={classique:"Classique",surelevee:"Surélevée",genoux:"Genoux"};
 const JPER={mois:"par mois",trimestre:"par trimestre",defi:"sur tout le défi"};
@@ -430,22 +496,62 @@ const EVD={anomalie:"Double enjeu : valider la séance du jour rapporte 2 boucli
 const EVS={miroir:"Miroir",tempo:"Tempo",rattrapage:"Rattrapage",pausebas:"Pause en bas",duel:"Duel 1 min",coop:"Co-op",roulette:"Roulette",video:"Vidéo",anomalie:"Anomalie"};
 const TYPES=Object.keys(EVS);
 const RANG={anomalie:"Nation",roulette:"S",duel:"A",coop:"A",miroir:"B",tempo:"C",pausebas:"C",rattrapage:"D",video:"E",aucun:"E"};
-const AURAS={cyan:["Cyan","#1fb6f0"],violet:["Violet","#9a6bff"],ambre:["Ambre","#e58e12"],emeraude:["Émeraude","#12b981"]};
-const TITRES=[["eveil","Éveillé des Courbatures","Départ",()=>true],["pec","Apprenti du Pectoral","500 pompes",x=>x.tot.p>=500],["planche","Gardien de la Planche","30 min de gainage",x=>x.tot.g>=1800],["monarque","Monarque des Pompes","1 500 pompes",x=>x.tot.p>=1500],["iso","Souverain de l'Isométrie","90 min de gainage",x=>x.tot.g>=5400]];
-const CLASSES=[["aucune","Sans classe","",()=>true],["quadri","Chasseur de Quadriceps","15 j validés",x=>x.days>=15],["necro","Nécromancien des Repères","60 j validés",x=>x.days>=60],["acier","Monarque de l'Acier","180 j validés ou fin de saison",(x,p)=>x.days>=180||!!(C().end&&today()>C().end&&!S.players[p].forfeit)]];
+const AURAS={cyan:["Cyan","#1fb6f0"],violet:["Violet","#9a6bff"],ambre:["Ambre","#e58e12"],emeraude:["Émeraude","#12b981"],monarque:["Monarque","#ff4d6d"]};
+/* CATALOGUE DES QUÊTES : une ligne par quête. Pour ajouter un palier, ajoutez une ligne avec un id neuf.
+   Ne renommez jamais un id existant : les titres équipés et les déblocages enregistrés s'y rattachent.
+   mesure : jours (jours réussis) · p, s, g (volume cumulé, g en secondes) · filet, tot, raid (bonus) */
+const QUESTS_CATALOG=[
+ {id:"j1",cat:"jours",mesure:"jours",but:1,nom:"J1 — Premiers pas",titre:"Éveillé des Courbatures",rang:"E",xp:20},
+ {id:"j7",cat:"jours",mesure:"jours",but:7,nom:"J7 — Semaine bouclée",titre:"Sprinter de la Première Semaine",xp:50,badge:"7J"},
+ {id:"j15",cat:"jours",mesure:"jours",but:15,nom:"J15 — Cap des deux semaines",titre:"Chasseur de Quadriceps",rang:"D",xp:100},
+ {id:"j30",cat:"jours",mesure:"jours",but:30,nom:"J30 — Mois fondateur",titre:"Gardien de la Planche",rang:"C",xp:150},
+ {id:"j60",cat:"jours",mesure:"jours",but:60,nom:"J60 — Double palier",titre:"Nécromancien des Repères",rang:"B",xp:250},
+ {id:"j90",cat:"jours",mesure:"jours",but:90,nom:"J90 — Trimestre du Système",titre:"Monarque des Pompes",rang:"A",xp:350},
+ {id:"j120",cat:"jours",mesure:"jours",but:120,nom:"J120 — Maîtrise continue",titre:"Souverain de l'Isométrie",rang:"S",xp:500},
+ {id:"j180",cat:"jours",mesure:"jours",but:180,nom:"J180 — Sommet de la Guilde",titre:"Monarque de l'Acier",rang:"Nation",xp:750,aura:"monarque"},
+ {id:"p250",cat:"volume",mesure:"p",but:250,titre:"Apprenti du Pectoral",xp:60},
+ {id:"p1000",cat:"volume",mesure:"p",but:1000,titre:"Forgeron de la Poussée",xp:180},
+ {id:"p3000",cat:"volume",mesure:"p",but:3000,titre:"Écho du Développé",xp:400},
+ {id:"s500",cat:"volume",mesure:"s",but:500,titre:"Marcheur des Profondeurs",xp:70},
+ {id:"s2000",cat:"volume",mesure:"s",but:2000,titre:"Sentinelle des Cuisses",xp:200},
+ {id:"s5000",cat:"volume",mesure:"s",but:5000,titre:"Titan des Fentes",xp:450},
+ {id:"g1800",cat:"volume",mesure:"g",but:1800,titre:"Mur de Brume",xp:70},
+ {id:"g7200",cat:"volume",mesure:"g",but:7200,titre:"Pilier du Néant",xp:220},
+ {id:"g18000",cat:"volume",mesure:"g",but:18000,titre:"Bastion Immobile",xp:500},
+ {id:"filet",cat:"bonus",mesure:"filet",but:7,nom:"Sans filet",consigne:"Réussir 7 jours d'affilée sans utiliser de joker",titre:"Sans Trembler",xp:120},
+ {id:"tot",cat:"bonus",mesure:"tot",but:5,nom:"Réveil du Système",consigne:"Valider 5 fois sa quête du jour avant 20 h",xp:80,badge:"Avant-Garde"},
+ {id:"raid",cat:"bonus",mesure:"raid",but:1,nom:"Survie au Raid",consigne:"Boucler le palier d'un mois du Raid dans le mois, sans prolongation",titre:"Briseur de Compteur",xp:200}
+];
+const nomQ=q=>q.nom||q.titre;
+const RANGS_J=[["E",0],...QUESTS_CATALOG.filter(q=>q.cat==="jours"&&q.rang&&q.rang!=="E").map(q=>[q.rang,q.but])];
+const rangJ=j=>RANGS_J.filter(x=>j>=x[1]).pop()[0];
+/* rang affiché : celui choisi dans le profil s'il est débloqué, sinon le plus haut */
+const rangAff=(p,x)=>{const c=S.players[p].profil.c;return RANGS_J.some(y=>y[0]===c&&x.days>=y[1])?c:rangJ(x.days);};
+const faitQ=(q,p,x)=>q.mesure==="jours"?x.days:q.mesure==="filet"?suite(p):q.mesure==="tot"?tot20(p):q.mesure==="raid"?raidsFinis(p):x.tot[q.mesure];
+/* acquise : objectif atteint, ou déblocage enregistré avant qu'un palier ne soit relevé */
+const acquise=(q,p,x)=>{const f=faitQ(q,p,x),m=S.players[p].q?.[q.id];return f>=q.but||!!m&&m.but<q.but&&f>=m.but;};
+const xpQuetes=(p,x,sansBonus)=>QUESTS_CATALOG.reduce((n,q)=>n+(!(sansBonus&&q.cat==="bonus")&&acquise(q,p,x)?q.xp:0),0);
+const titresDe=(p,x)=>QUESTS_CATALOG.filter(q=>q.titre&&acquise(q,p,x));
+const titreDe=(p,x)=>{const l=titresDe(p,x),t=S.players[p].profil.t,q=l.find(y=>y.id===t)||l.filter(y=>y.cat==="jours").pop()||l.slice(-1)[0];return q?q.titre:"Aspirant";};
+const badgesDe=(p,x)=>QUESTS_CATALOG.filter(q=>q.badge&&acquise(q,p,x)).map(q=>q.badge);
+const gainsQ=q=>[...(q.titre?["Titre « "+q.titre+" »"]:[]),...(q.rang?["Rang "+q.rang]:[]),"+"+q.xp+" XP",...(q.badge?["★ Badge "+q.badge]:[]),...(q.aura?["Aura Monarque exclusive"]:[])];
+/* emblèmes dessinés pour l'application, à défaut de photo */
+const EMBLEMES={dague:["Dague","M12 2l3 9-3 3-3-3zM7 14h10M12 14v6M10 21h4"],couronne:["Couronne","M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"],eclair:["Éclair","M13 2L5 14h6l-1 8 9-13h-6z"],flamme:["Flamme","M12 3c1 5 6 6 6 11a6 6 0 1 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-3 2-5 1-9z"],bouclier:["Bouclier","M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"],oeil:["Œil","M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z"]};
+const glyphe=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EMBLEMES[k][1]}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+/* mesures des quêtes bonus */
+function suite(p){ /* plus longue suite de jours réussis sans joker ; pause et trêve ne la coupent pas */
+  let n=0,max=0;
+  for(let d=C().start;d<=lastDay();d=add(d,1)){
+    const e=entry(p,d);
+    if(e&&success(e)) max=Math.max(max,++n);
+    else if(paused(p,d)||inTruce(d)||d<S.players[p].depuis) continue;
+    else if(e?e.st==="joker"||e.rs?.st==="joker"||(!e.rs&&today()>deadline(e)):d<today()) n=0;
+  }
+  return max;
+}
+const tot20=p=>entriesOf(p).filter(e=>e.st==="valid"&&e.tot).length;
+const raidsFinis=p=>Array.from({length:12},(_,i)=>i).filter(i=>moisCle(i)<=today().slice(0,7)&&objectif(p,i)>0&&raidMois(p,i)>=objectif(p,i)).length;
 const REACTIONS=["Respect","Chambre","Courage"];
-const PALIERS=[{n:"Rang Nation",j:"Mois 1",r:"Nation",km:40,velo:240,b:"4 000 tours de corde",o:["40 km de course à pied","240 km à vélo"]},
- {n:"Rang Nation",j:"Mois 2",r:"Nation",km:37,velo:222,b:"3 500 tours de corde",o:["37 km de course à pied","222 km à vélo"]},
- {n:"Rang S",j:"Mois 3",r:"S",km:34,velo:204,b:"3 100 tours + 5 douches froides de 60 s",o:["34 km de course à pied","204 km à vélo"]},
- {n:"Rang S",j:"Mois 4",r:"S",km:31,velo:186,b:"2 700 tours + 1 sortie sans écran ni musique",o:["31 km de course à pied","186 km à vélo"]},
- {n:"Rang A",j:"Mois 5",r:"A",km:28,velo:168,b:"2 300 tours + côtes ou sprint léger",o:["28 km de course à pied","168 km à vélo"]},
- {n:"Rang A",j:"Mois 6",r:"A",km:25,velo:150,b:"2 000 tours + 20 min de mobilité et d'étirements",o:["25 km de course à pied","150 km à vélo"]},
- {n:"Rang B",j:"Mois 7",r:"B",km:22,velo:132,b:"1 700 tours + une sortie à l'aube ou au crépuscule",o:["22 km de course à pied","132 km à vélo"]},
- {n:"Rang B",j:"Mois 8",r:"B",km:19,velo:114,b:"1 400 tours ou 15 min de gainage cumulé",o:["19 km de course à pied","114 km à vélo"]},
- {n:"Rang C",j:"Mois 9",r:"C",km:16,velo:96,b:"1 100 tours + un nouveau parcours",o:["16 km de course à pied","96 km à vélo"]},
- {n:"Rang C",j:"Mois 10",r:"C",km:13,velo:78,b:"850 tours + 3 min de chaise cumulées",o:["13 km de course à pied","78 km à vélo"]},
- {n:"Rang D",j:"Mois 11",r:"D",km:10,velo:60,b:"600 tours + 10 min d'étirements",o:["10 km de course à pied","60 km à vélo"]},
- {n:"Rang E",j:"Mois 12",r:"E",km:7,velo:42,b:"400 tours, épilogue final",o:["7 km de course à pied","42 km à vélo"]}];
 const MICRO=["Chaise contre le mur : 3 × 30 s, 30 s de repos","Marche genoux hauts : 2 min, sans saut","Équilibre sur une jambe : 3 × 30 s par jambe","Montées sur la pointe des pieds : 2 min, lentement","Cercles de bras et d'épaules : 2 min, amplitude confortable","Gainage latéral sur les genoux : 3 × 20 s par côté","Pont fessier : 2 min, en montant sans forcer le bas du dos","Boxe dans le vide : 2 min, coudes jamais verrouillés"];
 const CHALLENGES=["Circuit 3 min : 30 s squats, 30 s pompes surélevées, 30 s marche sur place, 2 tours","Chaise contre le mur : 3 × 20 s, 30 s de repos","10 squats très lents (3 s à la descente)","3 min de marche genoux hauts, sans saut","2 × 8 pompes surélevées lentes"];
 const STL={valid:"Validé",report:"Reporté",joker:"Joker",pause:"Pause santé",abandon:"Abandon",miss:"Non saisi",todo:"À faire",treve:"Trêve"};
@@ -456,30 +562,37 @@ function defaults(){return{v:1,rev:3,epoch:0,su:0,settings:{
   base:{A:{p:10,s:2,g:30},B:{p:10,s:2,g:30}},step:{p:1,s:1,g:1},palier:{p:3,s:3,g:3},
   pRate:1,sMode:"jour",sRatio:1.5,sRate:2,gRate:3,gBloc:60,rBloc:20,ckpt:30,jokers:2,jokerPer:"mois",malus:10,budget:15,event:"miroir",week:3,
   soft:70,softN:3},
-  reactions:{},players:{A:newPlayer(),B:newPlayer()},entries:{},mirror:{},truces:{},months:{},duels:{},roulettes:{},videos:{},gage:{ch:"",custom:"",add:0,done:false,u:0},log:[]};}
-function newPlayer(){return{u:0,pauses:[],forfeit:null,unf:0,variant:"classique",vu:0,sv:"squats",svu:0,soft:null,softU:0,profil:{t:"eveil",c:"aucune",a:"",m:"",u:0}};}
+  reactions:{},players:{A:newPlayer(),B:newPlayer()},entries:{},mirror:{},truces:{},months:{},duels:{},roulettes:{},videos:{},raids:{},gages:{},gage:{ch:"",custom:"",add:0,done:false,u:0},log:[]};}
+function newPlayer(){return{u:0,pauses:[],forfeit:null,unf:0,variant:"classique",vu:0,sv:"squats",svu:0,soft:null,softU:0,nom:"",nu:0,pdp:"",pdu:0,depuis:"",inscrit:false,pub:null,niv:"",nivu:0,em:"",profil:{t:"auto",c:"aucune",a:"",m:"",u:0},q:{}};}
 
 const isDate=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s));
 const num=(v,d,min,max)=>{const n=Math.round(Number(v));return Number.isFinite(n)&&v!==""&&v!==null?Math.min(max,Math.max(min,n)):d;};
-const dedupeLog=l=>[...new Map(l.map(x=>[x.at+"|"+x.txt,x])).values()].sort((a,b)=>a.at-b.at||(a.txt<b.txt?-1:a.txt>b.txt?1:0)).slice(-200);
+const dedupeLog=l=>[...new Map(l.map(x=>[x.at+"|"+(x.p||"")+"|"+x.txt,x])).values()].sort((a,b)=>a.at-b.at||(a.txt<b.txt?-1:a.txt>b.txt?1:0)).slice(-200);
 /* Tout ce qui vient du stockage ou d'un import passe par ici. Accepte l'ancien schéma (sans rev). */
 function clean(raw){
   const S=defaults(); if(!raw||typeof raw!=="object"||raw.v!==1) return null;
   /* règles jamais modifiées (su=0) : on prend les réglages par défaut actuels */
   const r=(raw.su&&raw.settings)||{},s=S.settings; S.su=Number(raw.su)||0; S.epoch=Number(raw.epoch)||0;
-  PL.forEach(p=>{
+  const ids=idsDe(raw.players);
+  ids.forEach(p=>{
+    S.players[p]=S.players[p]||newPlayer();
     if(r.names&&typeof r.names[p]==="string"&&r.names[p].trim()) s.names[p]=r.names[p].trim().slice(0,16);
-    EXS.forEach(e=>s.base[p][e]=num(r.base?.[p]?.[e],s.base[p][e],1,600));
+    if(s.base[p])EXS.forEach(e=>s.base[p][e]=num(r.base?.[p]?.[e],s.base[p][e],1,600));
     const q=raw.players?.[p]||{},o=S.players[p],pu=Number(q.u)||0; o.u=pu;
     o.pauses=(Array.isArray(q.pauses)?q.pauses:[]).filter(x=>x&&isDate(x.from)).map(x=>({from:x.from,to:isDate(x.to)?x.to:null,u:Number(x.u)||pu,del:!!x.del}));
     o.forfeit=q.forfeit&&isDate(q.forfeit.d)?{d:q.forfeit.d,at:Number(q.forfeit.at)||0}:null;
     o.unf=Number(q.unf)||0;
     o.variant=VARS[q.variant]?q.variant:"classique"; o.sv=q.sv==="fentes"?"fentes":"squats"; o.svu=Number(q.svu)||0; o.vu=Number(q.vu??pu)||0;
+    o.nom=typeof q.nom==="string"?q.nom.trim().slice(0,16):""; o.nu=Number(q.nu)||0; o.pdp=PDP.test(q.pdp)?q.pdp:""; o.pdu=Number(q.pdu)||0;
+    o.depuis=isDate(q.depuis)?q.depuis:""; o.inscrit=!!q.inscrit;
+    o.niv=NIVEAUX[q.niv]?q.niv:""; o.nivu=Number(q.nivu)||0; o.em=EMBLEMES[q.em]?q.em:"";
+    o.pub=q.pub&&/^\d{4}-\d{2}$/.test(q.pub.ym)?{ym:q.pub.ym,raid:num(q.pub.raid,0,0,100),gage:num(q.pub.gage,-1,-1,100),u:Number(q.pub.u)||0}:null;
+    o.q=Object.fromEntries(Object.entries(q.q&&typeof q.q==="object"?q.q:{}).filter(([id,v])=>/^[a-z0-9_]{1,20}$/.test(id)&&v&&isDate(v.d)&&Number(v.but)>0).sort().slice(0,200).map(([id,v])=>[id,{d:v.d,but:Number(v.but)}]));
     o.soft=isDate(q.soft)?q.soft:null; o.softU=Number(q.softU??pu)||0;
-    const f=q.profil; if(f) o.profil={t:TITRES.some(x=>x[0]===f.t)?f.t:"eveil",c:CLASSES.some(x=>x[0]===f.c)?f.c:"aucune",a:AURAS[f.a]?f.a:"",m:typeof f.m==="string"?f.m.slice(0,60):"",u:Number(f.u)||0};
+    const f=q.profil; if(f) o.profil={t:QUESTS_CATALOG.some(x=>x.titre&&x.id===f.t)?f.t:"auto",c:RANGS_J.some(x=>x[0]===f.c)?f.c:"aucune",a:AURAS[f.a]?f.a:"",m:typeof f.m==="string"?f.m.slice(0,60):"",u:Number(f.u)||0};
   });
   /* ancien schéma : squats partaient à 20 par paliers. La valeur par défaut est remplacée, un choix personnel est gardé */
-  if(!("sMode" in r)) PL.forEach(p=>{if(s.base[p].s===20) s.base[p].s=1;});
+  if(!("sMode" in r)) ["A","B"].forEach(p=>{if(s.base[p].s===20) s.base[p].s=1;});
   s.pRate=num(r.pRate,1,1,10); s.sRate=num(r.sRate,2,0,10); s.sMode=r.sMode==="paliers"?"paliers":"jour"; s.rBloc=num(r.rBloc,20,0,500); s.sRatio=[1,1.25,1.5,1.75,2].includes(+r.sRatio)?+r.sRatio:1.5;
   EXS.forEach(e=>{s.step[e]=num(r.step?.[e],1,1,10);s.palier[e]=num(r.palier?.[e],3,1,7);});
   if(isDate(r.start)) s.start=r.start; if("end" in r) s.end=isDate(r.end)?r.end:""; if(s.end&&s.end<s.start) s.end="";
@@ -487,45 +600,50 @@ function clean(raw){
   s.jokers=num(r.jokers,2,0,50); s.jokerPer=JPER[r.jokerPer]?r.jokerPer:"mois"; s.malus=num(r.malus,10,0,100); s.budget=num(r.budget,15,0,500);
   s.event=Object.keys(EVN).includes(r.event)?r.event:"miroir"; s.week=num(r.week,3,1,4); s.soft=num(r.soft,70,30,100); s.softN=num(r.softN,3,0,14);
   /* ancienne progression des squats (+1 par jour) restée par défaut : passe à +2 */
-  if((raw.rev||1)<3&&s.sMode==="jour"&&s.sRate===1&&PL.every(p=>s.base[p].s===1)){s.sRate=2;PL.forEach(p=>s.base[p].s=2);}
+  if((raw.rev||1)<3&&s.sMode==="jour"&&s.sRate===1&&["A","B"].every(p=>s.base[p].s===1)){s.sRate=2;["A","B"].forEach(p=>s.base[p].s=2);}
   const BIG=100000;
   Object.values(raw.entries||{}).forEach(x=>{
-    if(!x||!PL.includes(x.p)||!isDate(x.d)||!EX[x.ex]||!["valid","report","joker","none"].includes(x.st)) return;
+    if(!x||!ids.includes(x.p)||!isDate(x.d)||!EX[x.ex]||!["valid","report","joker","none"].includes(x.st)) return;
     const o={p:x.p,d:x.d,ex:x.ex,st:x.st,t:num(x.t,0,0,BIG),val:num(x.val,0,0,BIG),v:VARS[x.v]?x.v:"",u:Number(x.u)||0};
     if(Array.isArray(x.parts)) o.parts=x.parts.slice(0,200).map(n=>num(n,0,0,BIG)).filter(Boolean);
     if(x.f) o.f=true;
     if(x.rs&&["valid","joker","pause"].includes(x.rs.st)&&isDate(x.rs.d)) o.rs={st:x.rs.st,d:x.rs.d,t:num(x.rs.t,0,0,BIG),val:num(x.rs.val,0,0,BIG),v:VARS[x.rs.v]?x.rs.v:""};
     if(o.rs&&x.rs.sh) o.rs.sh=true;
+    if(x.tot===true&&o.st==="valid") o.tot=true;
     S.entries[x.p+"|"+x.d]=o;
   });
-  Object.entries(raw.mirror||{}).forEach(([k,m])=>{const[p,d]=k.split("|");if(PL.includes(p)&&isDate(d)&&m&&(EX[m.ex]||m.ex===""))S.mirror[k]={ex:m.ex,u:Number(m.u)||0};});
+  Object.entries(raw.mirror||{}).forEach(([k,m])=>{const[p,d]=k.split("|");if(ids.includes(p)&&isDate(d)&&m&&(EX[m.ex]||m.ex===""))S.mirror[k]={ex:m.ex,u:Number(m.u)||0};});
   Object.values(raw.truces||{}).forEach(x=>{if(x&&/^t\d+$/.test(x.id)&&isDate(x.from)&&isDate(x.to))S.truces[x.id]={id:x.id,from:x.from,to:x.to,u:Number(x.u)||0,del:!!x.del};});
   const each=(k,re,f)=>Object.entries(raw[k]||{}).forEach(([id,x])=>{if(x&&re.test(id)){const o=f(x);if(o)S[k][id]={...o,u:Number(x.u)||0};}});
   each("months",/^\d{4}-\d{2}$/,x=>TYPES.includes(x.type)&&{type:x.type});
-  each("duels",/^\d{4}-\d{2}-\d{2}$/,x=>({a:num(x.a,0,0,1000),b:num(x.b,0,0,1000),k:x.k==="chaise"?"chaise":"squats"}));
+  each("duels",/^\d{4}-\d{2}-\d{2}$/,x=>({s:Object.fromEntries(Object.entries(x.s||{A:x.a,B:x.b}).filter(([k])=>ID.test(k)).map(([k,v])=>[k,num(v,0,0,1000)])),k:x.k==="chaise"?"chaise":"squats"}));
   each("roulettes",/^\d{4}-\d{2}-\d{2}$/,x=>({i:num(x.i,0,0,MICRO.length-1)}));
-  each("videos",/^[AB]\|\d{4}-\d{2}$/,x=>({ok:!!x.ok}));
-  each("reactions",/^[AB]\|\d{4}-\d{2}-\d{2}$/,x=>({r:REACTIONS.includes(x.r)?x.r:""}));
+  each("videos",/^[A-Z]\|\d{4}-\d{2}$/,x=>({ok:!!x.ok}));
+  each("reactions",/^[A-Z]\|\d{4}-\d{2}-\d{2}$/,x=>({r:REACTIONS.includes(x.r)?x.r:""}));
+  each("raids",/^r[A-Z]\d+$/,x=>ID.test(x.p)&&isDate(x.d)&&RK[x.k]&&+x.q>0&&{id:"r"+x.p+String(x.id).slice(2).replace(/\D/g,""),p:x.p,d:x.d,k:x.k,q:Math.min(100000,r1(+x.q)),g:!!x.g,del:!!x.del});
+  each("gages",/^[A-Z]$/,x=>({custom:typeof x.custom==="string"?x.custom.slice(0,200):"",add:num(x.add,0,0,3650),done:!!x.done}));
   const g=raw.gage; if(g&&typeof g.ch==="string") S.gage={ch:g.ch.slice(0,200),custom:typeof g.custom==="string"?g.custom.slice(0,200):"",add:num(g.add,0,0,3650),done:!!g.done,u:Number(g.u)||0};
-  S.log=dedupeLog((Array.isArray(raw.log)?raw.log:[]).filter(l=>l&&typeof l.txt==="string").map(l=>({at:Number(l.at)||0,txt:l.txt.slice(0,300)})));
+  S.log=dedupeLog((Array.isArray(raw.log)?raw.log:[]).filter(l=>l&&typeof l.txt==="string").map(l=>({at:Number(l.at)||0,txt:l.txt.slice(0,300),...(/^[A-Z]$/.test(l.p)?{p:l.p}:{}),...(l.q?{q:1}:{})})));
   return S;
 }
 /* Fusion d'un joueur champ par champ. Les suppressions sont gardées (del, unf) pour ne pas revenir à l'import. */
+function fusionQ(a={},b={}){return Object.fromEntries([...new Set([...Object.keys(a),...Object.keys(b)])].sort().map(k=>[k,!a[k]||b[k]&&b[k].d<a[k].d?b[k]:a[k]]));}
 function mergePlayer(a,b){
   const m=new Map();
   [...a.pauses,...b.pauses].forEach(x=>{const y=m.get(x.from);if(!y||x.u>y.u||(x.u===y.u&&!y.to&&x.to))m.set(x.from,x);});
   const unf=Math.max(a.unf,b.unf);
   const forfeit=[a.forfeit,b.forfeit].filter(f=>f&&(!unf||f.at>unf)).sort((x,y)=>x.d.localeCompare(y.d)||x.at-y.at)[0]||null;
-  const v=b.vu>a.vu?b:a, so=b.softU>a.softU?b:a;
-  return{u:Math.max(a.u,b.u),pauses:[...m.values()].sort((x,y)=>x.from.localeCompare(y.from)),forfeit,unf,variant:v.variant,vu:v.vu,sv:((b.svu||0)>(a.svu||0)?b:a).sv,svu:Math.max(a.svu||0,b.svu||0),soft:so.soft,softU:so.softU,profil:b.profil.u>a.profil.u?b.profil:a.profil};
+  const v=b.vu>a.vu?b:a, so=b.softU>a.softU?b:a, no=(b.nu||0)>(a.nu||0)?b:a, ph=(b.pdu||0)>(a.pdu||0)?b:a, nv=(b.nivu||0)>(a.nivu||0)?b:a;
+  const depuis=[a.depuis,b.depuis].filter(Boolean).sort()[0]||"", pub=(b.pub?.u||0)>(a.pub?.u||0)?b.pub:a.pub;
+  return{niv:nv.niv,nivu:nv.nivu,em:ph.em,nom:no.nom,nu:no.nu,pdp:ph.pdp,pdu:ph.pdu,depuis,inscrit:a.inscrit||b.inscrit,pub,u:Math.max(a.u,b.u),pauses:[...m.values()].sort((x,y)=>x.from.localeCompare(y.from)),forfeit,unf,variant:v.variant,vu:v.vu,sv:((b.svu||0)>(a.svu||0)?b:a).sv,svu:Math.max(a.svu||0,b.svu||0),soft:so.soft,softU:so.softU,profil:b.profil.u>a.profil.u?b.profil:a.profil,q:fusionQ(a.q,b.q)};
 }
 function merge(mine,other){
   /* « Effacer tout » ouvre une nouvelle époque qui remplace l'ancienne */
   if(other.epoch>mine.epoch){Object.assign(mine,JSON.parse(JSON.stringify(other)));return 1;}
   if(other.epoch<mine.epoch) return 0;
   let n=0; const newer=(a,b)=>!a||b.u>a.u;
-  ["entries","mirror","truces","months","duels","roulettes","videos","reactions"].forEach(k=>Object.entries(other[k]).forEach(([id,x])=>{if(newer(mine[k][id],x)){mine[k][id]=x;n++;}}));
-  PL.forEach(p=>{const m=mergePlayer(mine.players[p],other.players[p]);if(JSON.stringify(m)!==JSON.stringify(mine.players[p])){mine.players[p]=m;n++;}});
+  ["entries","mirror","truces","months","duels","roulettes","videos","reactions","raids","gages"].forEach(k=>Object.entries(other[k]).forEach(([id,x])=>{if(newer(mine[k][id],x)){mine[k][id]=x;n++;}}));
+  idsDe(other.players).forEach(p=>{mine.players[p]=mine.players[p]||newPlayer();if(!other.players[p])return;const m=mergePlayer(mine.players[p],other.players[p]);if(JSON.stringify(m)!==JSON.stringify(mine.players[p])){mine.players[p]=m;n++;}});
   if(other.su>mine.su){mine.settings=other.settings;mine.su=other.su;n++;}
   if(other.gage.u>mine.gage.u){mine.gage=other.gage;n++;}
   const before=mine.log.length; mine.log=dedupeLog([...mine.log,...other.log]); if(mine.log.length>before)n++;
@@ -533,6 +651,7 @@ function merge(mine,other){
 }
 let S=defaults(), storeOK=true;
 try{const t=localStorage.getItem(KEY); if(t) S=clean(JSON.parse(t))||S;}catch(e){storeOK=false;}
+majPL();
 function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(S));storeOK=true;}catch(e){storeOK=false;} document.getElementById("storewarn").hidden=storeOK;}
 function save(){saveLocal();schedule(800);}
 
@@ -546,7 +665,11 @@ const today=()=>{const n=new Date();return iso(Date.UTC(n.getFullYear(),n.getMon
 const fmt=(d,o)=>new Intl.DateTimeFormat("fr-FR",{timeZone:"UTC",...(o||{weekday:"short",day:"numeric",month:"short"})}).format(ms(d)).replace(/(^|\s)1 (?=\p{L})/u,"$11er ");
 
 /* ---------- règles ---------- */
-const C=()=>S.settings, other=p=>p==="A"?"B":"A", nm=p=>C().names[p];
+const C=()=>S.settings, nm=p=>S.players[p]?.nom||C().names[p]||"Joueur "+p;
+const other=p=>{const m=moi();return p!==m?m:PL.find(x=>x!==p);};
+function lie2(){return typeof lien!=="undefined"&&!!(session&&lien);}
+/* rien n'est privé entre membres ; seul l'écran d'accueil reste centré sur soi */
+const cache=()=>false, mien=p=>!lie2()||p===moi();
 const entry=(p,d)=>{const e=S.entries[p+"|"+d];return e&&e.st!=="none"?e:null;};
 const entriesOf=p=>Object.values(S.entries).filter(e=>e.p===p&&e.st!=="none"&&e.d>=C().start).sort((a,b)=>a.d<b.d?-1:1);
 const paused=(p,d)=>S.players[p].pauses.some(x=>!x.del&&x.from<=d&&(!x.to||d<=x.to));
@@ -583,12 +706,12 @@ function nextEvents(n){
 }
 const cycleEx=d=>EXS[((diff(C().start,d)%3)+3)%3];
 function dayEx(p,d){const m=S.mirror[p+"|"+d];return evOn(d)==="miroir"&&m&&m.ex?m.ex:cycleEx(d);}
-function curve(p,ex,passes){return C().base[p][ex]+Math.floor(passes/C().palier[ex])*C().step[ex];}
+function curve(p,ex,passes){return Math.max(1,Math.ceil(((C().base[p]||C().base.A)[ex]+Math.floor(passes/C().palier[ex])*C().step[ex])*multQ(p)-1e-9));}
 const passes=(p,ex,d)=>entriesOf(p).filter(e=>e.d<d&&e.ex===ex&&success(e)).length;
 function softLeft(p,d){const f=S.players[p].soft;if(!f||d<f)return 0;return Math.max(0,C().softN-entriesOf(p).filter(e=>e.d>=f&&e.d<d&&success(e)).length);}
 const calendaire=ex=>ex!=="s"||C().sMode==="jour";
 /* formule calendaire, J = jour du défi */
-const formule=(p,ex,J)=>ex==="p"?C().pRate*J:ex==="g"?C().gRate*J:Math.ceil(C().sRatio*C().pRate*J-1e-9);
+const formule=(p,ex,J)=>ex==="s"?Math.ceil(C().sRatio*formule(p,"p",J)-1e-9):Math.max(1,Math.ceil((ex==="g"?C().gRate:C().pRate)*J*multQ(p)-1e-9));
 function target(p,ex,d){
   let t=calendaire(ex)?formule(p,ex,jour(d)):curve(p,ex,passes(p,ex,d));
   if(softLeft(p,d)>0) t=Math.ceil(t*C().soft/100);
@@ -596,7 +719,7 @@ function target(p,ex,d){
   return t;
 }
 const gratuit=e=>evOn(e.d)==="rattrapage"||evOn(add(e.d,1))==="rattrapage";
-const duelWinner=x=>x.a>x.b?"A":x.b>x.a?"B":"";
+const duelWinner=x=>{const l=Object.entries(x.s||{}).sort((a,b)=>b[1]-a[1]);return l.length>1&&l[0][1]>l[1][1]?l[0][0]:"";};
 const shields=p=>Object.entries(S.duels).filter(([d,x])=>d>=C().start&&duelWinner(x)===p).length+2*entriesOf(p).filter(e=>e.st==="valid"&&evOn(e.d)==="anomalie").length-entriesOf(p).filter(e=>e.rs?.sh&&e.rs.st==="valid").length;
 function debtTarget(e){
   if(gratuit(e)||shields(e.p)>0) return e.t;
@@ -649,7 +772,7 @@ function status(p,d){
   const f=S.players[p].forfeit; if(f&&d>=f.d) return "abandon";
   const e=entry(p,d); if(e) return e.st==="report"&&e.rs?.st==="valid"?"valid":e.st;
   if(paused(p,d)) return "pause";
-  if(inTruce(d)) return "treve";
+  if(inTruce(d)||d<S.players[p].depuis) return "treve";
   return d<today()&&d>=C().start?"miss":"todo";
 }
 /* compteurs entre from et to ; la série est toujours calculée depuis le départ */
@@ -664,26 +787,30 @@ function stats(p,from,to,jourCb){
       else if(e.st==="joker"||e.rs?.st==="joker") joker+=n;
       else if(e.rs) gel+=n;
       else if(t>deadline(e)){streak=0;missed+=n;}
-    }else if(paused(p,d)||inTruce(d)) gel+=n;
+    }else if(paused(p,d)||inTruce(d)||d<S.players[p].depuis) gel+=n;
     else if(d<t){streak=0;missed+=n;}
-    jourCb?.(d,xpDe(tot,paliers));
+    jourCb?.(d,xpDe(tot,paliers)+xpQuetes(p,{days,tot},true));
   }
-  return{streak,days,missed,joker,gel,tot,paliers,xp:xpDe(tot,paliers)};
+  const plein=from===C().start&&to===lastDay();
+  return{streak,days,missed,joker,gel,tot,paliers,xp:xpDe(tot,paliers)+(plein?xpQuetes(p,{days,tot}):0)};
 }
 const xpDe=(t,paliers)=>Math.floor(t.p+t.s*.5+t.g*.35+25*paliers);
 const niveau=xp=>1+Math.floor(Math.sqrt(xp/16)), seuil=n=>16*(n-1)*(n-1);
 const rangDe=n=>n>=50?"S":n>=40?"A":n>=30?"B":n>=20?"C":n>=10?"D":"E";
-const aura=p=>AURAS[S.players[p].profil.a]?.[1]||`var(--${p.toLowerCase()})`;
+const aura=p=>AURAS[S.players[p].profil.a]?.[1]||`${coul(p)}`;
 function equipe(liste,id,x,p){const f=liste.find(y=>y[0]===id);return f&&f[3](x,p)?f[1]:liste[0][1];}
 function verdict(){
   const f=PL.filter(p=>S.players[p].forfeit).sort((x,y)=>S.players[x].forfeit.d.localeCompare(S.players[y].forfeit.d)||S.players[x].forfeit.at-S.players[y].forfeit.at);
-  if(f.length) return{loser:f[0],why:"forfait"};
-  if(C().end&&today()>C().end){const a=stats("A").missed,b=stats("B").missed;return a===b?{tie:true}:{loser:a>b?"A":"B",why:"moins de jours manqués"};}
+  if(f.length) return{loser:lie2()&&f.includes(moi())?moi():f[0],why:"forfait"};
+  if(C().end&&today()>C().end){const l=PL.map(p=>[p,stats(p).missed]).sort((a,b)=>b[1]-a[1]);return l[0][1]===l[1][1]?{tie:true}:{loser:l[0][0],why:"plus de jours manqués"};}
   return null;
 }
 
 /* ---------- actions ---------- */
-function put(p,d,o){S.entries[p+"|"+d]={p,d,...o,u:Date.now()};save();}
+function put(p,d,o){
+  const tot=o.st==="valid"&&(S.entries[p+"|"+d]?.tot||(d===today()&&new Date().getHours()<20));
+  S.entries[p+"|"+d]={p,d,...o,...(tot?{tot:true}:{}),u:Date.now()};save();
+}
 function touch(p){S.players[p].u=Date.now();save();}
 function startPause(p,d){
   if(openPause(p)) return;
@@ -823,7 +950,7 @@ function progRow(d){
   if(C().ckpt&&n%C().ckpt===0) tags.push(["","⚑ Checkpoint"]);
   if(inTruce(d)) tags.push(["","Trêve"]);
   const said=[];
-  const vals=PL.map(p=>{
+  const vals=(lie2()?[moi()]:PL.slice(0,2)).map(p=>{
     const e=entry(p,d),x=e?e.ex:dayEx(p,d),f=S.players[p].forfeit; let v,sub="";
     if(f&&d>=f.d){v="–";sub="forfait";}
     else if(e){const st=status(p,d);v=e.st==="valid"?e.val:e.rs?.st==="valid"?e.rs.val:e.t;sub=`${STI[st]} ${{valid:"fait",report:"reporté",joker:"joker"}[st]||""}`;}
@@ -833,7 +960,7 @@ function progRow(d){
     return `<span class="pv"><b>${v}</b><small>${sub}</small>${x!==rot?`<span class="ex x-${x}" title="${EX[x].n}">${exIcon(x)}</span>`:""}</span>`;
   }).join("");
   const on=d===sel;
-  return `<div class="prow${on?" sel":""}${d===t?" today":""}${d<t?" past":""}"><button class="pgrid" data-a="pick" data-d="${d}" aria-pressed="${on}" aria-label="${esc(fmt(d)+", jour "+n+", "+EX[rot].n+". "+said.join(". "))}">
+  return `<div class="prow${on?" sel":""}${d===t?" today":""}${d<t?" past":""}"><button class="pgrid${lie2()?" solo":""}" data-a="pick" data-d="${d}" aria-pressed="${on}" aria-label="${esc(fmt(d)+", jour "+n+", "+EX[rot].n+". "+said.join(". "))}">
   <span class="pd"><b>${+d.slice(8)}</b><small>${fmt(d,{weekday:"short"})}</small><small>J${n}</small></span>
   <span class="pm">${exBadge(rot)}<span class="tags">${tags.map(([c,l])=>`<span class="tag ${c}">${l}</span>`).join("")}</span></span>${vals}</button>
   ${on?`<button class="link" data-a="goto" data-d="${d}">Ouvrir J${n} dans l'onglet Jour ›</button>`:""}</div>`;
@@ -870,7 +997,7 @@ function vProgramme(){
   <div class="daybar pnav"><button data-a="pprev" aria-label="Période précédente" ${R.first?"disabled":""}>‹</button>
   <div><b>${R.a<=R.b?`${fmt(R.a,{day:"numeric",month:"short"})} au ${fmt(R.b,{day:"numeric",month:"short"})}`:"Hors du défi"}</b></div>
   <button data-a="pnext" aria-label="Période suivante" ${R.last?"disabled":""}>›</button></div>
-  <div class="pgrid phead"><span>Jour</span><span>Exercice</span>${PL.map(p=>`<span><i class="dot" style="background:var(--${p.toLowerCase()})"></i>${esc(nm(p))}</span>`).join("")}</div>
+  <div class="pgrid phead${lie2()?" solo":""}"><span>Jour</span><span>Exercice</span>${(lie2()?[moi()]:PL.slice(0,2)).map(p=>`<span><i class="dot" style="background:${coul(p)}"></i>${esc(nm(p))}</span>`).join("")}</div>
   <div class="plist">${days.map(progRow).join("")}</div>
   <p class="mute">Pompes : ${rythme("p")}. Gainage : ${rythme("g")}, sans plafond. Squats : ${rythme("s")}.${C().sMode==="paliers"?" Les squats à venir supposent les séances d'ici là validées.":""}</p></div>
   <div class="panel"><h2>Agenda des événements</h2>
@@ -913,7 +1040,7 @@ function playerCard(p,d){
   const live=d<=lastDay()&&d>=C().start,e=entry(p,d),st=status(p,d),ex=e?e.ex:dayEx(p,d),stt=stats(p),P=S.players[p];
   const fut=isFuture(d), debt=pending(p), od=!fut&&debt&&debt.d<d?debt:null, dis=live?"":"disabled";
   const goal=e?e.t:fut?estimate(p,ex,d):target(p,ex,d), done=e&&e.st==="valid", shown=done?e.val:goal, left=jokersLeft(p,d);
-  let h=`<section class="pl ${p}" data-player="${p}"><div class="qtitle"><i>!</i>Quest info</div><header>${esc(nm(p))}${session&&lien&&lien.player===p?" · vous":""}</header><div class="in">
+  let h=`<section class="pl ${p}" data-player="${p}"><div class="qtitle"><i>!</i>Quest info</div><header>${esc(nm(p))}${session&&lien&&lien.player===p?" · vous":""}</header><div class="in"><button class="link edit" data-a="pseudo" data-p="${p}">✎ Modifier le pseudo</button>
   ${fut&&st==="todo"?`<span class="chip">Aperçu</span>`:`<span class="chip ${st}"><span aria-hidden="true">${STI[st]}</span>${STL[st]}</span>`}`;
   if(evOn(d)==="miroir"&&!e){
     const m=S.mirror[p+"|"+d]?.ex||"";
@@ -927,11 +1054,11 @@ function playerCard(p,d){
     for(let n=1;n<=2;n++){const j=add(d,n);if(cycleEx(j)===x&&!(C().end&&j>C().end)) return `<li><span>- ${nom} <small>${n===1?"demain":"dans 2 j"}</small></span><b>[0/${estimate(p,x,j)}${u(x)}]</b></li>`;}
     return "";
   };
-  const urg=urgences(p).actif, vd=verdict(), raid=vd&&!vd.tie&&vd.loser===p&&!S.gage.done?PALIERS[palierGage(vd)]:null;
+  const urg=urgences(p).actif, vd=verdict(), mi=moisDe(lastDay()), ro=objectif(p,mi), rf=raidMois(p,mi);
   h+=`<p class="obj">GOALS <small>objectifs</small></p><ul class="buts">${EXS.map(ligne).join("")}
   ${od?`<li class="du"><span>- Report ${exNom(p,od.ex,od)}</span><b>[0/${debtTarget(od)}${u(od.ex)}]</b></li>`:""}
   ${urg?`<li class="du"><span>- Urgence : séances complètes</span><b>[${urg.fait}/2]</b></li>`:""}
-  ${raid?`<li class="du"><span>- Raid (gage)</span><b>[0/${raid.km}km]</b></li>`:""}</ul>
+  ${st!=="abandon"?`<li class="${rf>=ro?"fini":""}"><span>- Raid du mois</span><b>[${rf}/${ro} pt]</b></li>`:""}</ul>
   ${ex==="s"&&st!=="abandon"?`<div class="choix" role="group" aria-label="Squats ou fentes">${["squats","fentes"].map(k=>`<button data-a="sv" data-p="${p}" data-k="${k}" aria-pressed="${(fentes(p,e)?"fentes":"squats")===k}">${k==="squats"?"Squats":"Fentes"}</button>`).join("")}</div>${fentes(p,e)?'<div class="mute">Fentes : on compte le total, en alternant les jambes.</div>':""}`:""}
   ${ex==="g"?`<div class="mute">${goal>=60?"soit "+duree(goal)+" · ":""}${C().gRate} s × jour ${jour(d)}${blocs(goal)?"<br>"+blocs(goal):""}</div>`:blocs(goal,ex)?`<div class="mute">${blocs(goal,ex)}</div>`:""}
   ${ex!=="g"&&allege(d)&&!e?`<div class="mute">70 % du volume${evOn(d)==="pausebas"?", 1 s d'arrêt en bas":", descente 3 s"}</div>`:""}
@@ -974,7 +1101,7 @@ function playerCard(p,d){
       <button class="cta" data-a="soft" data-p="${p}" ${dis}>Reprise douce</button><button data-a="resume" data-p="${p}" ${dis}>Reprise normale</button>`;
     else if(!o&&!fut) h+=`<button class="link" data-a="pause" data-p="${p}" ${dis}>Pause santé</button>`;
   }
-  if(!e&&!fut&&live&&st!=="pause"&&st!=="abandon"&&st!=="treve") h+=`<p class="caution"><b>CAUTION!</b> Si la quête reste incomplète, la série est brisée et le jour compte contre vous au classement final. Abandon ce mois-ci : gage de ${PALIERS[moisDe(d)].km} km de course ou ${PALIERS[moisDe(d)].velo} km à vélo.</p>`;
+  if(!e&&!fut&&live&&st!=="pause"&&st!=="abandon"&&st!=="treve") h+=`<p class="caution"><b>CAUTION!</b> Si la quête reste incomplète, la série est brisée et le jour compte contre vous au classement final. Abandon ce mois-ci : gage de ${gageDe(p,moisDe(d))} points (course, vélo, natation ou corde).</p>`;
   if(live&&st!=="abandon") h+=`<button class="chrono-jour" data-a="libre" data-p="${p}" aria-expanded="${libreOuvert===p}" aria-label="${ex==="g"&&!e?"Aller au chrono":"Ouvrir le chrono"}"><svg width="46" height="50" viewBox="0 0 46 50" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="23" cy="29" r="17"/><path d="M23 19v10l7 4M18 4h10M23 4v7M38 12l4 4M8 12l-4 4"/></svg>${d===today()?`<span data-left>${reste()}</span><small class="mute">avant minuit · chrono</small>`:`<small class="mute">chrono</small>`}</button>
   ${libreOuvert===p&&!(ex==="g"&&!e)?chrono("libre|"+p+"|"+d,60):""}`;
   h+=`</div></section>`;
@@ -984,18 +1111,20 @@ function reste(){const n=new Date(),t=86399-(n.getHours()*3600+n.getMinutes()*60
 setInterval(()=>document.querySelectorAll("[data-left]").forEach(x=>x.textContent=reste()),1000);
 
 function gapText(){
-  const a=stats("A"),b=stats("B"),n=a.days-b.days;
-  return n===0?`Égalité : ${a.days} jour${a.days>1?"s":""} validé${a.days>1?"s":""} chacun`:`${nm(n>0?"A":"B")} mène de ${Math.abs(n)} jour${Math.abs(n)>1?"s":""} validé${Math.abs(n)>1?"s":""}`;
+  const l=PL.map(p=>[p,stats(p).days]).sort((a,b)=>b[1]-a[1]),n=l[0][1]-l[1][1],pl=x=>x>1?"s":"";
+  if(!n) return `Égalité en tête : ${l[0][1]} jour${pl(l[0][1])} validé${pl(l[0][1])}`;
+  return `${nm(l[0][0])} mène de ${n} jour${pl(n)} validé${pl(n)}`;
 }
 function summary(d){
   const icon={treve:"🤝",valid:"✅",report:"⏭️",joker:"🃏",pause:"🩹",abandon:"🏳️",miss:"❔",todo:"⏳"};
-  const lines=[`Défi à deux · J${diff(C().start,d)+1} · ${fmt(d)} · ${EX[cycleEx(d)].n}`];
+  const lines=[`Épreuves d'Éveil · J${diff(C().start,d)+1} · ${fmt(d)} · ${EX[cycleEx(d)].n}`];
   PL.forEach(p=>{
     const st=status(p,d),e=entry(p,d),x=e?e.ex:dayEx(p,d);
     let det=STL[st].toLowerCase();
-    if(st==="valid"){const v=e.st==="valid"?e.val:e.rs.val,o=e.st==="valid"?e.t:e.rs.t;det+=` ${qte(x,v)}${v!==o?` (objectif ${o})`:""}`;}
-    if(st==="report"&&!e.rs) det+=` (${qte(e.ex,debtTarget(e))} à rattraper)`;
-    if(st==="todo") det+=` : ${qte(x,estimate(p,x,d))}`;
+    if(cache(p)){}
+    else if(st==="valid"){const v=e.st==="valid"?e.val:e.rs.val,o=e.st==="valid"?e.t:e.rs.t;det+=` ${qte(x,v)}${v!==o?` (objectif ${o})`:""}`;}
+    if(!cache(p)&&st==="report"&&!e.rs) det+=` (${qte(e.ex,debtTarget(e))} à rattraper)`;
+    if(!cache(p)&&st==="todo") det+=` : ${qte(x,estimate(p,x,d))}`;
     const od=pending(p); if(od&&od.d<d) det+=` + report à solder`;
     lines.push(`${icon[st]} ${nm(p)} : ${det} · série ${stats(p).streak} · jokers ${jokersLeft(p,d)}`);
   });
@@ -1011,13 +1140,12 @@ function bilan(kind){
   if(a<C().start)a=C().start; if(b>lastDay())b=lastDay();
   if(b<a) return "";
   const court=x=>fmt(x,{day:"numeric",month:"short"}),n=diff(a,b)+1,st=PL.map(p=>stats(p,a,b));
-  const lines=[`Défi à deux · bilan ${kind==="week"?"de la semaine":"du mois"} · du ${court(a)} au ${court(b)}`];
+  const lines=[`Épreuves d'Éveil · bilan ${kind==="week"?"de la semaine":"du mois"} · du ${court(a)} au ${court(b)}`];
   PL.forEach((p,i)=>{const x=st[i];
     lines.push(`${nm(p)} : ${x.days}/${n} validés · ${x.missed} manqué(s) · ${x.joker} joker(s) · ${x.gel} jour(s) gelé(s) · série ${stats(p).streak}`);
-    lines.push(`  ${x.tot.p} pompes, ${x.tot.s} squats, ${x.tot.g} s de gainage`);});
-  const gap=st[0].days-st[1].days;
-  lines.push(gap?`Écart : ${nm(gap>0?"A":"B")} +${Math.abs(gap)} jour(s) sur la période`:"Écart : égalité sur la période");
-  const rep=PL.flatMap(p=>pendings(p).map(e=>`${nm(p)} ${qte(e.ex,debtTarget(e))} (report du ${court(e.d)})`));
+    if(!cache(p)) lines.push(`  ${x.tot.p} pompes, ${x.tot.s} squats, ${x.tot.g} s de gainage`);});
+  lines.push(gapText());
+  const rep=PL.filter(p=>!cache(p)).flatMap(p=>pendings(p).map(e=>`${nm(p)} ${qte(e.ex,debtTarget(e))} (report du ${court(e.d)})`));
   lines.push("Reports en cours : "+(rep.join(" ; ")||"aucun"));
   return lines.join("\n");
 }
@@ -1028,14 +1156,13 @@ function eventPanel(d){
   if(k==="duel"){
     const x=S.duels[d],w=x&&duelWinner(x);
     h+=`${live?chrono("duel|AB|"+d,60):""}<label class="f">Épreuve<select id="dk" ${dis}><option value="squats">Squats (répétitions)</option><option value="chaise" ${x?.k==="chaise"?"selected":""}>Chaise contre le mur (secondes)</option></select></label>
-    <div class="grid2">${PL.map(p=>`<label class="f">Score ${who(p)}<input type="number" inputmode="numeric" min="0" id="d${p}" value="${x?x[p.toLowerCase()]:""}" ${dis}></label>`).join("")}</div>
+    <div class="grid2">${PL.map(p=>`<label class="f">Score ${who(p)}<input type="number" inputmode="numeric" min="0" id="d${p}" value="${x?.s?.[p]??""}" ${dis}></label>`).join("")}</div>
     <button data-a="duel" ${dis}>Enregistrer le duel</button>${x?`<p><b>${w?who(w)+" gagne le bouclier anti-malus.":"Égalité : pas de bouclier."}</b></p>`:""}`;
   }
   if(k==="coop"){
-    const vals=PL.map(p=>{const e=entry(p,d);return{t:e?(e.rs?.st==="valid"?e.rs.t:e.t):target(p,cycleEx(d),d),v:e&&success(e)?(e.st==="valid"?e.val:e.rs.val):0};});
-    const goal=vals[0].t+vals[1].t,sum=vals[0].v+vals[1].v,u=EX[cycleEx(d)].u;
-    h+=`<div class="gauge"><div class="kv"><span>Objectif commun</span><b>${sum} / ${goal} ${u}</b></div>${bar(sum,goal,"Objectif commun")}</div>
-    <p class="mute">${coopOk(d)?"Réussi : un demi-joker chacun.":"Chacun valide sa séance avec son réalisé ; l'un peut compenser l'autre."}</p>`;
+    const n=PL.filter(p=>{const e=entry(p,d);return e&&success(e);}).length;
+    h+=`<div class="gauge"><div class="kv"><span>Membres ayant validé</span><b>${n} / ${PL.length}</b></div>${bar(n,PL.length,"Co-op")}</div>
+    <p class="mute">${coopOk(d)?"Réussi : un demi-joker chacun.":"Tout le monde doit valider sa séance."}</p>`;
   }
   if(k==="roulette"){
     const x=S.roulettes[d];
@@ -1052,29 +1179,27 @@ let who=null;
 const moi=()=>typeof lien!=="undefined"&&session&&lien?lien.player:(()=>{try{return localStorage.getItem(KEY+"-moi")==="B"?"B":"A";}catch(e){return "A";}})();
 const statutJour=(p,d)=>STL[status(p,d)]||"À faire";
 function selecteur(d){
-  return `<div class="who" role="group" aria-label="Joueur affiché">${[moi(),other(moi())].map((p,i)=>`<button data-a="who" data-k="${p}" aria-pressed="${who===p}" style="--c:var(--${p.toLowerCase()})"><b>${i?"Rival":"Moi"}</b><small>${esc(nm(p))} · ${statutJour(p,d)}</small></button>`).join("")}</div>`;
+  return `<div class="who" role="group" aria-label="Joueur affiché">${[moi(),other(moi())].map((p,i)=>`<button data-a="who" data-k="${p}" aria-pressed="${who===p}" style="--c:${coul(p)}"><b>${i?"Rival":"Moi"}</b><small>${esc(nm(p))} · ${statutJour(p,d)}</small></button>`).join("")}</div>`;
 }
 let profilOuvert=false;
-const lie2=()=>typeof lien!=="undefined"&&!!(session&&lien);
 function statusPanel(d){
-  const ps=[moi(),other(moi())],st=ps.map(p=>stats(p));
-  const ligne=(t,f,c,tx)=>`<tr ${c?`class="${c}"`:""}><th scope="row">${t}</th>${ps.map((p,i)=>`<td ${tx?'class="tx"':""} style="--c:var(--${p.toLowerCase()});--aura:${aura(p)}">${f(p,st[i])}</td>`).join("")}</tr>`;
+  const ps=lie2()?[moi()]:[moi(),other(moi())],st=ps.map(p=>stats(p));
+  const ligne=(t,f,c,tx)=>`<tr ${c?`class="${c}"`:""}><th scope="row">${t}</th>${ps.map((p,i)=>`<td ${tx?'class="tx"':""} style="--c:${coul(p)};--aura:${aura(p)}">${f(p,st[i])}</td>`).join("")}</tr>`;
   const etat=p=>S.players[p].forfeit?"Forfait":openPause(p)?"Pause santé":inTruce(d)?"Trêve":"Actif";
   const ratio=p=>{const l=entriesOf(p),v=l.filter(e=>e.st==="valid").length,rp=l.filter(e=>e.st==="report").length;return `${v}<small> / ${rp}</small>`;};
   const c=lie2()?who||moi():who,x=stats(c),P=S.players[c],n=niveau(x.xp),l=entriesOf(c);
   const info=(t,v)=>`<div><dt>${t} :</dt><dd>${v}</dd></div>`;
   return `<section class="panel st" style="--aura:${aura(c)}"><h2>Status</h2>
   <dl>${info("Nom",esc(nm(c)))}<div><dt>Nv.</dt><dd class="niv">${n}</dd></div></dl>
-  <dl class="large">${info("Classe",equipe(CLASSES,P.profil.c,x,c))}${info("Titre",equipe(TITRES,P.profil.t,x,c))}${P.profil.m?info("Devise",esc(P.profil.m)):""}</dl><hr>
+  <dl class="large">${info("Rang",rangAff(c,x))}${info("Titre",titreDe(c,x))}${P.profil.m?info("Devise",esc(P.profil.m)):""}</dl><hr>
   <dl>${info("Série",x.streak+" j")}${info("Jokers",jokersLeft(c,d)+" / "+C().jokers)}</dl><hr>
   <dl>${info("Pompes",x.tot.p)}${info("Squats",x.tot.s)}${info("Gainage",x.tot.g+" s")}${info("Jours validés",x.days)}${info("Victoires",l.filter(e=>e.st==="valid").length)}${info("Reports",l.filter(e=>e.st==="report").length)}${info("Boucliers",shields(c))}${info("Statut",etat(c))}</dl><hr>
   <dl class="large">${info("XP",x.xp+" / "+seuil(n+1))}</dl>${bar(x.xp-seuil(n),seuil(n+1)-seuil(n),"Expérience")}
-  <details open><summary>Face à face</summary><table class="status"><thead><tr><th><span class="mute">Duel</span></th>${ps.map(p=>`<th scope="col" style="--c:var(--${p.toLowerCase()});--aura:${aura(p)}">${esc(nm(p))}</th>`).join("")}</tr></thead><tbody>
+  <details ${lie2()?"hidden":"open"}><summary>Face à face</summary><table class="status"><thead><tr><th><span class="mute">Duel</span></th>${ps.map(p=>`<th scope="col" style="--c:${coul(p)};--aura:${aura(p)}">${esc(nm(p))}</th>`).join("")}</tr></thead><tbody>
   ${ligne("Niveau",(p,s)=>niveau(s.xp),"lv")}
-  ${ligne("Rang",(p,s)=>rangDe(niveau(s.xp)))}
+  ${ligne("Rang",(p,s)=>rangAff(p,s))}
   ${ligne("XP",(p,s)=>{const n=niveau(s.xp);return `${s.xp}<small> / ${seuil(n+1)}</small>${bar(s.xp-seuil(n),seuil(n+1)-seuil(n),"Niveau de "+nm(p))}`;})}
-  ${ligne("Titre",(p,s)=>equipe(TITRES,S.players[p].profil.t,s,p),"",1)}
-  ${ligne("Classe",(p,s)=>equipe(CLASSES,S.players[p].profil.c,s,p),"",1)}
+  ${ligne("Titre",(p,s)=>titreDe(p,s),"",1)}
   ${ligne("Jours validés",(p,s)=>s.days)}
   ${ligne("Série",(p,s)=>`${s.streak}<small> / ${palierSerie(s.streak)} j</small>`)}
   ${ligne("Pompes",(p,s)=>s.tot.p)}${ligne("Squats",(p,s)=>s.tot.s)}${ligne("Gainage",(p,s)=>s.tot.g+"<small> s</small>")}
@@ -1088,11 +1213,11 @@ function statusPanel(d){
 }
 /* noyau de rang : anneau d'expérience et six insignes */
 function noyau(p,x){
-  const n=niveau(x.xp),rang=rangDe(n),frac=(x.xp-seuil(n))/(seuil(n+1)-seuil(n)),R=78,L=2*Math.PI*R;
+  const n=niveau(x.xp),rang=rangJ(x.days),frac=(x.xp-seuil(n))/(seuil(n+1)-seuil(n)),R=78,L=2*Math.PI*R;
   const hex=(cx,cy,r)=>Array.from({length:6},(_,i)=>(cx+r*Math.cos(i*Math.PI/3)).toFixed(1)+","+(cy+r*Math.sin(i*Math.PI/3)).toFixed(1)).join(" ");
-  const RGS=[["E",1],["D",10],["C",20],["B",30],["A",40],["S",50]];
-  const badges=RGS.map(([g,min],i)=>{const a=i*Math.PI/3-Math.PI/2,cx=170+136*Math.cos(a),cy=175+136*Math.sin(a),on=g===rang,pris=n>=min;
-    return `<g opacity="${pris?1:.4}"><polygon points="${hex(cx,cy,25)}" fill="${on?"rgba(40,255,140,.18)":"rgba(120,160,200,.08)"}" stroke="${on?"var(--vert)":"var(--mute)"}" stroke-width="${on?2.5:1.5}" stroke-dasharray="17 8"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="18">${g}</text><text x="${cx}" y="${cy+40}" text-anchor="middle" font-size="10" letter-spacing="1">NIV ${min}</text></g>`;}).join("");
+  const RGS=RANGS_J;
+  const badges=RGS.map(([g,min],i)=>{const a=i*Math.PI*2/RGS.length-Math.PI/2,cx=170+136*Math.cos(a),cy=175+136*Math.sin(a),on=g===rang,pris=x.days>=min;
+    return `<g opacity="${pris?1:.4}"><polygon points="${hex(cx,cy,25)}" fill="${on?"rgba(40,255,140,.18)":"rgba(120,160,200,.08)"}" stroke="${on?"var(--vert)":"var(--mute)"}" stroke-width="${on?2.5:1.5}" stroke-dasharray="17 8"/><text x="${cx}" y="${cy+6}" text-anchor="middle" font-size="18">${g==="Nation"?"N":g}</text><text x="${cx}" y="${cy+40}" text-anchor="middle" font-size="10" letter-spacing="1">J ${min}</text></g>`;}).join("");
   const i=RGS.findIndex(y=>y[0]===rang),max=RGS[i+1]?RGS[i+1][1]-1:"∞";
   return `<section class="panel noyau" aria-label="Rang de ${esc(nm(p))}"><svg viewBox="0 0 340 360" role="img" aria-label="Rang ${rang}, niveau ${n}">
   <circle cx="170" cy="175" r="96" fill="none" stroke="#3fa9ff" stroke-opacity=".35" stroke-dasharray="44 30"/>
@@ -1100,24 +1225,28 @@ function noyau(p,x){
   <circle cx="170" cy="175" r="${R}" fill="none" stroke="var(--soft)" stroke-width="7"/>
   <circle cx="170" cy="175" r="${R}" fill="none" stroke="#3fa9ff" stroke-width="7" stroke-linecap="round" stroke-dasharray="${(L*frac).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 170 175)" style="filter:drop-shadow(0 0 6px #3fa9ff)"/>
   <polygon points="${hex(170,175,52)}" fill="rgba(150,180,210,.10)" stroke="var(--line)"/><polygon points="${hex(170,175,32)}" fill="rgba(160,190,220,.20)" stroke="var(--mute)" stroke-width="2.5"/>
-  <text x="170" y="187" text-anchor="middle" font-size="34">${rang}</text>${badges}</svg>
+  <text x="170" y="187" text-anchor="middle" font-size="34">${rang==="Nation"?"N":rang}</text>${badges}</svg>
   <p class="sync">PROGRESSION : ${Math.floor(frac*100)}%</p>
-  <div class="hud"><small>Désignation du Système</small><b>RANG ${rang}</b><div class="trois"><div><small>Niv. min</small>${RGS[i][1]}</div><div><small>Niv. max</small>${max}</div><div><small>XP</small>${x.xp}</div></div></div></section>`;
+  <div class="hud"><small>Désignation du Système</small><b>RANG ${rang}</b><div class="trois"><div><small>Dès le jour</small>${RGS[i][1]}</div><div><small>Jusqu'au</small>${max}</div><div><small>XP</small>${x.xp}</div></div></div></section>`;
 }
 function profilForm(p,d){
-  const x=stats(p),f=S.players[p].profil;
-  const choix=(k,t,l)=>`<label class="f">${t}<select data-ch="profil" data-k="${k}" data-p="${p}">${l.map(y=>{const ok=y[3](x,p);return `<option value="${y[0]}" ${f[k]===y[0]&&ok?"selected":""} ${ok?"":"disabled"}>${y[1]}${ok?"":" · "+y[2]}</option>`;}).join("")}</select></label>`;
-  return `<details data-profil ${profilOuvert?"open":""}><summary>Personnaliser le profil de ${esc(nm(p))}</summary>${choix("t","Titre",TITRES)}${choix("c","Classe",CLASSES)}
-  <span class="mute">Couleur d'aura</span><div class="auras">${Object.entries(AURAS).map(([k,[n,c]])=>`<button data-a="aura" data-k="${k}" data-p="${p}" aria-pressed="${f.a===k}" style="--c:${c}">${n}</button>`).join("")}</div>
+  const x=stats(p),P=S.players[p],f=P.profil,ouverts=titresDe(p,x),rangs=RANGS_J.filter(y=>x.days>=y[1]);
+  return `<details data-profil ${profilOuvert?"open":""}><summary>Personnaliser le profil de ${esc(nm(p))}</summary>
+  <label class="f">Pseudo<input type="text" maxlength="16" data-ch="profil" data-k="nom" data-p="${p}" value="${esc(nm(p))}"></label>
+  <span class="mute">Emblème</span><div class="emblemes">${Object.entries(EMBLEMES).map(([k,[n]])=>`<button data-a="embleme" data-k="${k}" data-p="${p}" aria-pressed="${!P.pdp&&P.em===k}" aria-label="${n}">${glyphe(k)}<small>${n}</small></button>`).join("")}</div>
+  <label class="f">Ou une photo<input type="file" accept="image/*" data-ch="pdp" data-p="${p}"></label>${P.pdp?`<button class="link" data-a="sanspdp" data-p="${p}">Retirer la photo</button>`:""}
+  <label class="f">Titre équipé<select data-ch="profil" data-k="t" data-p="${p}"><option value="auto">Le plus haut débloqué</option>${ouverts.map(e=>`<option value="${e.id}" ${f.t===e.id?"selected":""}>${e.titre}</option>`).join("")}</select></label>
+  <label class="f">Rang affiché<select data-ch="profil" data-k="c" data-p="${p}"><option value="aucune">Le plus haut débloqué</option>${rangs.map(y=>`<option value="${y[0]}" ${f.c===y[0]?"selected":""}>Rang ${y[0]}</option>`).join("")}</select></label>
+  <span class="mute">Couleur d'aura</span><div class="auras">${Object.entries(AURAS).map(([k,[n,c]])=>{const non=k==="monarque"&&!acquise(QUESTS_CATALOG.find(q=>q.aura===k)||{but:Infinity},p,x);return `<button data-a="aura" data-k="${k}" data-p="${p}" aria-pressed="${f.a===k}" style="--c:${c}" ${non?"disabled":""}>${n}${non?" · 180 j":""}</button>`;}).join("")}</div>
   <label class="f">Devise<input type="text" maxlength="60" data-ch="profil" data-k="m" data-p="${p}" value="${esc(f.m)}"></label></details>`;
 }
-function setProfil(p,k,v){profilOuvert=true;S.players[p].profil={...S.players[p].profil,[k]:v,u:Date.now()};save();}
+function setProfil(p,k,v){profilOuvert=true;if(k==="nom"){setNom(p,v);return;}S.players[p].profil={...S.players[p].profil,[k]:v,u:Date.now()};save();}
 function urgencePanel(p){
   const u=urgences(p).actif; if(!u) return "";
   return `<div class="panel urgence"><h2>Quête d'urgence</h2><p><b>${esc(nm(p))}</b> : 2 séances complètes avant la fin du ${fmt(u.fin)} pour diviser un malus par deux.</p>${bar(u.fait,2,"Quête d'urgence")}<p class="mute">${u.fait} sur 2</p></div>`;
 }
 function vJour(){
-  if(!who) who=moi();
+  const sync=lie2(); if(!who||sync||!PL.includes(who)) who=moi();
   const d=sel,n=jour(d),t=today(),v=verdict();
   let h=`${banniereGage()}<div class="daybar"><button data-a="prev" aria-label="Jour précédent" ${d<=C().start?"disabled":""}>‹</button>
   <div><div class="dl"><b>J${n}</b>${exBadge(cycleEx(d))}</div><span class="mute">${fmt(d,{weekday:"long",day:"numeric",month:"long"})}${d===t?" · aujourd'hui":""}</span></div>
@@ -1125,104 +1254,246 @@ function vJour(){
   if(t<C().start) h+=`<div class="note">Aperçu du jour ${n}. La saisie ouvre le ${fmt(C().start,{weekday:"long",day:"numeric",month:"long"})}, dans ${diff(t,C().start)} jour${diff(t,C().start)>1?"s":""}.</div>`;
   else if(d!==lastDay()) h+=`<div class="note warn">${d>lastDay()?"Aperçu d'un jour à venir : la saisie n'est pas encore ouverte.":"Vous consultez un jour passé."} <button class="link" data-a="totoday">Revenir ${lastDay()===t?"à aujourd'hui":"au dernier jour"}</button></div>`;
   if(C().end&&t>C().end) h+=`<div class="note"><b>Défi terminé.</b> Attendez que la synchronisation soit à jour avant de lire le résultat.</div>`;
-  if(inTruce(d)) h+=`<div class="note warn"><b>Trêve partagée.</b> Les deux séries sont gelées. Une séance reste possible.</div>`;
-  if(C().ckpt&&n%C().ckpt===0) h+=`<div class="note"><b>Checkpoint J${n}.</b> Faites le point à deux : bilan du mois, niveaux, douleurs.</div>`;
+  if(inTruce(d)) h+=`<div class="note warn"><b>Trêve partagée.</b> Les séries sont gelées. Une séance reste possible.</div>`;
+  if(C().ckpt&&n%C().ckpt===0) h+=`<div class="note"><b>Checkpoint J${n}.</b> Faites le point : bilan du mois, niveaux, douleurs.</div>`;
   if(C().end){const all=diff(C().start,C().end)+1,fait=Math.max(0,Math.min(all,diff(C().start,t)+1));h+=`<div class="gauge"><span class="mute">Saison : jour ${fait} sur ${all}</span>${bar(fait,all,"Avancée de la saison")}</div>`;}
   if(v) h+=gagePanel(v);
-  h+=`${selecteur(d)}${urgencePanel(who)}<div style="--neon:${aura(who)}">${playerCard(who,d)}</div>
+  if(!niveauDe(who)) h+=niveauPanel(who);
+  h+=`${sync?"":selecteur(d)}${urgencePanel(who)}<div style="--neon:${aura(who)}">${playerCard(who,d)}</div>
+  ${raidPanel(who)}
   ${eventPanel(d)}
   ${statusPanel(d)}
   ${eventStrip()}
-  <p class="mute" style="text-align:center">${esc(gapText())}</p>
   <button class="cta go" data-a="summary">Copier le résumé du jour</button>
   <div class="grid2"><button data-a="week">Bilan de la semaine</button><button data-a="month">Bilan du mois</button></div>
   <p class="mute">Douleur articulaire ou vive : on arrête et on passe en pause santé.</p>`;
   return h;
 }
+function niveauPanel(p){
+  return `<div class="panel"><h2>Mon niveau</h2><p class="mute">Il ajuste vos objectifs. La guilde le voit sur votre fiche.${niveauDe(p)?"":" Choisissez avant de commencer."}</p>
+  <div class="nivs">${Object.entries(NIVEAUX).map(([k,[n,x]])=>`<button data-a="niveau" data-p="${p}" data-k="${k}" aria-pressed="${niveauDe(p)===k}"><b>${n}</b><small>${x}</small></button>`).join("")}</div></div>`;
+}
 const moisDe=d=>Math.max(0,Math.min(11,(+d.slice(0,4)-+C().start.slice(0,4))*12+(+d.slice(5,7))-+C().start.slice(5,7)));
 function palierGage(v){
   return moisDe(v?.why==="forfait"?S.players[v.loser].forfeit.d:v?C().end:lastDay());
 }
-const tiret=g=>`${g.km} km de course OU ${g.velo} km à vélo`;
+/* raid : objectif du mois m (0 à 11) ; en cas d'abandon, le reste jusqu'à 40 points, le tout ajusté au niveau */
+const objectif=(p,i)=>r1((7+3*i)*multM(p)), gageDe=(p,i)=>r1((33-3*i)*multM(p));
+const moisCle=i=>ymk(+C().start.slice(0,4),+C().start.slice(5,7)-1+i);
+const sorties=p=>Object.values(S.raids).filter(x=>x.p===p&&!x.del);
+const points=l=>r1(l.reduce((n,x)=>n+x.q*RK[x.k][2],0));
+const raidMois=(p,i)=>points(sorties(p).filter(x=>!x.g&&x.d.slice(0,7)===moisCle(i)));
+function raidForm(p,g){
+  const x=g?"g":"";
+  return `<div class="grid2"><label class="f">Discipline<select id="rk${x}" data-ch="raidk">${Object.entries(RK).map(([k,v])=>`<option value="${k}" ${raidK===k?"selected":""}>${v[0]} (${v[1]})</option>`).join("")}</select></label>
+  <label class="f">Distance ou tours<input type="number" inputmode="decimal" step="any" min="0" id="rq${x}" data-draft="rq${x}" value="${esc(draft["rq"+x]??"")}" placeholder="ex. 3"></label></div>
+  <button class="cta" data-a="raid" data-p="${p}" data-k="${x}">Ajouter au raid</button>`;
+}
+function listeSorties(p,f){
+  const l=sorties(p).filter(f).sort((a,b)=>b.d.localeCompare(a.d)||b.u-a.u).slice(0,12);
+  return l.length?`<ul class="log">${l.map(x=>`<li>${fmt(x.d)} · ${RK[x.k][0]} ${x.q} ${RK[x.k][1]} = <b>${points([x])} pt</b> ${mien(p)?`<button class="link" data-a="raiddel" data-p="${p}" data-k="${x.id}" aria-label="Supprimer cette sortie">Supprimer</button>`:""}</li>`).join("")}</ul>`:"";
+}
+let raidK="course";
+function raidPanel(p){
+  if(S.players[p].forfeit) return "";
+  const i=moisDe(lastDay()),o=objectif(p,i),f=raidMois(p,i);
+  return `<section class="panel raid"><h2>Raid du mois</h2><p class="mute">Rang ${RANGS12[i]} · course, vélo, natation ou corde, au choix.</p>
+  <div class="kv"><span>Accompli</span><b>${f} / ${o} pt</b></div>${bar(f,o,"Raid du mois")}
+  <p>${f>=o?"<b>Raid du mois accompli ✓</b>":`Reste <b>${r1(o-f)} pt</b>`}</p>
+  ${openPause(p)?`<div class="note">Pause santé : raid suspendu.</div>`:today()>=C().start?raidForm(p,false):`<p class="mute">La saisie ouvre le ${fmt(C().start,{day:"numeric",month:"long"})}.</p>`}
+  ${listeSorties(p,x=>!x.g&&x.d.slice(0,7)===moisCle(i))}
+  <p class="mute">1 pt = 1 km de course, 6 km de vélo ou environ 290 m de natation. 100 tours de corde = 0,12 pt. Arrêtez à la douleur.</p></section>`;
+}
 /* délai : 7 jours, prolongeable ; les jours de pause santé ne comptent pas */
 function delaiGage(v){
   const from=v.why==="forfait"?S.players[v.loser].forfeit.d:add(C().end,1);
-  let fin=add(from,7+(S.gage.add||0));
+  let fin=add(from,7+(S.gages[v.loser]?.add||0));
   for(let d=from;d<=fin&&diff(from,d)<3700;d=add(d,1)) if(paused(v.loser,d)) fin=add(fin,1);
   return fin;
 }
 function banniereGage(){
-  const t=today(),mi=moisDe(lastDay()),g=PALIERS[mi],suiv=PALIERS[mi+1];
-  const debut=iso(Date.UTC(+C().start.slice(0,4),+C().start.slice(5,7)-1+mi+1,1));
-  const quand=t<C().start?`Le défi commence dans ${diff(t,C().start)} j.`:suiv?`Baisse dans ${Math.max(1,diff(t,debut))} j : ${suiv.km} km ou ${suiv.velo} km.`:"Dernier palier : l'épilogue.";
-  return `<button class="menace" data-a="paliers" aria-label="Menace de gage, ${g.j}, ${g.n} : ${tiret(g)}. Voir les 12 paliers">
-  <span class="mt">⚠ Menace de gage · ${g.j} · <span class="rang r-${g.r}">${g.n}</span></span>
-  <span class="mv">En cas d'abandon : <b>${g.km} km</b> course <i>ou</i> <b>${g.velo} km</b> vélo</span>
-  <span class="frise" aria-hidden="true">${PALIERS.map((x,i)=>`<span class="r-${x.r}${i===mi?" now":i<mi?" past":""}">${x.r==="Nation"?"N":x.r}<small>${i<mi?"✓":i+1}</small></span>`).join("")}</span>
-  <span class="mq">${quand} Détail des 12 paliers ›</span></button>`;
+  const t=today(),i=moisDe(lastDay()),p=lie2()?moi():who||moi(),g=gageDe(p,i),o=objectif(p,i),f=raidMois(p,i);
+  const debut=iso(Date.UTC(+C().start.slice(0,4),+C().start.slice(5,7)-1+i+1,1));
+  const quand=t<C().start?`Le défi commence dans ${diff(t,C().start)} j.`:i<11?`Mois ${i+2} dans ${Math.max(1,diff(t,debut))} j : objectif ${objectif(p,i+1)} pt, gage ${gageDe(p,i+1)} pt.`:"Dernier rang : l'épilogue.";
+  return `<button class="menace" data-a="paliers" aria-label="Menace de gage, mois ${i+1}, rang ${RANGS12[i]}. Voir les 12 mois">
+  <span class="mt">⚠ Menace de gage · Mois ${i+1} · <span class="rang r-${RANGS12[i]}">Rang ${RANGS12[i]}</span></span>
+  <span class="mv">${i<11?`En cas d'abandon : <b>${g} pt</b>`:"<b>Plus de gage</b> : allez au bout"}</span>
+  <span class="mv">Objectif du mois : <b>${f} / ${o} pt</b></span>
+  <span class="frise" aria-hidden="true">${RANGS12.map((x,k)=>`<span class="r-${x}${k===i?" now":k<i?" past":""}">${x==="Nation"?"N":x}<small>${k<i?"✓":k+1}</small></span>`).join("")}</span>
+  <span class="mq">${quand} Détail des 12 mois ›</span></button>`;
 }
-const listePaliers=()=>`<ol class="paliers">${PALIERS.map((g,i)=>`<li${i===moisDe(lastDay())?' aria-current="true"':""}><span class="rang r-${g.r}">${g.n}</span><b>${g.j} : ${g.km} km course ou ${g.velo} km vélo</b><small>Bonus : ${g.b}</small></li>`).join("")}</ol>
-  <p class="mute">Référence de 7 jours, prolongeable d'un commun accord. Fractionnez en plusieurs sorties, arrêtez à la douleur. Suspendu pendant une pause santé. S'ajoute au repas plafonné ; le « Défi maison » peut remplacer la distance.</p>`;
-let palierVu=0;
-const gageChoisi=()=>S.gage.custom.trim()||(PALIERS[palierVu].o.includes(S.gage.ch)?S.gage.ch:"");
-function gageFields(label,i){
-  palierVu=i; const g=PALIERS[i];
-  return `<p><span class="rang r-${g.r}">${g.j}</span><b>${g.n}</b></p>
-  <label class="f">${label}<select data-ch="gage"><option value="">Choisir…</option>${g.o.map(c=>`<option ${S.gage.ch===c?"selected":""}>${esc(c)}</option>`).join("")}</select></label>
-  <p class="mute">Bonus : ${g.b}.</p>
-  <label class="f">Défi maison (remplace la liste s'il est rempli)<input type="text" id="gcustom" maxlength="200" value="${esc(S.gage.custom)}"></label>
-  <p>Défi retenu : <b id="gchoice">${esc(gageChoisi()||"à choisir")}</b></p>
-  <p class="mute">On fractionne si besoin, jamais jusqu'à l'échec, et on s'arrête à la douleur. Douleur inhabituelle, muscle gonflé ou urines foncées ensuite : consulter en urgence.</p>`;
+function listePaliers(){
+  const i=moisDe(lastDay()),p=lie2()?moi():who||moi();
+  return `<ol class="paliers">${RANGS12.map((x,k)=>`<li${k===i?' aria-current="true"':""}><span class="rang r-${x}">Rang ${x}</span><b>Mois ${k+1} : ${objectif(p,k)} pt à faire</b><small>${k<11?`Gage si abandon : ${gageDe(p,k)} pt`:"Aucun gage"}</small></li>`).join("")}</ol>
+  <p class="mute">Valeurs ajustées à votre niveau. 1 pt = 1 km de course, 6 km de vélo, environ 290 m de natation. Gage : 7 jours, prolongeable d'un commun accord, suspendu en pause santé.</p>`;
 }
 function gagePanel(v){
   if(v.tie) return `<div class="note warn"><b>Égalité à la fin du défi.</b> Personne ne paie, on partage l'addition.</div>`;
-  const w=other(v.loser);
-  return `<div class="panel" style="border-color:var(--warn)"><h2>Gage pour ${esc(nm(v.loser))}</h2>
-  <p>${esc(nm(w))} gagne (${v.why}).</p><p>1. ${esc(nm(v.loser))} paie le repas, <b>${C().budget} € maximum</b>.</p>
-  ${openPause(v.loser)?`<div class="note warn"><b>Gage sportif en attente.</b> ${esc(nm(v.loser))} est en pause santé : il se choisira à la reprise.</div>`:gageFields(`2. Gage sportif choisi par ${esc(nm(w))}`,palierGage(v))}
-  ${S.gage.done?`<div class="note"><b>Gage accompli ✓</b></div>`:`<p>À faire avant le <b>${fmt(delaiGage(v))}</b>${openPause(v.loser)?" (délai suspendu)":""}.</p>`}
-  <div class="grid2"><button data-a="gdone">${S.gage.done?"Pas encore fini":"Gage accompli ✓"}</button><button data-a="gplus">+7 jours</button></div>
-  ${openPause(v.loser)?`<button data-a="gresume" data-p="${v.loser}">Fin de la pause santé</button>`:`<button class="link" data-a="gpause" data-p="${v.loser}">Mettre le gage en pause santé</button>`}</div>`;
+  const L=v.loser,i=palierGage(v),G=S.gages[L]||{custom:"",add:0,done:false},pause=openPause(L),gagnant=PL.length>2?"La guilde":nm(PL.find(x=>x!==L));
+  let corps;
+  if(i>=11) corps=`<p>2. Rang E atteint : <b>aucun gage sportif</b>.</p>`;
+  else{const o=gageDe(L,i),f=points(sorties(L).filter(x=>x.g));
+    corps=`<p>2. Gage sportif : <b>${o} pt</b>, au choix entre course, vélo, natation et corde.</p>${bar(f,o,"Gage sportif")}<p class="mute">${f} / ${o} pt · reste ${r1(Math.max(0,o-f))} pt</p>
+    ${pause?`<div class="note warn">Gage en attente : pause santé.</div>`:mien(L)?raidForm(L,true):""}${listeSorties(L,x=>x.g)}`;}
+  return `<div class="panel" style="border-color:var(--warn)"><h2>Gage pour ${esc(nm(L))}</h2>
+  <p>${esc(gagnant)} gagne (${v.why}).</p><p>1. ${esc(nm(L))} paie le repas, <b>${C().budget} € maximum</b>.</p>${corps}
+  <label class="f">Défi maison (facultatif)<input type="text" id="gcustom" data-p="${L}" maxlength="200" value="${esc(G.custom)}"></label>
+  ${G.done?`<div class="note"><b>Gage accompli ✓</b></div>`:`<p>À faire avant le <b>${fmt(delaiGage(v))}</b>${pause?" (délai suspendu)":""}.</p>`}
+  <div class="grid2"><button data-a="gdone" data-p="${L}">${G.done?"Pas encore fini":"Gage accompli ✓"}</button><button data-a="gplus" data-p="${L}">+7 jours</button></div>
+  ${pause?`<button data-a="gresume" data-p="${L}">Fin de la pause santé</button>`:`<button class="link" data-a="gpause" data-p="${L}">Mettre le gage en pause santé</button>`}</div>`;
+}
+const majGage=(p,o)=>{S.gages[p]={custom:"",add:0,done:false,...S.gages[p],...o,u:Date.now()};save();};
+/* les autres ne reçoivent qu'un pourcentage : jamais les objectifs, qui trahiraient le niveau */
+function publier(){
+  if(today()<C().start) return;
+  const v=verdict(),i=moisDe(lastDay()),ym=moisCle(i);
+  (lie2()?[moi()]:PL).forEach(p=>{
+    const P=S.players[p]; if(!P) return;
+    const raid=pct(raidMois(p,i),objectif(p,i)),gage=v&&v.loser===p?pct(points(sorties(p).filter(x=>x.g)),gageDe(p,palierGage(v))):-1,a=P.pub;
+    if(a&&a.ym===ym&&a.raid===raid&&a.gage===gage) return;
+    if(!a&&!raid&&gage<0) return;
+    P.pub={ym,raid,gage,u:Date.now()};P.u=Date.now();save();
+  });
+}
+function setNom(p,v){v=String(v).trim().slice(0,16);if(!v||v===nm(p))return;S.players[p].nom=v;S.players[p].nu=Date.now();touch(p);}
+async function editPseudo(p){
+  const rep=ask("Votre pseudo",`<input type="text" id="pseudo-in" maxlength="16" value="${esc(nm(p))}" aria-label="Pseudo">`,"Enregistrer");
+  const c=$("pseudo-in");let v=c.value;c.oninput=()=>v=c.value;
+  if(await rep){setNom(p,v);render();}
+}
+function chargerPdp(p,file){
+  const img=new Image(),url=URL.createObjectURL(file);
+  img.onload=()=>{const c=document.createElement("canvas");c.width=c.height=96;const t=Math.min(img.width,img.height);
+    c.getContext("2d").drawImage(img,(img.width-t)/2,(img.height-t)/2,t,t,0,0,96,96);URL.revokeObjectURL(url);
+    Object.assign(S.players[p],{pdp:c.toDataURL("image/jpeg",.8),pdu:Date.now()});touch(p);profilOuvert=true;render();toast("Photo enregistrée");};
+  img.onerror=()=>{URL.revokeObjectURL(url);toast("Image illisible");};img.src=url;
+}
+const avatar=(p,g)=>{const u=S.players[p].pdp,k=S.players[p].em,cl="pdp"+(g?" g":"");return u?`<img class="${cl}" style="--c:${aura(p)}" src="${u}" alt="">`:`<span class="${cl}" style="--c:${aura(p)}" aria-hidden="true">${EMBLEMES[k]?glyphe(k):esc(nm(p).slice(0,1).toUpperCase())}</span>`;};
+/* ---------- onglet Stats : fiches publiques et classement ---------- */
+let fiche="";
+const taux=x=>x.days+x.missed?Math.round(100*x.days/(x.days+x.missed)):null, tx=x=>taux(x)===null?"–":taux(x)+" %";
+function raidPct(p){const i=moisDe(lastDay());if(!cache(p))return pct(raidMois(p,i),objectif(p,i));const u=S.players[p].pub;return u&&u.ym===moisCle(i)?u.raid:0;}
+const classement=()=>PL.map(p=>({p,x:stats(p)})).sort((a,b)=>(taux(b.x)??-1)-(taux(a.x)??-1)||b.x.streak-a.x.streak||b.x.xp-a.x.xp);
+let qJoueur="",qCat="jours",qSt="";
+const ETATS={ok:"Débloquée",cours:"En cours",non:"Verrouillée"};
+const lisible=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),z=t%60,d=n=>String(n).padStart(2,"0");return h?h+" h"+(m?" "+d(m):""):m?m+" min"+(z?" "+d(z):""):z+" s";};
+const VOL={p:["Pompes","reps","pompes","classiques, surélevées, sur les genoux"],s:["Squats et fentes","reps","squats et fentes","squats, fentes avant, arrière, bulgares, split squats"],g:["Gainage","s","de gainage","planche, gainage latéral, hollow"]};
+/* états : la première quête de jours non acquise, et la première de chaque exercice, sont en cours */
+function etatsQ(p,x){
+  const parti=today()>=C().start,vus=new Set();
+  return QUESTS_CATALOG.map(q=>{
+    if(acquise(q,p,x)) return{q,e:"ok"};
+    if(q.cat==="bonus") return{q,e:parti?"cours":"non"};
+    const premier=!vus.has(q.mesure); vus.add(q.mesure);
+    return{q,e:parti&&premier?"cours":"non"};
+  });
+}
+function carteQuete(p,x,{q,e}){
+  const fait=e==="ok"?q.but:Math.min(faitQ(q,p,x),q.but),v=VOL[q.mesure];
+  const cond=q.consigne||(q.cat==="jours"?`Réussir ${q.but} jour${q.but>1?"s":""} : quête du jour validée ou report soldé`:`Cumuler ${q.mesure==="g"?lisible(q.but):q.but} ${v[2]}, toutes variantes`);
+  return `<article class="quete ${e}" data-q="${q.id}"><div class="qt"><h3>${nomQ(q)}</h3><span class="etat">${e==="ok"?"✓ ":e==="non"?"🔒 ":""}${ETATS[e]}</span></div>
+  <p class="mute">${cond}</p><div class="kv"><span>Progression${q.mesure==="g"?` · ${lisible(fait)} sur ${lisible(q.but)}`:""}</span><b>[${fait}/${q.but}]</b></div>${bar(fait,q.but,nomQ(q))}
+  <div class="puces">${gainsQ(q).map(g=>`<span>${g}</span>`).join("")}</div></article>`;
+}
+function vQuetes(){
+  if(!PL.includes(qJoueur)) qJoueur=moi();
+  const p=qJoueur,x=stats(p),tous=etatsQ(p,x),finies=tous.filter(y=>y.e==="ok").length,vus=tous.filter(y=>y.q.cat===qCat&&(!qSt||y.e===qSt));
+  const btn=(a,k,sel,html)=>`<button data-a="${a}" data-k="${k}" aria-pressed="${sel===k}">${html}</button>`;
+  const cartes=l=>l.map(y=>carteQuete(p,x,y)).join("");
+  const corps=qCat!=="volume"?cartes(vus):Object.entries(VOL).map(([m,[n,u,,variantes]])=>{const l=vus.filter(y=>y.q.mesure===m);
+    return l.length?`<h3 class="qg">${n} · toutes variantes</h3><p class="mute">Cumul : <b>${m==="g"?`${x.tot.g} s (${lisible(x.tot.g)})`:`${x.tot[m]} ${u}`}</b> · ${variantes} : tout compte.</p>${cartes(l)}`:"";}).join("");
+  return `<div class="panel"><h2>Quêtes</h2>
+  <label class="f">Joueur<select data-ch="qj">${PL.map(q=>`<option value="${q}" ${q===p?"selected":""}>${esc(nm(q))}${q===moi()?" (moi)":""}</option>`).join("")}</select></label>
+  <p><b>${esc(nm(p))}</b> · Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}<br><span class="mute">${x.days} jour${x.days>1?"s":""} réussi${x.days>1?"s":""} · ${finies} quête${finies>1?"s":""} débloquée${finies>1?"s":""} sur ${QUESTS_CATALOG.length}</span></p>
+  <div class="qf" role="group" aria-label="Type de quêtes">${btn("qcat","jours",qCat,"Jours réussis<small>Équité</small>")}${btn("qcat","volume",qCat,"Volume cumulé<small>Variantes incluses</small>")}${btn("qcat","bonus",qCat,"Bonus<small>Défis spéciaux</small>")}</div>
+  <div class="qf qs" role="group" aria-label="Statut">${[["","Toutes"],["cours","En cours"],["ok","Débloquées"],["non","Verrouillées"]].map(([k,n])=>btn("qst",k,qSt,n)).join("")}</div></div>
+  <div class="panel">${qCat==="jours"?`<p class="mute">Mêmes seuils pour les trois niveaux : seul le nombre de jours réussis compte.</p>`:""}${corps||`<p class="mute">Aucune quête avec ce statut${today()<C().start?" : tout s'ouvre le "+fmt(C().start,{day:"numeric",month:"long"}):""}.</p>`}</div>`;
+}
+/* notification du Système et ligne de journal au premier déblocage */
+let qT=0;
+function majQuetes(){
+  if(today()<C().start) return;
+  const lieA=typeof lien!=="undefined"&&lien, neuves=[];
+  (lieA?[lien.player]:PL).forEach(p=>{
+    const P=S.players[p]; if(!P) return; const x=stats(p); P.q=P.q||{};
+    QUESTS_CATALOG.filter(q=>!P.q[q.id]&&faitQ(q,p,x)>=q.but).forEach(q=>{
+      P.q={...fusionQ(P.q,{[q.id]:{d:today(),but:q.but}})};
+      const txt=`Quête débloquée : ${nomQ(q)} (${gainsQ(q).join(", ")})`;
+      if(!S.log.some(l=>l.p===p&&l.txt===txt)) S.log.push({at:Date.now(),txt,p,q:1});
+      neuves.push({p,q});
+    });
+  });
+  if(!neuves.length) return;
+  save(); annoncer(neuves);
+}
+function annoncer(l){
+  let b=document.getElementById("sysq");
+  if(!b){b=document.createElement("div");b.id="sysq";b.setAttribute("role","status");document.body.appendChild(b);
+    b.addEventListener("click",e=>{const a=e.target.closest("button");if(!a)return;b.hidden=true;b.innerHTML="";if(a.dataset.voir){qCat=a.dataset.voir;qSt="ok";qJoueur=a.dataset.p;if(location.hash==="#quetes")render();else location.hash="quetes";}});}
+  const lignes=l.map(({p,q})=>`<li><b>${nomQ(q)}</b>${(typeof lien!=="undefined"&&lien)?"":" · "+esc(nm(p))}<small>${gainsQ(q).join(" · ")}</small></li>`).join("");
+  const deja=b.querySelector("ul")?.innerHTML||"";
+  b.innerHTML=`<p class="sys">[ SYSTÈME ]</p><p><b>Quête${(deja+lignes).split("<li>").length>2?"s":""} débloquée${(deja+lignes).split("<li>").length>2?"s":""}</b></p><ul>${deja+lignes}</ul><div class="grid2"><button data-voir="${l[0].q.cat}" data-p="${l[0].p}">Voir</button><button>Compris</button></div>`;
+  b.hidden=false;
+}
+function vStats(){
+  if(!PL.includes(fiche)) fiche=moi();
+  const p=fiche,x=stats(p),P=S.players[p],n=niveau(x.xp),l=classement(),fin=lastDay();
+  const info=(t,v)=>`<div><dt>${t} :</dt><dd>${v}</dd></div>`;
+  const jours=Array.from({length:28},(_,i)=>add(fin,i-27)).filter(d=>d>=C().start);
+  const ligne=({p:q,x:y},i)=>`<li><button data-a="fiche" data-k="${q}" aria-pressed="${q===p}"><b class="pos">${i+1}</b>${avatar(q)}<span><b>${esc(nm(q))}</b><small>${tx(y)} · série ${y.streak} · ${y.xp} XP</small></span></button></li>`;
+  const forme=PL.length===2?"duo":PL.length<=6?"grille":"liste";
+  return `<section class="panel st fiche" style="--aura:${aura(p)}"><h2>Fiche Status</h2>
+  <label class="f">Joueur<select data-ch="fiche">${PL.map(q=>`<option value="${q}" ${q===p?"selected":""}>${esc(nm(q))} · Rang ${rangAff(q,stats(q))}${q===moi()?" (moi)":""}</option>`).join("")}</select></label>
+  <div class="tete">${avatar(p,1)}<div><b>${esc(nm(p))}</b><small>Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}</small>${P.profil.m?`<em>« ${esc(P.profil.m)} »</em>`:""}</div></div>
+  <dl>${info("Niveau",n)}${info("Rang",rangAff(p,x))}${info("Difficulté",niveauDe(p)?NIVEAUX[niveauDe(p)][0]:"Pas encore choisie")}${info("Pompes",x.tot.p)}${info("Squats",x.tot.s)}${info("Gainage",x.tot.g+" s")}${info("XP",x.xp+" / "+seuil(n+1))}${info("Série",x.streak+" j")}${info("Jours validés",x.days)}${info("Jours manqués",x.missed)}${info("Validation",tx(x))}${info("Jokers",jokersLeft(p,fin)+" / "+C().jokers)}${info("Raid du mois",raidPct(p)+" %")}${info("Aujourd'hui",statutJour(p,today()<C().start?C().start:today()))}</dl>
+  ${bar(x.xp-seuil(n),seuil(n+1)-seuil(n),"Expérience")}
+  <p class="mute">Titres débloqués</p><div class="puces">${titresDe(p,x).map(e=>`<span>${e.titre}</span>`).join("")||"<span class='off'>Aucun pour l'instant</span>"}</div>
+  ${badgesDe(p,x).length?`<p class="mute">Badges</p><div class="puces">${badgesDe(p,x).map(b=>`<span>★ ${b}</span>`).join("")}</div>`:""}
+  ${jours.length?`<p class="mute">Historique, ${jours.length} dernier${jours.length>1?"s":""} jour${jours.length>1?"s":""}</p><div class="histo">${jours.map(d=>{const k=mark(p,d);return `<span title="${fmt(d)}">${k?badge(k,p):"·"}<small>${+d.slice(8)}</small></span>`;}).join("")}</div>`:`<p class="mute">L'historique commence le ${fmt(C().start,{day:"numeric",month:"long"})}.</p>`}
+  ${p===moi()?profilForm(p,fin):""}</section>
+  <div class="panel"><h2>Compétition</h2><p class="mute">Classement par taux de validation, puis série, puis XP. ${PL.length} joueurs.</p>
+  ${l.length>6?`<div class="podium">${l.slice(0,3).map((y,i)=>`<button data-a="fiche" data-k="${y.p}">${avatar(y.p)}<b>${["🥇","🥈","🥉"][i]} ${esc(nm(y.p))}</b><small>${tx(y.x)}</small></button>`).join("")}</div>`:""}
+  <ol class="classement ${forme}">${l.map(ligne).join("")}</ol></div>`;
 }
 
 function chart(){
   const ex=chartEx,g=calendaire(ex),span=C().end?diff(C().start,C().end)+1:90,N=g?span:C().end?Math.max(2,Math.ceil(span/3)):30,W=320,H=170,L=34,R=8,T=10,B=22;
-  const data=PL.map(p=>Array.from({length:N},(_,i)=>g?formule(p,ex,i+1):curve(p,ex,i)));
+  const ps=lie2()?[moi()]:PL,data=ps.map(p=>Array.from({length:N},(_,i)=>g?formule(p,ex,i+1):curve(p,ex,i)));
   const max=Math.ceil(Math.max(...data.flat())*1.1/5)*5;
   const x=i=>L+i*(W-L-R)/Math.max(1,N-1), y=v=>T+(1-v/max)*(H-T-B);
-  const same=data[0].every((v,i)=>v===data[1][i]);
+  const same=data.length>1&&data[0].every((v,i)=>v===data[1][i]);
   let s=`<svg id="cv" viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Objectif prévu, ${EX[ex].n}" style="touch-action:pan-y">`;
   [0,.5,1].forEach(f=>{const v=Math.round(max*f);s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${L-5}" y="${y(v)+4}" text-anchor="end">${v}</text>`;});
   [1,Math.round(N/3),Math.round(2*N/3),N].forEach(i=>s+=`<text x="${x(i-1)}" y="${H-5}" text-anchor="${i===N?"end":i===1?"start":"middle"}">${i===1?(g?"J1":"passage 1"):g?"J"+i:i}</text>`);
-  data.forEach((a,k)=>s+=`<polyline fill="none" stroke="var(--${k?"b":"a"})" stroke-width="2" ${k&&same?'stroke-dasharray="6 6"':""} points="${a.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`);
+  data.forEach((a,k)=>s+=`<polyline fill="none" stroke="${coul(ps[k])}" stroke-width="2" ${k&&same?'stroke-dasharray="6 6"':""} points="${a.map((v,i)=>x(i)+","+y(v)).join(" ")}"/>`);
   s+=`<line id="cx" y1="${T}" y2="${H-B}" stroke="var(--mute)" visibility="hidden"/></svg>`;
-  return{s,data,x,W,L,R,N,g};
+  return{s,data,ps,x,W,L,R,N,g};
 }
 function vSuivi(){
-  const a=stats("A"),b=stats("B"),sign=n=>n>0?"+"+n:String(n),now=lastDay();
-  const rows=[["Jours validés",a.days,b.days],["Jours manqués",a.missed,b.missed],["Série en cours",a.streak,b.streak],...EXS.map(x=>[EX[x].n+(x==="g"?" (s)":""),a.tot[x],b.tot[x]]),["Jokers restants",jokersLeft("A",now),jokersLeft("B",now)],["Boucliers",shields("A"),shields("B")],["Reports en cours",pendings("A").length,pendings("B").length]];
+  const ps=lie2()?[moi()]:PL,st=ps.map(p=>stats(p)),now=lastDay();
+  const rows=[["Jours validés",st.map(x=>x.days)],["Jours manqués",st.map(x=>x.missed)],["Série en cours",st.map(x=>x.streak)],...EXS.map(k=>[EX[k].n+(k==="g"?" (s)":""),st.map(x=>x.tot[k])]),["Jokers restants",ps.map(p=>jokersLeft(p,now))],["Boucliers",ps.map(shields)],["Reports en cours",ps.map(p=>pendings(p).length)]];
   const c=chart(),ck=C().ckpt,next=ck?Math.ceil(Math.max(1,jour(now))/ck)*ck:0,nd=next?add(C().start,next-1):"";
   const pts=(c.g?[1,4,7,10,30,90,180,c.N]:[1,Math.round(c.N/4),Math.round(c.N/2),Math.round(c.N*3/4),c.N]).filter(i=>i>0&&i<=c.N);
-  return `<div class="panel"><h2>Face à face</h2><p>${esc(gapText())}</p><div class="scroll"><table><tr><th></th>${PL.map(p=>`<th><span class="dot" style="background:var(--${p.toLowerCase()})"></span>${esc(nm(p))}</th>`).join("")}<th>Écart A−B</th></tr>
-  ${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${sign(r[1]-r[2])}</td></tr>`).join("")}</table></div>
+  const tetes=c.ps.map(p=>`<th><span class="dot" style="background:${coul(p)}"></span>${esc(nm(p))}</th>`).join("");
+  return `<div class="panel"><h2>${lie2()?"Mes chiffres":"Face à face"}</h2><p>${esc(gapText())}</p><div class="scroll"><table><tr><th></th>${tetes}</tr>
+  ${rows.map(([t,v])=>`<tr><td>${t}</td>${v.map(y=>`<td>${y}</td>`).join("")}</tr>`).join("")}</table></div>
   ${next&&(!C().end||nd<=C().end)?`<p class="mute">Prochain checkpoint : J${next}, le ${fmt(nd,{day:"numeric",month:"long"})}</p>`:""}</div>
   ${fantome()}
   <div class="panel"><h2>Courbe de progression</h2><select data-ch="chartex" aria-label="Exercice">${EXS.map(x=>`<option value="${x}" ${x===chartEx?"selected":""}>${EX[x].n}</option>`).join("")}</select>
-  <p class="mute">${PL.map(p=>`<span class="dot" style="background:var(--${p.toLowerCase()})"></span>${esc(nm(p))}`).join(" &nbsp; ")}<br>${rythme(chartEx)}</p>
+  <p class="mute">${rythme(chartEx)}${lie2()?", ajusté à votre niveau":""}</p>
   ${c.s}<p class="mute" id="tip">Touchez la courbe pour lire les valeurs.</p>
-  <div class="scroll"><table><tr><th>${c.g?"Jour":"Passage"}</th>${PL.map(p=>`<th>${esc(nm(p))}</th>`).join("")}</tr>${pts.map(i=>`<tr><td>${i}</td>${c.data.map(a=>`<td>${chartEx==="g"?duree(a[i-1]):a[i-1]}</td>`).join("")}</tr>`).join("")}</table></div>
-  <p class="mute">${c.g?"La progression suit le jour du défi, même les jours où l'exercice n'est pas au programme.":`Un exercice revient tous les 3 jours, donc ${c.N} passages couvrent ${C().end?"tout le défi":"environ 3 mois"}.`} Courbe hors allègements (tempo, pause en bas, reprise douce).</p></div>
-  <div class="panel"><h2>Gage en jeu</h2><p class="mute">Repas à ${C().budget} € maximum et un gage sportif qui s'allège avec le temps. Palier si la défaite tombait aujourd'hui :</p>${gageFields("Gage sportif",palierGage())}</div>`;
+  <div class="scroll"><table><tr><th>${c.g?"Jour":"Passage"}</th>${tetes}</tr>${pts.map(i=>`<tr><td>${i}</td>${c.data.map(a=>`<td>${chartEx==="g"?duree(a[i-1]):a[i-1]}</td>`).join("")}</tr>`).join("")}</table></div>
+  <p class="mute">${c.g?"La progression suit le jour du défi.":`Un exercice revient tous les 3 jours.`} Courbe hors allègements.</p></div>`;
 }
 function fantome(){
-  const me=moi(),riv=other(me),serie=p=>{const m=[];stats(p,null,null,(d,xp)=>m.push([d,xp]));return new Map(m);};
+  const me=moi(),riv=fiche&&fiche!==me&&PL.includes(fiche)?fiche:PL.filter(p=>p!==me).sort((x,y)=>stats(y).xp-stats(x).xp)[0],serie=p=>{const m=[];stats(p,null,null,(d,xp)=>m.push([d,xp]));return new Map(m);};
   const A=serie(me),B=serie(riv),fin=lastDay(),n=Math.min(30,Math.max(0,diff(C().start,fin)+1));
   if(n<2) return `<div class="panel"><h2>Fantôme du rival</h2><p class="mute">La courbe apparaît dès le deuxième jour du défi.</p></div>`;
   const jours=Array.from({length:n},(_,i)=>add(fin,i-n+1)),a=jours.map(d=>A.get(d)??0),b=jours.map(d=>B.get(add(d,-7))??0);
   const max=Math.max(10,...a,...b),pts=l=>l.map((v,i)=>(6+i*308/(n-1))+","+(118-v/max*108)).join(" "),e=a[n-1]-b[n-1];
   return `<div class="panel"><h2>Fantôme du rival</h2><p>${e>=0?`Vous avez <b>${e} XP d'avance</b>`:`Il vous manque <b>${-e} XP</b>`} sur ${esc(nm(riv))} d'il y a 7 jours.</p>
   <svg viewBox="0 0 320 124" width="100%" role="img" aria-label="XP cumulée, vous et le rival à J moins 7"><line x1="6" x2="314" y1="118" y2="118" stroke="var(--line)"/>
-  <polyline fill="none" stroke="var(--${me.toLowerCase()})" stroke-width="2.5" points="${pts(a)}"/><polyline fill="none" stroke="var(--${riv.toLowerCase()})" stroke-width="2" stroke-dasharray="5 5" points="${pts(b)}"/></svg>
+  <polyline fill="none" stroke="${coul(me)}" stroke-width="2.5" points="${pts(a)}"/><polyline fill="none" stroke="${coul(riv)}" stroke-width="2" stroke-dasharray="5 5" points="${pts(b)}"/></svg>
   <p class="mute">Trait plein : ${esc(nm(me))} (${a[n-1]} XP). Pointillés : ${esc(nm(riv))} à J−7 (${b[n-1]} XP). ${n} derniers jours.</p></div>`;
 }
 function bindChart(){
@@ -1230,15 +1501,15 @@ function bindChart(){
   const show=ev=>{const r=svg.getBoundingClientRect();const px=(ev.clientX-r.left)/r.width*c.W;
     const i=Math.max(0,Math.min(c.N-1,Math.round((px-c.L)/(c.W-c.L-c.R)*(c.N-1))));
     const l=$("cx");l.setAttribute("x1",c.x(i));l.setAttribute("x2",c.x(i));l.setAttribute("visibility","visible");
-    $("tip").textContent=`${c.g?"Jour":"Passage"} ${i+1} : ${nm("A")} ${c.data[0][i]}, ${nm("B")} ${c.data[1][i]} ${EX[chartEx].u}`;};
+    $("tip").textContent=`${c.g?"Jour":"Passage"} ${i+1} : ${c.ps.map((p,k)=>nm(p)+" "+c.data[k][i]).join(", ")} ${EX[chartEx].u}`;};
   svg.addEventListener("pointermove",show); svg.addEventListener("pointerdown",show);
 }
 function guilde(){
-  const ps=lie2()?[other(moi()),moi()]:PL;
+  const ps=PL;
   const lignes=ps.map(p=>{
     const e=entriesOf(p).filter(success).pop(); if(!e) return `<p class="mute">${esc(nm(p))} : pas encore de validation.</p>`;
     const k=p+"|"+e.d,x=S.reactions[k]?.r||"",mien=lie2()&&p===moi();
-    return `<p><b>${esc(nm(p))}</b> · ${fmt(e.d)} · ${esc(qte(e.ex,e.st==="valid"?e.val:e.rs.val))}${x?` · <b>${x}</b>`:""}</p>${mien?"":`<div class="react">${REACTIONS.map(y=>`<button data-a="react" data-k="${k}" data-r="${y}" aria-pressed="${x===y}">${y}</button>`).join("")}</div>`}`;
+    return `<p><b>${esc(nm(p))}</b> · ${fmt(e.d)} · ${cache(p)?"a validé sa quête":esc(qte(e.ex,e.st==="valid"?e.val:e.rs.val))}${x?` · <b>${x}</b>`:""}</p>${mien?"":`<div class="react">${REACTIONS.map(y=>`<button data-a="react" data-k="${k}" data-r="${y}" aria-pressed="${x===y}">${y}</button>`).join("")}</div>`}`;
   }).join("");
   return `<div class="panel"><h2>Guilde</h2>${lignes}<button data-a="summary">Copier le résumé du jour</button><div class="grid2"><button data-a="week">Bilan de la semaine</button><button data-a="month">Bilan du mois</button></div></div>`;
 }
@@ -1247,8 +1518,9 @@ function vJournal(){
   Object.values(S.entries).filter(e=>e.st!=="none").forEach(e=>{
     const st=e.st==="report"&&e.rs?.st==="valid"?"valid":e.st;
     let txt=STL[e.st];
-    if(e.st==="valid") txt+=` · ${e.val} ${EX[e.ex].u}${e.val!==e.t?` (objectif ${e.t})`:""}${e.v?" · "+VARS[e.v].toLowerCase():""}`;
-    if(e.st==="report") txt+=e.rs?` → ${STL[e.rs.st].toLowerCase()} le ${fmt(e.rs.d)}${e.rs.st==="valid"?` · ${e.rs.val} ${EX[e.ex].u}`:""}`:" · à solder";
+    if(cache(e.p)){}
+    else if(e.st==="valid") txt+=` · ${e.val} ${EX[e.ex].u}${e.val!==e.t?` (objectif ${e.t})`:""}${e.v?" · "+VARS[e.v].toLowerCase():""}`;
+    if(e.st==="report"&&!cache(e.p)) txt+=e.rs?` → ${STL[e.rs.st].toLowerCase()} le ${fmt(e.rs.d)}${e.rs.st==="valid"?` · ${e.rs.val} ${EX[e.ex].u}`:""}`:" · à solder";
     if(e.rs?.sh) txt+=" · bouclier utilisé";
     rows.push({d:e.d,p:e.p,ex:e.ex,sts:[st,e.st,e.rs?.st],txt});
   });
@@ -1257,11 +1529,11 @@ function vJournal(){
     const f=S.players[p].forfeit; if(f) rows.push({d:f.d,p,ex:"",sts:["abandon"],txt:"Abandon (forfait)"});
   });
   truces().forEach(x=>rows.push({d:x.from,p:"",ex:"",sts:["treve"],txt:`Trêve partagée jusqu'au ${fmt(x.to)}`}));
-  S.log.forEach(l=>{const n=new Date(l.at);rows.push({d:iso(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())),p:"",ex:"",sts:["regles"],txt:l.txt});});
+  S.log.forEach(l=>{const n=new Date(l.at);rows.push({d:iso(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())),p:l.p||"",ex:"",sts:[l.q?"quete":"regles"],txt:l.txt});});
   const list=rows.filter(r=>(!filt.p||r.p===filt.p)&&(!filt.ex||r.ex===filt.ex)&&(!filt.st||r.sts.includes(filt.st))).sort((x,y)=>y.d.localeCompare(x.d)||x.p.localeCompare(y.p));
   const opt=(k,all,o)=>`<select data-ch="filt" data-k="${k}" aria-label="${all}"><option value="">${all}</option>${o.map(([v,l])=>`<option value="${v}" ${filt[k]===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
-  return guilde()+`<div class="panel"><h2>Journal</h2><div class="filters">${opt("p","Les deux",PL.map(p=>[p,nm(p)]))}${opt("ex","Exercices",EXS.map(x=>[x,EX[x].n]))}${opt("st","Statuts",[["valid","Validé"],["report","Reporté"],["joker","Joker"],["pause","Pause santé"],["abandon","Abandon"],["treve","Trêve"],["regles","Règles"]])}</div>
-  ${list.length?`<ul class="log">${list.map(r=>`<li><b>${fmt(r.d)}</b>${r.p?` · <span class="dot" style="background:var(--${r.p.toLowerCase()})"></span>${esc(nm(r.p))}`:""}${r.ex?" · "+EX[r.ex].n:""}<br><span class="mute">${esc(r.txt)}</span></li>`).join("")}</ul>`
+  return guilde()+`<div class="panel"><h2>Journal</h2><div class="filters">${opt("p","Tous",PL.map(p=>[p,nm(p)]))}${opt("ex","Exercices",EXS.map(x=>[x,EX[x].n]))}${opt("st","Statuts",[["valid","Validé"],["report","Reporté"],["joker","Joker"],["quete","Quêtes"],["pause","Pause santé"],["abandon","Abandon"],["treve","Trêve"],["regles","Règles"]])}</div>
+  ${list.length?`<ul class="log">${list.map(r=>`<li><b>${fmt(r.d)}</b>${r.p?` · <span class="dot" style="background:${coul(r.p)}"></span>${esc(nm(r.p))}`:""}${r.ex?" · "+EX[r.ex].n:""}<br><span class="mute">${esc(r.txt)}</span></li>`).join("")}</ul>`
   :`<p class="mute">Aucune saisie pour ce filtre. La première apparaîtra ici dès qu'un joueur valide sa séance.</p>`}</div>`;
 }
 const MARK={ok:["✓","validé"],joker:["J","joker"],pause:["P","pause santé"],debt:["!","report à solder"],miss:["×","manqué"],treve:["T","trêve"],abandon:["F","forfait"]};
@@ -1270,24 +1542,25 @@ function mark(p,d){
   const e=entry(p,d);
   if(e) return success(e)?"ok":e.st==="joker"||e.rs?.st==="joker"?"joker":e.rs?"pause":"debt";
   if(paused(p,d)) return d<=today()?"pause":"";
+  if(d<S.players[p].depuis) return "";
   if(inTruce(d)) return "treve";
   return d<today()?"miss":"";
 }
-const badge=(k,p)=>`<i class="g ${k}" ${p?`style="--c:var(--${p.toLowerCase()})"`:""}>${MARK[k][0]}</i>`;
+const badge=(k,p)=>`<i class="g ${k}" ${p?`style="--c:${coul(p)}"`:""}>${MARK[k][0]}</i>`;
 function vMois(){
   if(!calM){const b=today()>C().start?today():C().start;calM=[+b.slice(0,4),+b.slice(5,7)-1];}
   const[y,m]=calM,first=iso(Date.UTC(y,m,1)),last=new Date(Date.UTC(y,m+1,0)).getUTCDate(),ev=nextEvents(1)[0];
   let cells="LMMJVSD".split("").map(x=>`<i>${x}</i>`).join("")+"<span></span>".repeat((dow(first)+6)%7);
   for(let j=1;j<=last;j++){
     const d=add(first,j-1),on=d>=C().start&&(!C().end||d<=C().end);
-    const marks=on?PL.map(p=>[p,mark(p,d)]).filter(x=>x[1]):[],ck=on&&C().ckpt&&jour(d)%C().ckpt===0;
+    const marks=on?(lie2()?[moi()]:PL).map(p=>[p,mark(p,d)]).filter(x=>x[1]):[],ck=on&&C().ckpt&&jour(d)%C().ckpt===0;
     const label=fmt(d)+(on?", "+EX[cycleEx(d)].n:"")+marks.map(([p,k])=>`, ${nm(p)} ${MARK[k][1]}`).join("")+(ck?", checkpoint":"");
     cells+=`<button data-a="goto" data-d="${d}" class="${isEvent(d)?"ev":""} ${d===today()?"today":""} ${marks.some(x=>x[1]==="debt")?"debt":""}" ${on?"":"disabled"} aria-label="${esc(label)}">${j}${ck?" ⚑":""}<small class="x-${cycleEx(d)}">${on?EX[cycleEx(d)].n.slice(0,4)+".":""}</small><span class="mk">${marks.map(([p,k])=>badge(k,p)).join("")}</span></button>`;
   }
   let h=`<div class="panel"><div class="daybar"><button data-a="mprev" aria-label="Mois précédent">‹</button><h2>${fmt(first,{month:"long",year:"numeric"})}</h2><button data-a="mnext" aria-label="Mois suivant">›</button></div>
   <div class="cal">${cells}</div>
   <div class="legend">${Object.keys(MARK).map(k=>`<span>${badge(k)}${MARK[k][1]}</span>`).join("")}<span>⚑ checkpoint</span></div>
-  <p class="mute">Couleur du repère : ${PL.map(p=>`<span class="dot" style="background:var(--${p.toLowerCase()})"></span>${esc(nm(p))}`).join(" &nbsp; ")}. Fond rouge en pointillés : une dette reste à solder. Cadre orange : événement du mois.</p></div>
+  <p class="mute">Couleur du repère : ${PL.map(p=>`<span class="dot" style="background:${coul(p)}"></span>${esc(nm(p))}`).join(" &nbsp; ")}. Fond rouge en pointillés : une dette reste à solder. Cadre orange : événement du mois.</p></div>
   <div class="panel"><h2>${ev?EVN[evOn(ev[0])]:"Défi du mois"}</h2>`;
   if(ev){const n=diff(today(),ev[0]);h+=`<p><b>${ev.map(d=>fmt(d)).join(" et ")}</b>${n>0?` · dans ${n} jours`:" · en ce moment"}</p><p>${EVD[evOn(ev[0])]}</p>
     <div class="grid2"><button data-a="remind">Copier le rappel</button><button data-a="ics">Fichier agenda</button></div>`;}
@@ -1320,18 +1593,19 @@ function vRegles(){
   <li>Trêve partagée : posée à deux, elle gèle les deux séries. Elle est notée dans le journal.${c.ckpt?` Checkpoint tous les ${c.ckpt} jours.`:""}</li>
   <li>Un jour passé sans saisie compte comme manqué et remet la série à zéro. On peut le saisir après coup.</li>
   <li>Le perdant est le premier qui déclare forfait${c.end?`, sinon celui qui a le plus de jours manqués au ${fmt(c.end,{day:"numeric",month:"long"})}. Jokers, pauses et trêves ne comptent pas. À égalité, l'addition est partagée`:". Sans date de fin, le gage ne tombe qu'en cas de forfait"}.</li>
-  <li>Gage : repas payé (max ${c.budget} €) et un gage sportif choisi par le gagnant (ou défi maison), selon le mois de la défaite. En attente pendant une pause santé.</li>${PALIERS.map(g=>`<li><b>${g.j}, ${g.n} :</b> ${g.o.join(" ou ")}. Bonus : ${g.b}.</li>`).join("")}<li>XP : 1 par pompe, 0,5 par squat, 0,35 par seconde de gainage, +25 tous les 7 jours de série.</li><li>Quête d'urgence : après 2 jours de retard, 48 h pour valider 2 séances complètes ; en cas de réussite, le malus du report en cours ou du suivant est réduit de moitié.</li></ul></div>
+  <li><b>Niveau</b>, visible par la guilde : débutant 0,5 ×, intermédiaire 0,75 ×, sportif 1 × sur la quête du jour ; 0,75 ×, 1 × et 1,25 × sur le raid. Les chiffres ci-dessus sont ceux du niveau sportif.</li><li><b>Quêtes, rangs et titres</b> : ils dépendent des jours réussis, jamais du volume. Les trois niveaux progressent à la même vitesse.</li><li><b>Raid mensuel</b> : de 7 pt au mois 1 à 40 pt au mois 12 (course, vélo, natation, corde).</li><li><b>Gage</b> : en cas d'abandon, repas (max ${c.budget} €) et les points restant jusqu'à 40 (33 au mois 1, 0 au mois 12). 7 jours, prolongeables, suspendus en pause santé.</li></ul></div>
   <div class="panel"><h2>Les défis du mois</h2><p class="mute">Un seul par mois.</p>${catalogue()}</div>`;
   const tirage=scanner(),apparence=`<div class="panel"><h2>Apparence</h2><label class="f">Thème de cet appareil<select data-ch="mode">${[["systeme","Système (suit l'appareil)"],["clair","Clair"],["sombre","Sombre"]].map(([k,n])=>`<option value="${k}" ${mode()===k?"selected":""}>${n}</option>`).join("")}</select></label></div>`+sauvegarde();
-  if(!unlocked) return tirage+txt+`<div class="panel"><h2>Paramètres</h2><p class="mute">Verrouillés pour éviter de changer les règles à chaud.</p><button class="cta" data-a="unlock">Modifier les règles</button></div>`+apparence;
+  const prive=(lie2()?[moi()]:PL.slice(0,2)).map(p=>lie2()?niveauPanel(p):niveauPanel(p).replace("Mon niveau",`Niveau de ${esc(nm(p))}`)).join("");
+  if(!unlocked) return prive+tirage+txt+`<div class="panel"><h2>Paramètres</h2><p class="mute">Verrouillés pour éviter de changer les règles à chaud.</p><button class="cta" data-a="unlock">Modifier les règles</button></div>`+apparence;
   const nIn=(id,l,v)=>`<label class="f">${l}<input type="number" inputmode="numeric" id="${id}" value="${v}"></label>`;
   const sIn=(id,l,v,o)=>`<label class="f">${l}<select id="${id}">${o.map(([k,n])=>`<option value="${k}" ${String(v)===String(k)?"selected":""}>${n}</option>`).join("")}</select></label>`;
-  return tirage+`<div class="panel"><h2>Paramètres</h2>
-  <div class="grid2">${PL.map(p=>`<label class="f">Prénom ${p}<input id="nm${p}" maxlength="16" value="${esc(nm(p))}"></label>`).join("")}
+  return prive+tirage+`<div class="panel"><h2>Paramètres</h2>
+  <p class="mute">Les pseudos se changent dans Stats ou sur la carte du jour.</p><div class="grid2">
   <label class="f">Date de départ<input type="date" id="start" value="${c.start}"></label><label class="f">Date de fin (facultative)<input type="date" id="end" value="${c.end}"></label></div>
   <h3>Pompes et gainage (calendaires)</h3><div class="grid2">${nIn("pRate","Pompes par jour du défi",c.pRate)}${nIn("gRate","Gainage : secondes par jour",c.gRate)}</div>
   <h3>Squats</h3>${sIn("sMode","Progression",c.sMode,[["jour","Calendaire (chaque jour)"],["paliers","Paliers (séances validées)"]])}
-  <div class="grid2">${PL.map(p=>nIn("base"+p+"s",`Paliers : départ ${esc(nm(p))}`,c.base[p].s)).join("")}${sIn("sRatio","Calendaire : squats pour 1 pompe",c.sRatio,[[1,"1"],[1.25,"1,25"],[1.5,"1,5"],[1.75,"1,75"],[2,"2"]])}${nIn("steps","Paliers : ajout",c.step.s)}${sIn("pals","Paliers : passages",c.palier.s,[[1,"1"],[2,"2"],[3,"3"],[4,"4"]])}</div>
+  <div class="grid2">${["A","B"].map(p=>nIn("base"+p+"s",`Paliers : départ ${esc(nm(p))}`,c.base[p].s)).join("")}${sIn("sRatio","Calendaire : squats pour 1 pompe",c.sRatio,[[1,"1"],[1.25,"1,25"],[1.5,"1,5"],[1.75,"1,75"],[2,"2"]])}${nIn("steps","Paliers : ajout",c.step.s)}${sIn("pals","Paliers : passages",c.palier.s,[[1,"1"],[2,"2"],[3,"3"],[4,"4"]])}</div>
   <h3>Découpage indicatif et repères</h3><div class="grid2">${nIn("rBloc","Séries de reps (0 = aucune)",c.rBloc)}${nIn("gBloc","Blocs de gainage (s, 0 = aucun)",c.gBloc)}${nIn("ckpt","Checkpoint tous les (jours)",c.ckpt)}</div>
   <h3>Sécurité et jokers</h3><div class="grid2">
   ${nIn("jokers","Jokers par joueur",c.jokers)}${sIn("jokerPer","Jokers rechargés",c.jokerPer,Object.entries(JPER))}${nIn("malus","Malus report (%)",c.malus)}${nIn("soft","Reprise douce (%)",c.soft)}${nIn("softN","Séances en douceur",c.softN)}</div>
@@ -1340,18 +1614,19 @@ function vRegles(){
   <button class="danger" data-a="reset">Effacer tout le défi</button></div>`+txt+apparence;
 }
 
-const VIEWS={compte:vCompte,jour:vJour,programme:vProgramme,suivi:vSuivi,journal:vJournal,mois:vMois,regles:vRegles};
+const VIEWS={compte:vCompte,jour:vJour,programme:vProgramme,quetes:vQuetes,stats:vStats,suivi:vSuivi,journal:vJournal,mois:vMois,regles:vRegles};
 const route=()=>VIEWS[location.hash.slice(1)]?location.hash.slice(1):"jour";
 function render(){
   const t=today(),r=route();
   if(sel===null||sel<C().start) sel=t<C().start?C().start:t;
   if(C().end&&sel>C().end) sel=C().end;
-  $("sub").textContent=`${nm("A")} contre ${nm("B")} · départ le ${fmt(C().start,{day:"numeric",month:"long",year:"numeric"})}${C().end?`, fin le ${fmt(C().end,{day:"numeric",month:"long"})}`:""}`;
+  $("sub").textContent=`${PL.length>2?"Guilde de "+PL.length:nm("A")+" contre "+nm("B")} · départ le ${fmt(C().start,{day:"numeric",month:"long",year:"numeric"})}${C().end?`, fin le ${fmt(C().end,{day:"numeric",month:"long"})}`:""}`;
   document.querySelectorAll("nav a").forEach(a=>a.getAttribute("href")==="#"+r?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
   const keep=$("imp")?.value;
   $("view").innerHTML=VIEWS[r]();
   if(keep&&$("imp")) $("imp").value=keep;
   if(r==="suivi") bindChart();
+  clearTimeout(qT); qT=setTimeout(majQuetes,0);
 }
 
 function doImport(text){
@@ -1370,14 +1645,31 @@ function dl(filename,data){
 }
 function ics(){
   const f=d=>d.replace(/-/g,""), stamp=new Date().toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";
-  const ev=nextEvents(12).map(x=>["BEGIN:VEVENT",`UID:defi-${x[0]}@defi-a-deux`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(x[0])}`,`DTEND;VALUE=DATE:${f(add(x[x.length-1],1))}`,`SUMMARY:Défi à deux : ${EVN[evOn(x[0])]}`,"BEGIN:VALARM","TRIGGER:-PT6H","ACTION:DISPLAY","DESCRIPTION:Défi à deux","END:VALARM","END:VEVENT"].join("\r\n"));
-  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//defi-a-deux//FR",...ev,"END:VCALENDAR"].join("\r\n");
+  const ev=nextEvents(12).map(x=>["BEGIN:VEVENT",`UID:defi-${x[0]}@defi-a-deux`,`DTSTAMP:${stamp}`,`DTSTART;VALUE=DATE:${f(x[0])}`,`DTEND;VALUE=DATE:${f(add(x[x.length-1],1))}`,`SUMMARY:Épreuves d'Éveil : ${EVN[evOn(x[0])]}`,"BEGIN:VALARM","TRIGGER:-PT6H","ACTION:DISPLAY","DESCRIPTION:Épreuves d'Éveil","END:VALARM","END:VEVENT"].join("\r\n"));
+  return ["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//epreuves-eveil//FR",...ev,"END:VCALENDAR"].join("\r\n");
 }
 
 async function act(a,p,el){
   const d=sel, k=el.dataset.k;
   if(a==="plus"||a==="minus"){const i=$("in-"+k),v=Math.max(1,num(i.value,+el.dataset.def,1,100000)+(a==="plus"?1:-1)*+el.dataset.inc);i.value=draft[k]=v;return;}
   if(a==="who") who=k;
+  else if(a==="fiche"){fiche=k;window.scrollTo(0,0);}
+  else if(a==="qcat") qCat=k;
+  else if(a==="qst") qSt=k;
+  else if(a==="pseudo"){await editPseudo(p);return;}
+  else if(a==="sanspdp"){Object.assign(S.players[p],{pdp:"",pdu:Date.now()});touch(p);}
+  else if(a==="niveau"){
+    if(niveauDe(p)&&niveauDe(p)!==k&&!await ask("Changer de niveau ?","<p>Vos prochains objectifs seront recalculés. L'historique ne change pas.</p>","Changer"))return;
+    Object.assign(S.players[p],{niv:k,nivu:Date.now()});touch(p);publier();toast("Niveau enregistré");
+  }
+  else if(a==="raid"){
+    const q=r1(parseFloat(String($("rq"+k).value).replace(",",".")));
+    if(!(q>0&&q<=100000)){toast("Saisissez une distance ou un nombre de tours");return;}
+    const id="r"+p+Date.now();raidK=$("rk"+k).value;delete draft["rq"+k];
+    S.raids[id]={id,p,d:k?today():d>=C().start&&d<=lastDay()?d:today(),k:raidK,q,g:!!k,del:false,u:Date.now()};save();publier();toast(`+${points([S.raids[id]])} pt au raid`);
+  }
+  else if(a==="raiddel"){Object.assign(S.raids[k],{del:true,u:Date.now()});save();publier();toast("Sortie supprimée");}
+  else if(a==="embleme"){profilOuvert=true;Object.assign(S.players[p],{em:k,pdp:"",pdu:Date.now()});touch(p);}
   else if(a==="aura") setProfil(p,"a",S.players[p].profil.a===k?"":k);
   else if(a==="react"){const y=el.dataset.r;S.reactions[k]={r:S.reactions[k]?.r===y?"":y,u:Date.now()};save();}
   else if(a==="prev") sel=add(d,-1);
@@ -1392,16 +1684,16 @@ async function act(a,p,el){
   else if(a==="unadd"){annulerAjout(p,d);}
   else if(a==="sv"){const e=entry(p,d);if(e){const o={...e};k==="fentes"?o.f=true:delete o.f;put(p,d,o);}else{S.players[p].sv=k;S.players[p].svu=Date.now();touch(p);}}
   else if(a==="libre"){const c=document.querySelector(`[data-player="${p}"] .chrono[data-chr^="v|"]`);if(c){c.scrollIntoView({block:"center",behavior:"smooth"});return;}libreOuvert=libreOuvert===p?"":p;}
-  else if(a==="paliers"){await ask("Les 12 paliers du Raid",listePaliers(),"Fermer");return;}
-  else if(a==="gdone"){S.gage={...S.gage,done:!S.gage.done,u:Date.now()};save();}
-  else if(a==="gplus"){if(!await ask("Prolonger de 7 jours ?","<p>Seulement d'un commun accord. L'important est que le gage soit fait.</p>","Prolonger","Nous sommes d'accord tous les deux"))return;S.gage={...S.gage,add:(S.gage.add||0)+7,u:Date.now()};save();}
+  else if(a==="paliers"){await ask("Les 12 mois du raid",listePaliers(),"Fermer");return;}
+  else if(a==="gdone"){majGage(p,{done:!S.gages[p]?.done});}
+  else if(a==="gplus"){if(!await ask("Prolonger de 7 jours ?","<p>Seulement d'un commun accord. L'important est que le gage soit fait.</p>","Prolonger","Nous sommes d'accord"))return;majGage(p,{add:(S.gages[p]?.add||0)+7});}
   else if(a==="gpause"){startPause(p,today());}
   else if(a==="gresume"){endPause(p,today(),false);}
   else if(a==="totoday"){sel=lastDay();}
   else if(a==="duel"){
-    const x=$("dA").value,y=$("dB").value,kd=$("dk").value;
-    if(x===""||y===""){toast("Saisissez les deux scores");return;}
-    S.duels[d]={a:num(x,0,0,1000),b:num(y,0,0,1000),k:kd,u:Date.now()};save();toast("Duel enregistré");
+    const sc=Object.fromEntries(PL.map(q=>[q,$("d"+q).value]).filter(x=>x[1]!=="").map(([q,v])=>[q,num(v,0,0,1000)])),kd=$("dk").value;
+    if(Object.keys(sc).length<2){toast("Saisissez au moins deux scores");return;}
+    S.duels[d]={s:sc,k:kd,u:Date.now()};save();toast("Duel enregistré");
   }
   else if(a==="roulette"){if(!S.roulettes[d]){S.roulettes[d]={i:Math.floor(Math.random()*MICRO.length),u:Date.now()};save();}}
   else if(a==="draw"){
@@ -1436,7 +1728,7 @@ async function act(a,p,el){
   else if(a==="unforfeit"){if(!await ask("Annuler le forfait ?","<p>À utiliser uniquement si c'était une erreur, avec l'accord des deux.</p>","Annuler le forfait","Nous sommes d'accord tous les deux"))return;S.players[p].forfeit=null;S.players[p].unf=Date.now();touch(p);}
   else if(a==="summary"){copy(summary(d),"Résumé copié");return;}
   else if(a==="copyall"){copy(JSON.stringify(S),"Tout l'historique est copié");return;}
-  else if(a==="dljson"){dl(`defi-a-deux-${today()}.json`,JSON.stringify(S,null,1));return;}
+  else if(a==="dljson"){dl(`epreuves-eveil-${today()}.json`,JSON.stringify(S,null,1));return;}
   else if(a==="import"){doImport($("imp").value);return;}
   else if(a==="goto"){sel=el.dataset.d;location.hash="jour";window.scrollTo(0,0);}
   else if(a==="pick"){sel=el.dataset.d;}
@@ -1444,8 +1736,8 @@ async function act(a,p,el){
   else if(a==="pprev"){prog.off--;}
   else if(a==="pnext"){prog.off++;}
   else if(a==="mprev"||a==="mnext"){const n=new Date(Date.UTC(calM[0],calM[1]+(a==="mnext"?1:-1),1));calM=[n.getUTCFullYear(),n.getUTCMonth()];}
-  else if(a==="remind"){const ev=nextEvents(1)[0];copy(`Rappel défi à deux : ${EVN[evOn(ev[0])]}, ${ev.map(x=>fmt(x)).join(" et ")}. ${EVD[evOn(ev[0])]}`,"Rappel copié");return;}
-  else if(a==="ics"){dl("defi-a-deux-evenements.ics",ics());return;}
+  else if(a==="remind"){const ev=nextEvents(1)[0];copy(`Rappel Épreuves d'Éveil : ${EVN[evOn(ev[0])]}, ${ev.map(x=>fmt(x)).join(" et ")}. ${EVD[evOn(ev[0])]}`,"Rappel copié");return;}
+  else if(a==="ics"){dl("epreuves-eveil-evenements.ics",ics());return;}
   else if(a==="unlock"){if(!await ask("Modifier les règles ?","<p>Un changement s'applique aux prochains objectifs des deux joueurs. Il sera noté dans le journal.</p>","Déverrouiller","Nous en avons parlé tous les deux"))return;unlocked=true;}
   else if(a==="saverules"){saveRules();}
   else if(a==="reset"){if(!await ask("Effacer tout le défi ?","<p>Historique, règles et compteurs seront supprimés, <b>pour vous deux</b> si le défi est synchronisé. Téléchargez une sauvegarde avant si vous voulez le garder.</p>","Tout effacer","J'ai compris que c'est définitif"))return;S=defaults();S.epoch=Date.now();sel=null;calM=null;unlocked=false;save();}
@@ -1468,7 +1760,7 @@ function figer(){
 function saveRules(){
   const next=JSON.parse(JSON.stringify(S)),s=next.settings,v=id=>$(id).value;
   next.su=Date.now(); /* sinon clean() remplace les règles saisies par les valeurs par défaut */
-  PL.forEach(p=>{s.names[p]=v("nm"+p);s.base[p].s=v("base"+p+"s");});
+  ["A","B"].forEach(p=>{s.base[p].s=v("base"+p+"s");});
   s.step.s=v("steps");s.palier.s=v("pals");
   ["start","end","pRate","sMode","sRatio","rBloc","gRate","gBloc","ckpt","jokers","jokerPer","malus","soft","softN","budget","event","week"].forEach(k=>s[k]=v(k));
   const n=clean(next).settings, labels={start:"départ",end:"fin",pRate:"pompes par jour",sMode:"progression des squats",sRatio:"ratio squats / pompes",rBloc:"séries de reps",gRate:"secondes de gainage par jour",gBloc:"blocs de gainage",ckpt:"checkpoint",jokers:"jokers",jokerPer:"recharge des jokers",malus:"malus",budget:"budget repas",event:"événement",week:"semaine de l'événement",soft:"reprise douce",softN:"séances douces",names:"prénoms",base:"niveaux de départ",step:"ajout par palier",palier:"passages par palier"};
@@ -1479,9 +1771,13 @@ function saveRules(){
 }
 
 $("view").addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const{a,k,d}=b.dataset;act(a,b.dataset.p,b);
-  const q=a==="who"?`[data-a="who"][data-k="${k}"]`:a==="pick"?`[data-a="pick"][data-d="${d}"]`:a==="pmode"?`[data-a="pmode"][data-k="${k}"]`:a==="pprev"||a==="pnext"?`[data-a="${a}"]`:""; if(q)document.querySelector(q)?.focus({preventScroll:true});});
+  const q=a==="who"?`[data-a="who"][data-k="${k}"]`:a==="pick"?`[data-a="pick"][data-d="${d}"]`:a==="pmode"?`[data-a="pmode"][data-k="${k}"]`:a==="pprev"||a==="pnext"?`[data-a="${a}"]`:a==="qcat"||a==="qst"?`[data-a="${a}"][data-k="${k}"]`:""; if(q)document.querySelector(q)?.focus({preventScroll:true});});
 $("view").addEventListener("change",e=>{
   const el=e.target,k=el.dataset.ch;
+  if(k==="fiche"){fiche=el.value;render();return;}
+  if(k==="qj"){qJoueur=el.value;render();return;}
+  if(k==="pdp"){if(el.files[0])chargerPdp(el.dataset.p,el.files[0]);return;}
+  if(k==="raidk"){raidK=el.value;return;}
   if(k==="profil"){setProfil(el.dataset.p,el.dataset.k,el.value.slice(0,60));render();return;}
   if(k==="mode"){memo("localStorage","-theme",el.value);appliquerMode();return;}
   if(k==="son"){son=el.checked;try{localStorage.setItem(KEY+"-son",son?"1":"0");}catch(x){}return;}
@@ -1492,7 +1788,6 @@ $("view").addEventListener("change",e=>{
     if(x&&x.st==="valid") put(p,sel,{...x,v:el.value}); else{S.players[p].variant=el.value;S.players[p].vu=Date.now();touch(p);}
   }
   else if(k==="mirror"){S.mirror[el.dataset.p+"|"+sel]={ex:el.value,u:Date.now()};save();}
-  else if(k==="gage"){S.gage={...S.gage,ch:el.value,u:Date.now()};save();}
   else if(k==="chartex") chartEx=el.value;
   else if(k==="filt") filt[el.dataset.k]=el.value;
   else return;
@@ -1501,7 +1796,7 @@ $("view").addEventListener("change",e=>{
 $("view").addEventListener("input",e=>{
   const el=e.target;
   if(el.dataset.draft) draft[el.dataset.draft]=el.value;
-  else if(el.id==="gcustom"){S.gage={...S.gage,custom:el.value,u:Date.now()};save();$("gchoice").textContent=gageChoisi()||"à choisir";}
+  else if(el.id==="gcustom") majGage(el.dataset.p,{custom:el.value.slice(0,200)});
 });
 /* gateAuth est fourni par la version synchronisée ; sinon la fenêtre demande seulement qui vous êtes */
 const memo=(st,k,v)=>{try{if(v===undefined)return window[st].getItem(KEY+k);window[st].setItem(KEY+k,v);}catch(e){return null;}};
@@ -1590,19 +1885,20 @@ function alerteRival(r){
       [660,990].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.16;o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.14);});}catch(e){}
   }
   if(document.hidden&&window.Notification?.permission==="granted"){
-    const opts={body:texte,tag:"rival",icon:"icon-192.png"};
-    (navigator.serviceWorker?.ready.then(x=>x.showNotification("Défi à deux",opts))||Promise.reject()).catch(()=>{try{new Notification("Défi à deux",opts);}catch(e){}});
+    const opts={body:texte,tag:"rival-"+r,icon:"icon-192.png"};
+    (navigator.serviceWorker?.ready.then(x=>x.showNotification("Épreuves d'Éveil",opts))||Promise.reject()).catch(()=>{try{new Notification("Épreuves d'Éveil",opts);}catch(e){}});
   }
 }
 function vAlertes(){
   const n=window.Notification, etat=!n?"indisponibles sur ce navigateur":n.permission==="granted"?"activées":n.permission==="denied"?"refusées dans les réglages du navigateur":"non activées";
-  return `<div class="panel"><h2>Alertes du rival</h2><p>Vous êtes prévenu dans l'application quand l'autre valide sa quête.</p>
+  return `<div class="panel"><h2>Alertes</h2><p>Vous êtes prévenu dans l'application quand un membre valide sa quête.</p>
     <label class="mute"><input type="checkbox" data-ch="alerteson" ${sonAlerte?"checked":""}> Bip et vibration</label>
     ${n&&n.permission==="default"?`<button class="cta" data-a="alertes">Activer les alertes navigateur</button>`:""}
     <p class="mute">Alertes navigateur : ${etat}. Sans serveur d'envoi dédié, elles ne sont garanties que si l'application est ouverte ou passée en arrière-plan récemment. Sur iPhone, installez d'abord l'application.</p></div>`;
 }
 
 /* lire, fusionner (le plus récent gagne), écrire si la version n'a pas bougé entre-temps */
+let vuV=-1, vuS="";
 async function sync(){
   if(!sb||!lie()) return;
   if(navigator.onLine===false){setSync("offline");return;}
@@ -1611,19 +1907,23 @@ async function sync(){
   syncing=true; setSync("busy"); const defi=lien.defiId;
   try{
     for(let essai=0;;essai++){
+      /* rien de neuf ni ici ni sur le serveur : on ne retélécharge pas tout l'état */
+      if(vuS){const{data:v,error:e0}=await sb.from("defis").select("version").eq("id",defi).single();
+        if(e0) throw e0;
+        if(v.version===vuV&&stable(S)===vuS) break;}
       const{data:row,error}=await sb.from("defis").select("state,version").eq("id",defi).single();
       if(error) throw error;
       if(!$("modal").hidden){encore=true;break;}
       if(!lie()||lien.defiId!==defi) break;
       const distant=clean(row.state);
       if(!distant&&Object.keys(row.state||{}).length) throw new Error("données distantes d'une version inconnue. Mettez ce fichier à jour.");
-      if(distant){const avant=stable(S),rival=other(lien.player),av=status(rival,today());merge(S,distant);
+      if(distant){const avant=stable(S),jour_=today(),faits=PL.filter(p=>status(p,jour_)==="valid");merge(S,distant);majPL();
         if(stable(S)!==avant){saveLocal();rafraichir();}
-        if(av!=="valid"&&status(rival,today())==="valid") alerteRival(rival);}
-      if(distant&&stable(S)===stable(distant)) break;
+        PL.filter(p=>p!==lien.player&&!faits.includes(p)&&status(p,jour_)==="valid").forEach(alerteRival);}
+      if(distant&&stable(S)===stable(distant)){vuV=row.version;vuS=stable(S);break;}
       const{data:ok,error:err}=await sb.from("defis").update({state:JSON.parse(JSON.stringify(S))}).eq("id",defi).eq("version",row.version).select("version");
       if(err) throw err;
-      if(ok.length) break;
+      if(ok.length){vuV=ok[0].version;vuS=stable(S);break;}
       if(essai>=3) throw new Error("écritures simultanées, nouvel essai dans un instant.");
     }
     dernier=Date.now(); setSync("ok"); ecouter();
@@ -1635,10 +1935,19 @@ async function sync(){
 async function lier(m){
   if(lien&&lien.defiId!==m.defiId){
     if(!await ask("Changer de défi ?","<p>Cet appareil contient les données d'un autre défi. Elles seront remplacées par celles de ce compte.</p>","Remplacer")){await sb.auth.signOut({scope:"local"});return;}
-    S=defaults(); saveLocal(); sel=null; calM=null;
+    S=defaults(); majPL(); saveLocal(); sel=null; calM=null;
   }
   if(!lien||lien.defiId!==m.defiId){S.epoch=0;saveLocal();}
-  lien=m; who=null; ecrire(LINK_KEY,lien); setSync("busy"); render(); await sync();
+  lien=m; who=null; fiche=""; vuS=""; ecrire(LINK_KEY,lien); setSync("busy"); render(); await sync();
+  if(syncEtat==="ok") inscrire();
+  publier(); rafraichir();
+}
+/* première arrivée d'un membre : sa place est créée ; les jours d'avant ne comptent pas contre lui */
+function inscrire(){
+  const p=lien.player,P=S.players[p]||(S.players[p]=newPlayer()); majPL();
+  if(P.inscrit) return;
+  P.inscrit=true; if(today()>C().start&&!entriesOf(p).length) P.depuis=today();
+  P.u=Date.now(); save(); render();
 }
 var cherche=false;
 async function retrouver(){
@@ -1666,7 +1975,7 @@ function connecter(){
     sb.auth.onAuthStateChange((ev,s)=>{session=s;if(ev==="SIGNED_OUT"){taire();setSync("off");setTimeout(rafraichir,0);}});
     const{data}=await sb.auth.getSession(); session=data.session;
     setSync(navigator.onLine===false?"offline":"off"); rafraichir();
-    if(session) await (lie()?sync():retrouver());
+    if(session){if(lie()){await sync();if(syncEtat==="ok") inscrire();publier();}else await retrouver();}
     return true;
   })().then(ok=>{if(!ok)connexion=null;return ok;},e=>{connexion=null;setSync(horsLigne(e)?"offline":"error",e.message);return false;});
 }
@@ -1680,11 +1989,12 @@ function vCompte(){
     <label class="f">Clé publique (publishable)<input id="skey" required autocomplete="off" placeholder="sb_publishable_…"></label><button class="cta">Enregistrer</button></form>`;
   else if(!session) h+=`<form id="flogin"><label class="f">E-mail<input id="mail" type="email" autocomplete="username" required></label>
     <label class="f">Mot de passe<input id="pass" type="password" autocomplete="current-password" required></label><button class="cta">Se connecter</button></form>`;
-  else if(!lie()) h+=`<p>${esc(session.user.email)}</p><button class="cta" data-a="creer">Créer le défi (le premier des deux)</button>
+  else if(!lie()) h+=`<p>${esc(session.user.email)}</p><button class="cta" data-a="creer">Créer le défi (le premier joueur)</button>
     <form id="fjoin"><label class="f">Ou rejoindre avec le code reçu<input id="scode" required autocomplete="off" autocapitalize="characters" maxlength="12"></label><button>Rejoindre</button></form>`;
   else h+=`<p>${esc(session.user.email)} · vous êtes <b>${esc(nm(lien.player))}</b></p>
-    <div><span class="mute">Identifiant du défi, à donner à l'autre joueur</span><div class="code">${esc(lien.code)}</div></div>
-    <div class="grid2"><button data-a="copycode">Copier le code</button><button data-a="syncnow">Synchroniser</button></div>`;
+    <div><span class="mute">Identifiant du défi, à donner aux joueurs (26 au maximum)</span><div class="code">${esc(lien.code)}</div></div>
+    <div class="grid2"><button data-a="copycode">Copier le code</button><button data-a="syncnow">Synchroniser</button></div>
+    <button data-a="pseudo" data-p="${lien.player}">✎ Modifier mon pseudo</button>`;
   if(session) h+=`<button data-a="logout">Se déconnecter</button>`;
   if(c&&!SUPABASE_URL&&!session) h+=`<button class="link" data-a="oublier">Changer de projet Supabase</button>`;
   return h+`</div>`+(c?vAlertes():"");
@@ -1729,7 +2039,7 @@ async function reprendre(){
   if(!sb){await connecter();return;}
   const{data}=await sb.auth.getSession(); session=data.session;
   if(!session) return;
-  if(lie()) await sync(); else await retrouver();
+  if(lie()){await sync();publier();} else await retrouver();
 }
 window.addEventListener("online",()=>{setSync("off");reprendre();});
 window.addEventListener("offline",()=>setSync("offline"));
