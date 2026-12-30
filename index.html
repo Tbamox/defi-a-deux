@@ -465,7 +465,6 @@ html nav a{font-size:10.5px;padding-left:1px;padding-right:1px;letter-spacing:0}
 @keyframes eveil{50%{opacity:.62}}
 @media (max-width:480px){.top h1{font-size:23px;gap:8px}.eveil{width:44px;height:44px}}
 #sysq li{border-left:2px solid #46b4ff;padding-left:8px}#sysq small{display:block;color:#a9c6e8}
-@media (max-width:560px){html body nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;border-radius:16px}html body nav a{font-size:11px}}
 
 .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
 .seg button{min-width:0;padding:8px 1px;font-size:11.5px;min-height:40px}
@@ -491,6 +490,74 @@ html nav a{font-size:10.5px;padding-left:1px;padding-right:1px;letter-spacing:0}
 .power[aria-pressed="true"]{background:rgba(20,60,110,.85);color:#eaf6ff;box-shadow:0 0 18px -2px #46d4ff}
 span.acct{min-height:0;padding:0;border:0;background:none;box-shadow:none;font-size:10.5px}
 .secours>summary{cursor:pointer;padding:10px 4px;color:var(--mute)}
+/* v17 : 5 onglets sur une ligne, Jour au centre et plus grand */
+html,body{overscroll-behavior-x:none}
+html body nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.25fr) repeat(2,minmax(0,1fr));gap:2px;align-items:end;border-radius:18px;padding:4px;margin-top:6px}
+html body nav a{font-size:clamp(9px,2.75vw,12px);letter-spacing:0;border-radius:14px;padding:6px 0 5px;min-height:48px;align-content:center;line-height:1.2}
+html body nav a.centre{font-size:clamp(12.5px,3.8vw,14px);font-weight:700;margin-top:-12px;min-height:62px;border-radius:18px;border:1px solid #2f86d6;background:var(--card);color:var(--ink);box-shadow:0 0 18px -4px #46b4ff}
+html body nav a.centre .i{width:28px;height:28px}
+html body nav a.centre[aria-current="page"],:root[data-mode] body nav a.centre[aria-current="page"]{background:linear-gradient(#1f63b8,#0d2a5a);color:#fff;border-color:#7fd4ff}
+html.app .wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}
+@media (max-width:560px){html.app .wrap{padding-bottom:calc(112px + env(safe-area-inset-bottom,0px))}}
+#view.entre-g{animation:entre-g .2s ease-out}#view.entre-d{animation:entre-d .2s ease-out}
+@keyframes entre-g{from{opacity:.3;transform:translateX(22px)}}@keyframes entre-d{from{opacity:.3;transform:translateX(-22px)}}
+@media (prefers-reduced-motion:reduce){#view.entre-g,#view.entre-d,.ef-pouls .insigne{animation:none!important}}
+/* niveau et XP */
+.xpbloc{display:grid;grid-template-columns:76px minmax(0,1fr);gap:12px;align-items:center}
+.nivg{display:grid;justify-items:center;border:1px solid #2f86d6;border-radius:12px;padding:6px 0;box-shadow:0 0 14px -5px #46b4ff}
+.nivg small{color:var(--mute)}.nivg b{font:700 38px/1 var(--disp)}
+.xpd{display:grid;gap:6px;min-width:0}
+/* badges */
+.insigne{width:44px;height:50px;flex:none;color:#9fb6cc}
+.insigne text{font:700 8.5px system-ui,sans-serif;fill:currentColor}
+.insigne.t1{color:#cf9055}.insigne.t2{color:#a9c4de}.insigne.t3{color:#f2c14e}.insigne.t4{color:#5fe0ff}.insigne.t5{color:#c09cff}
+.insigne.off{color:var(--mute);opacity:.45}
+:root[data-mode="clair"] .insigne.t1{color:#8c5522}:root[data-mode="clair"] .insigne.t2{color:#46627d}:root[data-mode="clair"] .insigne.t3{color:#8a6200}:root[data-mode="clair"] .insigne.t4{color:#00708c}:root[data-mode="clair"] .insigne.t5{color:#6b3fc0}
+.insignes{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+.insignes.mini{gap:4px}.insignes.mini .insigne{width:28px;height:32px}.insignes.mini .insigne text{display:none}
+.ef-halo .insigne{filter:drop-shadow(0 0 5px currentColor)}
+.ef-pouls .insigne{animation:pouls 2.4s ease-in-out infinite}
+@keyframes pouls{50%{transform:scale(1.1);filter:drop-shadow(0 0 7px currentColor)}}
+.ef-prisme .insigne{filter:drop-shadow(-2px 0 3px #ff5fd2) drop-shadow(2px 0 3px #5fe0ff)}
+.collection{display:flex;flex-wrap:wrap;gap:6px}.collection .insigne{width:36px;height:41px}
+.badges-choix{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.badges-choix button{display:grid;justify-items:center;align-content:start;gap:2px;padding:8px 2px;min-width:0}
+.badges-choix b{font-size:12px;overflow-wrap:anywhere}.badges-choix small{font-size:10px;line-height:1.25;color:var(--mute);font-weight:500}
+.badges-choix button:disabled,.cosm button:disabled{opacity:.6}
+.badges-choix button[aria-pressed="true"],.cosm button[aria-pressed="true"]{border-color:#46b4ff;box-shadow:0 0 14px -3px #46b4ff}
+.cosm{display:flex;flex-wrap:wrap;gap:6px}
+.cosm button{display:grid;justify-items:center;padding:7px 10px}.cosm small,.auras small{display:block;font-size:10px;color:var(--mute);font-weight:500}
+.auras small{display:inline}
+.emote{font-size:.85em}
+/* cadres de fiche et de classement */
+.cadre-givre{--cd:#7ee8fa}.cadre-runes{--cd:#b98cff}.cadre-brasier{--cd:#ff7a3d}.cadre-royal{--cd:#f2c14e}.cadre-ombre{--cd:#8b5cff}
+html body .fiche:is(.cadre-givre,.cadre-runes,.cadre-brasier,.cadre-royal,.cadre-ombre),html body .classement button:is(.cadre-givre,.cadre-runes,.cadre-brasier,.cadre-royal,.cadre-ombre){border:2px solid var(--cd);box-shadow:0 0 18px -4px var(--cd),inset 0 0 24px -14px var(--cd)}
+html body .fiche.cadre-runes,html body .classement button.cadre-runes{border-style:dashed}
+html body .fiche.cadre-royal,html body .classement button.cadre-royal{border:4px double var(--cd)}
+html body .fiche.cadre-ombre,html body .classement button.cadre-ombre{box-shadow:0 0 32px -4px var(--cd),inset 0 0 40px -14px var(--cd)}
+/* thèmes d'avatar */
+.pdp[class*="th-"]{outline:3px solid var(--th);outline-offset:2px;color:#fff}
+.pdp[class*="th-"] svg{color:#fff}
+.pdp.th-portail{--th:#4aa8ff;background:radial-gradient(circle,#0b1a40 35%,#2a6fe0 75%,#9be7ff)}
+.pdp.th-nuit{--th:#8aa0ff;background:radial-gradient(circle at 28% 26%,#fff 0 3%,transparent 5%),radial-gradient(circle at 74% 34%,#fff 0 2%,transparent 4%),radial-gradient(circle at 60% 78%,#fff 0 2.5%,transparent 4.5%),#101a4a}
+.pdp.th-braise{--th:#ff7a3d;background:linear-gradient(160deg,#3a0d0d 30%,#c2410c)}
+.pdp.th-abysse{--th:#23c4c9;background:linear-gradient(#021a2b,#0a6d7c)}
+.pdp.th-ombres{--th:#8b5cff;background:radial-gradient(circle,#000 40%,#4b1fa8)}
+/* quêtes */
+.qf.qc{grid-template-columns:repeat(2,minmax(0,1fr))}
+.quete .qt{align-items:center;flex-wrap:wrap}.quete .qt h3{flex:1 1 112px;overflow-wrap:anywhere}.quete .qt .insigne{width:36px;height:41px}
+/* programme, règles */
+.seg.haut{margin:0}
+.bareme{width:100%;border-collapse:collapse}.bareme td,.bareme th{border-bottom:1px solid var(--line);padding:6px 4px;text-align:left}.bareme td+td,.bareme th+th{text-align:right}
+.exos{display:grid;grid-template-columns:repeat(auto-fill,minmax(134px,1fr));gap:8px}
+.exo{margin:0;border:1px solid var(--line);border-radius:10px;padding:6px 8px 8px;background:var(--soft);display:grid;gap:4px;align-content:start;min-width:0}
+.exo svg{width:100%;height:auto;display:block}
+.exo .corps{fill:none;stroke:var(--ink);stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round}
+.exo .tete-f{fill:var(--ink)}
+.exo .sol{stroke:#46b4ff;stroke-width:2;fill:none;opacity:.8}
+.exo .acc{stroke:#46b4ff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.exo .meuble{fill:rgba(70,180,255,.2);stroke:#46b4ff;stroke-width:1.5}
+.exo figcaption{display:grid;gap:2px}.exo b{font:700 15px/1.2 var(--disp)}.exo small{color:var(--mute);font-size:11.5px;line-height:1.3}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111a2b" media="(prefers-color-scheme: light)">
@@ -509,7 +576,7 @@ span.acct{min-height:0;padding:0;border:0;background:none;box-shadow:none;font-s
 <radialGradient id="ev-p" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#173a7a"/><stop offset=".55" stop-color="#0d2150"/><stop offset="1" stop-color="#081230"/></radialGradient></defs><g><polygon points="232,78 280,78 434,232 434,280 280,434 232,434 78,280 78,232" fill="url(#ev-p)" stroke="url(#ev-g)" stroke-width="22" stroke-linejoin="bevel"/></g>
 <polygon points="240,118 272,118 394,240 394,272 272,394 240,394 118,272 118,240" fill="none" stroke="url(#ev-g)" stroke-width="8.8" opacity=".55"/><path d="M372 108l32 32M140 108l-32 32M404 372l-32 32M108 372l32 32" fill="none" stroke="url(#ev-g)" stroke-width="14.3" stroke-linecap="square"/><g class="etin"><polygon points="286.6,151.6 202,274 248.8,274 225.4,360.4 310,238 263.2,238" style="fill:#eafdff;stroke:var(--e1)" stroke-width="9.9" stroke-linejoin="miter"/><path d="M322 292L327.3 308.7L344 314L327.3 319.3L322 336L316.7 319.3L300 314L316.7 308.7ZM194 183L197.6 194.4L209 198L197.6 201.6L194 213L190.4 201.6L179 198L190.4 194.4Z" style="fill:var(--e1)"/></g></svg><span>Épreuves d'Éveil</span></h1><p class="mute" id="sub"></p></div><div class="sys"><button class="power" id="out" type="button" aria-label="Mon compte et système" title="Mon compte">⏻</button><span class="acct" id="acct">Non connecté</span></div></div>
   <nav id="nav" aria-label="Sections">
-    <a href="#jour"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg>Jour</a><a href="#quetes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg>Quêtes</a><a href="#stats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/></svg>Stats</a><a href="#programme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg>Programme</a><a href="#journal"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h11a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg>Journal</a><a href="#mois"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg>Mois</a><a href="#regles"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg>Règles</a>
+    <a href="#stats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V5M17 17v-9"/></svg><span>Stats</span></a><a href="#quetes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg><span>Quêtes</span></a><a href="#jour" class="centre"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Jour</span></a><a href="#programme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Programme</span></a><a href="#regles"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Règles</span></a>
   </nav>
   <div id="storewarn" class="note bad" hidden>La sauvegarde automatique est indisponible sur cet appareil. Téléchargez une sauvegarde avant de fermer la page.</div>
   <main id="view"></main>
@@ -545,7 +612,7 @@ const RK={course:["Course à pied","km",1],velo:["Vélo","km",1/6],natation:["Na
 const RANGS12=["Nation","Nation","S","S","A","A","B","B","C","C","D","E"];
 const r1=x=>Math.round(x*100)/100, pct=(f,t)=>t>0?Math.min(100,Math.round(100*f/t)):100;
 const EX={p:{n:"Pompes",u:"reps"},s:{n:"Squats",u:"reps"},g:{n:"Gainage",u:"s"}};
-const VARS={classique:"Classique",surelevee:"Surélevée",genoux:"Genoux"};
+const VARS={classique:"Classique",surelevee:"Surélevée",genoux:"Genoux",declinee:"Déclinée",diamant:"Diamant",archer:"Archer"};
 const JPER={mois:"par mois",trimestre:"par trimestre",defi:"sur tout le défi"};
 const EVN={miroir:"Week-end miroir",tempo:"Jour tempo",rattrapage:"Dimanche rattrapage",pausebas:"Jour « Pause en bas »",duel:"Duel chrono (1 min)",coop:"Journée Co-op",roulette:"Roulette du gage bonus",video:"Séance preuve vidéo",anomalie:"Anomalie mensuelle",aucun:"Aucun événement"};
 const EVD={anomalie:"Double enjeu : valider la séance du jour rapporte 2 boucliers anti-malus, la reporter double le malus.",miroir:"Pendant 48 h, chacun choisit l'exercice de l'autre.",tempo:"Descente lente contrôlée (3 secondes), volume des pompes et squats allégé à 70 %.",rattrapage:"Un report posé ou dû ce dimanche ne prend aucun malus.",pausebas:"Chaque répétition marque 1 seconde d'arrêt en bas (amplitude stricte, 0 rebond), sur 70 % du volume du jour.",duel:"En plus de la séance du jour : max de squats propres, ou chaise contre le mur, en 60 s. Le gagnant obtient un bouclier qui annule le +10 % de son prochain report.",coop:"Objectif commun : on additionne les réalisés des deux joueurs. Objectif atteint = un demi-joker chacun (deux demi-jokers font un joker).",roulette:"Tirage au sort d'un micro-défi fun de 2 à 3 minutes, sans matériel.",video:"Une fois dans le mois, chacun envoie une courte vidéo de sa séance du jour, pour se chambrer et vérifier la propreté des mouvements.",aucun:""};
@@ -557,40 +624,127 @@ const AURAS={cyan:["Cyan","#1fb6f0"],violet:["Violet","#9a6bff"],ambre:["Ambre",
    Ne renommez jamais un id existant : les titres équipés et les déblocages enregistrés s'y rattachent.
    mesure : jours (jours réussis) · p, s, g (volume cumulé, g en secondes) · filet, tot, raid (bonus) */
 const QUESTS_CATALOG=[
- {id:"j1",cat:"jours",mesure:"jours",but:1,nom:"J1 — Premiers pas",titre:"Éveillé des Courbatures",rang:"E",xp:20},
- {id:"j7",cat:"jours",mesure:"jours",but:7,nom:"J7 — Semaine bouclée",titre:"Sprinter de la Première Semaine",xp:50,badge:"7J"},
- {id:"j15",cat:"jours",mesure:"jours",but:15,nom:"J15 — Cap des deux semaines",titre:"Chasseur de Quadriceps",rang:"D",xp:100},
- {id:"j30",cat:"jours",mesure:"jours",but:30,nom:"J30 — Mois fondateur",titre:"Gardien de la Planche",rang:"C",xp:150},
- {id:"j60",cat:"jours",mesure:"jours",but:60,nom:"J60 — Double palier",titre:"Nécromancien des Repères",rang:"B",xp:250},
- {id:"j90",cat:"jours",mesure:"jours",but:90,nom:"J90 — Trimestre du Système",titre:"Monarque des Pompes",rang:"A",xp:350},
- {id:"j120",cat:"jours",mesure:"jours",but:120,nom:"J120 — Maîtrise continue",titre:"Souverain de l'Isométrie",rang:"S",xp:500},
- {id:"j180",cat:"jours",mesure:"jours",but:180,nom:"J180 — Sommet de la Guilde",titre:"Monarque de l'Acier",rang:"Nation",xp:750,aura:"monarque"},
- {id:"p250",cat:"volume",mesure:"p",but:250,titre:"Apprenti du Pectoral",xp:60},
- {id:"p1000",cat:"volume",mesure:"p",but:1000,titre:"Forgeron de la Poussée",xp:180},
- {id:"p3000",cat:"volume",mesure:"p",but:3000,titre:"Écho du Développé",xp:400},
- {id:"s500",cat:"volume",mesure:"s",but:500,titre:"Marcheur des Profondeurs",xp:70},
- {id:"s2000",cat:"volume",mesure:"s",but:2000,titre:"Sentinelle des Cuisses",xp:200},
- {id:"s5000",cat:"volume",mesure:"s",but:5000,titre:"Titan des Fentes",xp:450},
- {id:"g1800",cat:"volume",mesure:"g",but:1800,titre:"Mur de Brume",xp:70},
- {id:"g7200",cat:"volume",mesure:"g",but:7200,titre:"Pilier du Néant",xp:220},
- {id:"g18000",cat:"volume",mesure:"g",but:18000,titre:"Bastion Immobile",xp:500},
- {id:"filet",cat:"bonus",mesure:"filet",but:7,nom:"Sans filet",consigne:"Réussir 7 jours d'affilée sans utiliser de joker",titre:"Sans Trembler",xp:120},
- {id:"tot",cat:"bonus",mesure:"tot",but:5,nom:"Réveil du Système",consigne:"Valider 5 fois sa quête du jour avant 20 h",xp:80,badge:"Avant-Garde"},
- {id:"raid",cat:"bonus",mesure:"raid",but:1,nom:"Survie au Raid",consigne:"Boucler le palier d'un mois du Raid dans le mois, sans prolongation",titre:"Briseur de Compteur",xp:200}
+ {id:"j1",cat:"jours",mesure:"jours",but:1,nom:"J1 — Premiers pas",titre:"Éveillé des Courbatures",rang:"E",xp:50},
+ {id:"j3",cat:"jours",mesure:"jours",but:3,nom:"J3 — Le corps se souvient",titre:"Survivant des Courbatures",xp:80},
+ {id:"j7",cat:"jours",mesure:"jours",but:7,nom:"J7 — Semaine bouclée",titre:"Sprinter de la Première Semaine",xp:120},
+ {id:"j15",cat:"jours",mesure:"jours",but:15,nom:"J15 — Cap des deux semaines",titre:"Chasseur de Quadriceps",rang:"D",xp:150},
+ {id:"j30",cat:"jours",mesure:"jours",but:30,nom:"J30 — Mois fondateur",titre:"Gardien de la Planche",rang:"C",xp:250},
+ {id:"j45",cat:"jours",mesure:"jours",but:45,nom:"J45 — Habitude installée",titre:"Abonné du Réveil",xp:300},
+ {id:"j60",cat:"jours",mesure:"jours",but:60,nom:"J60 — Double palier",titre:"Nécromancien des Repères",rang:"B",xp:350},
+ {id:"j90",cat:"jours",mesure:"jours",but:90,nom:"J90 — Trimestre du Système",titre:"Monarque des Pompes",rang:"A",xp:450},
+ {id:"j120",cat:"jours",mesure:"jours",but:120,nom:"J120 — Maîtrise continue",titre:"Souverain de l'Isométrie",rang:"S",xp:550},
+ {id:"j150",cat:"jours",mesure:"jours",but:150,nom:"J150 — Cinq mois debout",titre:"Abdo-minable Homme des Neiges",xp:600},
+ {id:"j180",cat:"jours",mesure:"jours",but:180,nom:"J180 — Sommet de la Guilde",titre:"Monarque de l'Acier",rang:"Nation",xp:750},
+ {id:"j240",cat:"jours",mesure:"jours",but:240,nom:"J240 — Au-delà du sommet",titre:"Huit Mois, Zéro Excuse",xp:800},
+ {id:"j300",cat:"jours",mesure:"jours",but:300,nom:"J300 — Les Trois Cents",titre:"Spartiate des Trois Cents",xp:850},
+ {id:"j365",cat:"jours",mesure:"jours",but:365,nom:"J365 — Année complète",titre:"Monarque Annuel",xp:900},
+ {id:"serie3",cat:"series",mesure:"serie",but:3,nom:"Étincelle",titre:"Allumeur de Série",xp:60},
+ {id:"serie7",cat:"series",mesure:"serie",but:7,nom:"Semaine de feu",titre:"Tueur en Série",xp:120},
+ {id:"serie14",cat:"series",mesure:"serie",but:14,nom:"Quinzaine sans faille",titre:"Série Noire",xp:200},
+ {id:"serie30",cat:"series",mesure:"serie",but:30,nom:"Mois parfait",titre:"Série-usement Motivé",xp:350},
+ {id:"serie60",cat:"series",mesure:"serie",but:60,nom:"Deux mois d'affilée",titre:"Binge-Trainer",xp:500},
+ {id:"serie100",cat:"series",mesure:"serie",but:100,nom:"Cent d'affilée",titre:"Centurion sans Relâche",xp:700},
+ {id:"serie200",cat:"series",mesure:"serie",but:200,nom:"Deux cents d'affilée",titre:"Increva-Buste",xp:900},
+ {id:"p100",cat:"volume",mesure:"p",but:100,titre:"Pompier Volontaire",xp:50},
+ {id:"p250",cat:"volume",mesure:"p",but:250,titre:"Apprenti du Pectoral",xp:80},
+ {id:"p500",cat:"volume",mesure:"p",but:500,titre:"Pompe à Chaleur",xp:120},
+ {id:"p1000",cat:"volume",mesure:"p",but:1000,titre:"Forgeron de la Poussée",xp:200},
+ {id:"p2000",cat:"volume",mesure:"p",but:2000,titre:"Grandes Pompes",xp:300},
+ {id:"p3000",cat:"volume",mesure:"p",but:3000,titre:"Écho du Développé",xp:450},
+ {id:"p5000",cat:"volume",mesure:"p",but:5000,titre:"Pompier en Chef",xp:550},
+ {id:"p8000",cat:"volume",mesure:"p",but:8000,titre:"Shérif des Pompes",xp:700},
+ {id:"p12000",cat:"volume",mesure:"p",but:12000,titre:"Poussée Titanesque",xp:800},
+ {id:"p20000",cat:"volume",mesure:"p",but:20000,titre:"Fossoyeur de la Flemme",xp:900},
+ {id:"s200",cat:"volume",mesure:"s",but:200,titre:"Squatteur du Salon",xp:50},
+ {id:"s500",cat:"volume",mesure:"s",but:500,titre:"Marcheur des Profondeurs",xp:80},
+ {id:"s1000",cat:"volume",mesure:"s",but:1000,titre:"Fente de Rire",xp:150},
+ {id:"s2000",cat:"volume",mesure:"s",but:2000,titre:"Sentinelle des Cuisses",xp:220},
+ {id:"s5000",cat:"volume",mesure:"s",but:5000,titre:"Titan des Fentes",xp:500},
+ {id:"s10000",cat:"volume",mesure:"s",but:10000,titre:"Cuisse Royale",xp:650},
+ {id:"s20000",cat:"volume",mesure:"s",but:20000,titre:"Squat-rième Dimension",xp:800},
+ {id:"s30000",cat:"volume",mesure:"s",but:30000,titre:"Cuissot de Compétition",xp:900},
+ {id:"g600",cat:"volume",mesure:"g",but:600,titre:"Planche de Salut",xp:50},
+ {id:"g1800",cat:"volume",mesure:"g",but:1800,titre:"Mur de Brume",xp:80},
+ {id:"g3600",cat:"volume",mesure:"g",but:3600,titre:"Planche à Pain",xp:150},
+ {id:"g7200",cat:"volume",mesure:"g",but:7200,titre:"Pilier du Néant",xp:250},
+ {id:"g18000",cat:"volume",mesure:"g",but:18000,titre:"Bastion Immobile",xp:550},
+ {id:"g36000",cat:"volume",mesure:"g",but:36000,titre:"Roi des Planches",xp:700},
+ {id:"g60000",cat:"volume",mesure:"g",but:60000,titre:"Gaine Suprême",xp:900},
+ {id:"filet",cat:"bonus",mesure:"filet",but:7,nom:"Sans filet",consigne:"Réussir 7 jours d'affilée sans utiliser de joker",titre:"Sans Trembler",xp:150},
+ {id:"filet30",cat:"bonus",mesure:"filet",but:30,nom:"Funambule",consigne:"Réussir 30 jours d'affilée sans utiliser de joker",titre:"Funambule sans Filet",xp:500},
+ {id:"tot",cat:"bonus",mesure:"tot",but:5,nom:"Réveil du Système",consigne:"Valider 5 fois sa quête du jour avant 20 h",xp:100},
+ {id:"tot30",cat:"bonus",mesure:"tot",but:30,nom:"Lève-tôt confirmé",consigne:"Valider 30 fois sa quête du jour avant 20 h",titre:"Maître de l'Aube",xp:350},
+ {id:"frac10",cat:"bonus",mesure:"frac",but:10,nom:"Petit à petit",consigne:"Boucler 10 quêtes en au moins 3 ajouts",titre:"Fractionneur Fou",xp:80},
+ {id:"var3",cat:"bonus",mesure:"var",but:3,nom:"Touche-à-tout",consigne:"Valider des pompes avec 3 variantes différentes",xp:100},
+ {id:"var6",cat:"bonus",mesure:"var",but:6,nom:"Arsenal complet",consigne:"Valider des pompes avec les 6 variantes",titre:"Couteau Suisse",xp:500},
+ {id:"fentes10",cat:"bonus",mesure:"fentes",but:10,nom:"Marche du Système",consigne:"Valider 10 séances en fentes",titre:"Fente-astique",xp:120},
+ {id:"raid",cat:"bonus",mesure:"raid",but:1,nom:"Survie au Raid",consigne:"Boucler le palier d'un mois du Raid dans le mois, sans prolongation",titre:"Briseur de Compteur",xp:250},
+ {id:"raid3",cat:"bonus",mesure:"raid",but:3,nom:"Trois Raids",consigne:"Boucler 3 paliers mensuels du Raid",titre:"Chasseur de Raids",xp:450},
+ {id:"raid6",cat:"bonus",mesure:"raid",but:6,nom:"Demi-saison",consigne:"Boucler 6 paliers mensuels du Raid",titre:"Demi-Dieu du Raid",xp:700},
+ {id:"raid12",cat:"bonus",mesure:"raid",but:12,nom:"Raid intégral",consigne:"Boucler les 12 paliers mensuels du Raid",titre:"Légende des Douze Lunes",xp:900},
+ {id:"sports3",cat:"bonus",mesure:"sports",but:3,nom:"Triathlète du dimanche",consigne:"Pratiquer 3 sports différents au Raid",titre:"Multi-Prise",xp:150},
+ {id:"sports4",cat:"bonus",mesure:"sports",but:4,nom:"Les quatre éléments",consigne:"Pratiquer les 4 sports du Raid",titre:"Quatre Saisons",xp:350},
+ {id:"sorties20",cat:"bonus",mesure:"sorties",but:20,nom:"Habitué du Raid",consigne:"Enregistrer 20 sorties de Raid",titre:"Pilier de Raid",xp:300}
 ];
+const QQ=Object.fromEntries(QUESTS_CATALOG.map(q=>[q.id,q]));
+/* BADGES : débloqués par la quête du même id. [nom, emblème, niveau de métal, repère] */
+const BADGES={j7:["Éveil","eclair",1,"7J"],j30:["Gardien","bouclier",2,"30J"],j90:["Monarque","couronne",3,"90J"],j180:["Acier","dague",4,"180J"],j365:["Souverain","couronne",5,"365J"],
+ p250:["Recrue","haltere",1,"250"],p1000:["Forgeron","haltere",2,"1K"],p3000:["Écho","haltere",3,"3K"],p12000:["Colosse","haltere",5,"12K"],
+ s500:["Marcheur","jambes",1,"500"],s2000:["Sentinelle","jambes",2,"2K"],s10000:["Titan","jambes",4,"10K"],
+ g1800:["Brume","sablier",1,"30'"],g7200:["Pilier","sablier",3,"2H"],g36000:["Éternel","sablier",5,"10H"],
+ serie3:["Étincelle","flamme",1,"×3"],serie7:["Flamme","flamme",2,"×7"],serie30:["Brasier","flamme",3,"×30"],serie100:["Phénix","flamme",5,"×100"],
+ tot:["Avant-Garde","soleil",2,"20H"],filet:["Funambule","oeil",3,"7J"],raid:["Raider","montagne",3,"RAID"],var6:["Arsenal","etoile",4,"6V"],sports4:["Polyvalent","etoile",2,"×4"]};
+const ICONES={haltere:"M3 9v6M6 6v12M18 6v12M21 9v6M6 12h12",jambes:"M8 3h8l1 8-2 10h-3v-10l-1-2-1 2v10H9L7 11z",sablier:"M6 3h12M6 21h12M8 3c0 5 8 5 8 9s-8 4-8 9M16 3c0 5-8 5-8 9s8 4 8 9",
+ soleil:"M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8zM12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2",etoile:"M12 3l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.9 6.4 20l1.3-6.2L3 9.5l6.3-.7z",montagne:"M2 20l8-13 4 6 3-4 5 11z"};
+/* COSMÉTIQUES : [nom, id de la quête qui débloque, émoticône] ; "" = libre */
+Object.assign(AURAS,{rose:["Rose spectral","#ff6fc4"],givre:["Givre","#63dcf5"],sang:["Sang écarlate","#ff3b3b"],or:["Or","#f2b63d"]});
+const VERROUS={rose:"serie7",or:"j60",sang:"p2000",givre:"g3600",monarque:"j180"};
+const CADRES={"":["Aucun",""],givre:["Givre","j15"],runes:["Runes","s1000"],brasier:["Brasier","serie14"],royal:["Or royal","j90"],ombre:["Monarque des Ombres","j180"]};
+const EMOTES={"":["Aucune",""],feu:["Flamme","serie7","🔥"],eclair:["Éclair","p500","⚡"],jambe:["Jambe d'acier","s200","🦵"],glace:["Glaçon","g600","🧊"],aube:["Aube","tot","🌅"],loup:["Loup","j45","🐺"],couronne:["Couronne","j120","👑"]};
+const EFFETS={"":["Aucun",""],halo:["Halo","j30"],pouls:["Pulsation","serie30"],prisme:["Prisme","j150"]};
+const THEMES={"":["Standard",""],portail:["Portail","j3"],nuit:["Nuit étoilée","s500"],braise:["Braise","p1000"],abysse:["Abysse","g7200"],ombres:["Armée des ombres","j365"]};
+const COSM={cd:CADRES,em:EMOTES,ef:EFFETS,th:THEMES};
 const nomQ=q=>q.nom||q.titre;
 const RANGS_J=[["E",0],...QUESTS_CATALOG.filter(q=>q.cat==="jours"&&q.rang&&q.rang!=="E").map(q=>[q.rang,q.but])];
 const rangJ=j=>RANGS_J.filter(x=>j>=x[1]).pop()[0];
 /* rang affiché : celui choisi dans le profil s'il est débloqué, sinon le plus haut */
 const rangAff=(p,x)=>{const c=S.players[p].profil.c;return RANGS_J.some(y=>y[0]===c&&x.days>=y[1])?c:rangJ(x.days);};
-const faitQ=(q,p,x)=>q.mesure==="jours"?x.days:q.mesure==="filet"?suite(p):q.mesure==="tot"?tot20(p):q.mesure==="raid"?raidsFinis(p):x.tot[q.mesure];
+const faitQ=(q,p,x)=>{
+  switch(q.mesure){
+    case "jours": return x.days;
+    case "serie": return x.best||0;
+    case "filet": return suite(p);
+    case "tot": return tot20(p);
+    case "raid": return raidsFinis(p);
+    case "sorties": return sorties(p).length;
+    case "sports": return new Set(sorties(p).map(y=>y.k)).size;
+    case "var": return new Set(entriesOf(p).filter(e=>e.ex==="p"&&success(e)).map(e=>(e.st==="valid"?e.v:e.rs.v)||"classique")).size;
+    case "fentes": return entriesOf(p).filter(e=>e.ex==="s"&&e.f&&success(e)).length;
+    case "frac": return entriesOf(p).filter(e=>e.parts?.length>=3&&success(e)).length;
+    default: return x.tot[q.mesure];
+  }
+};
+
 /* acquise : objectif atteint, ou déblocage enregistré avant qu'un palier ne soit relevé */
 const acquise=(q,p,x)=>{const f=faitQ(q,p,x),m=S.players[p].q?.[q.id];return f>=q.but||!!m&&m.but<q.but&&f>=m.but;};
 const xpQuetes=(p,x,sansBonus)=>QUESTS_CATALOG.reduce((n,q)=>n+(!(sansBonus&&q.cat==="bonus")&&acquise(q,p,x)?q.xp:0),0);
 const titresDe=(p,x)=>QUESTS_CATALOG.filter(q=>q.titre&&acquise(q,p,x));
 const titreDe=(p,x)=>{const l=titresDe(p,x),t=S.players[p].profil.t,q=l.find(y=>y.id===t)||l.filter(y=>y.cat==="jours").pop()||l.slice(-1)[0];return q?q.titre:"Aspirant";};
-const badgesDe=(p,x)=>QUESTS_CATALOG.filter(q=>q.badge&&acquise(q,p,x)).map(q=>q.badge);
-const gainsQ=q=>[...(q.titre?["Titre « "+q.titre+" »"]:[]),...(q.rang?["Rang "+q.rang]:[]),"+"+q.xp+" XP",...(q.badge?["★ Badge "+q.badge]:[]),...(q.aura?["Aura Monarque exclusive"]:[])];
+const gainsQ=q=>[...(q.titre?["Titre « "+q.titre+" »"]:[]),...(q.rang?["Rang "+q.rang]:[]),"+"+q.xp+" XP",...(BADGES[q.id]?["Badge « "+BADGES[q.id][0]+" »"]:[]),
+  ...Object.entries(VERROUS).filter(x=>x[1]===q.id).map(x=>"Aura "+AURAS[x[0]][0]),
+  ...[["Cadre",CADRES],["Émote",EMOTES],["Effet de badge",EFFETS],["Avatar",THEMES]].flatMap(([n,c])=>Object.values(c).filter(v=>v[1]===q.id).map(v=>n+" « "+v[0]+" »"))];
+const debloque=(id,p,x)=>!id||acquise(QQ[id],p,x||stats(p));
+/* cosmétique porté, ignoré tant qu'il n'est pas débloqué */
+const cosm=(p,k,x)=>{const v=S.players[p].profil[k]||"",c=COSM[k][v];return c&&debloque(c[1],p,x)?v:"";};
+const emote=(p,x)=>{const k=cosm(p,"em",x);return k?` <span class="emote" role="img" aria-label="${EMOTES[k][0]}">${EMOTES[k][2]}</span>`:"";};
+const insigne=(id,off)=>{const[n,ic,t,lab]=BADGES[id];return `<svg class="insigne t${t}${off?" off":""}" data-badge="${id}" viewBox="0 0 44 50" role="img" aria-label="Badge ${n}"><path d="M22 2l19 11v24L22 48 3 37V13z" fill="currentColor" fill-opacity=".18" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path transform="translate(11 7) scale(.92)" d="${ICONES[ic]||EMBLEMES[ic][1]}" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><text x="22" y="40" text-anchor="middle">${lab}</text></svg>`;};
+const equipes=(p,x)=>(S.players[p].profil.b||[]).filter(id=>BADGES[id]&&debloque(id,p,x)).slice(0,3);
+function insignes(p,x,mini){
+  const l=equipes(p,x); if(!l.length) return "";
+  const ef=cosm(p,"ef",x);
+  return `<span class="insignes${mini?" mini":""}${ef?" ef-"+ef:""}">${l.map(id=>insigne(id)).join("")}</span>`;
+}
+
 /* emblèmes dessinés pour l'application, à défaut de photo */
 const EMBLEMES={dague:["Dague","M12 2l3 9-3 3-3-3zM7 14h10M12 14v6M10 21h4"],couronne:["Couronne","M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"],eclair:["Éclair","M13 2L5 14h6l-1 8 9-13h-6z"],flamme:["Flamme","M12 3c1 5 6 6 6 11a6 6 0 1 1-12 0c0-3 2-4 2-6 2 1 3 2 3 4 1-3 2-5 1-9z"],bouclier:["Bouclier","M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"],oeil:["Œil","M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 1 0 0-6z"]};
 const glyphe=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${EMBLEMES[k][1]}" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
@@ -619,7 +773,7 @@ function defaults(){return{v:1,rev:3,epoch:0,su:0,settings:{
   pRate:1,sMode:"jour",sRatio:1.5,sRate:2,gRate:3,gBloc:60,rBloc:20,ckpt:30,jokers:2,jokerPer:"mois",malus:10,budget:15,event:"miroir",week:3,
   soft:70,softN:3},
   reactions:{},players:{A:newPlayer(),B:newPlayer()},entries:{},mirror:{},truces:{},months:{},duels:{},roulettes:{},videos:{},raids:{},gages:{},gage:{ch:"",custom:"",add:0,done:false,u:0},log:[]};}
-function newPlayer(){return{u:0,pauses:[],forfeit:null,unf:0,variant:"classique",vu:0,sv:"squats",svu:0,soft:null,softU:0,nom:"",nu:0,pdp:"",pdu:0,depuis:"",inscrit:false,pub:null,niv:"",nivu:0,em:"",profil:{t:"auto",c:"aucune",a:"",m:"",u:0},q:{},fx:[]};}
+function newPlayer(){return{u:0,pauses:[],forfeit:null,unf:0,variant:"classique",vu:0,sv:"squats",svu:0,soft:null,softU:0,nom:"",nu:0,pdp:"",pdu:0,depuis:"",inscrit:false,pub:null,niv:"",nivu:0,em:"",profil:{t:"auto",c:"aucune",a:"",m:"",u:0,b:[],cd:"",em:"",ef:"",th:""},q:{},fx:[]};}
 
 const isDate=s=>typeof s==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(s)&&!isNaN(Date.parse(s));
 const num=(v,d,min,max)=>{const n=Math.round(Number(v));return Number.isFinite(n)&&v!==""&&v!==null?Math.min(max,Math.max(min,n)):d;};
@@ -646,7 +800,8 @@ function clean(raw){
     o.fx=[...new Set((Array.isArray(q.fx)?q.fx:[]).filter(k=>/^(j\d{4}-\d{2}-\d{2}|m\d{1,2})$/.test(k)))].sort().slice(-400);
     o.q=Object.fromEntries(Object.entries(q.q&&typeof q.q==="object"?q.q:{}).filter(([id,v])=>/^[a-z0-9_]{1,20}$/.test(id)&&v&&isDate(v.d)&&Number(v.but)>0).sort().slice(0,200).map(([id,v])=>[id,{d:v.d,but:Number(v.but)}]));
     o.soft=isDate(q.soft)?q.soft:null; o.softU=Number(q.softU??pu)||0;
-    const f=q.profil; if(f) o.profil={t:QUESTS_CATALOG.some(x=>x.titre&&x.id===f.t)?f.t:"auto",c:RANGS_J.some(x=>x[0]===f.c)?f.c:"aucune",a:AURAS[f.a]?f.a:"",m:typeof f.m==="string"?f.m.slice(0,60):"",u:Number(f.u)||0};
+    const f=q.profil; if(f) o.profil={t:QUESTS_CATALOG.some(x=>x.titre&&x.id===f.t)?f.t:"auto",c:RANGS_J.some(x=>x[0]===f.c)?f.c:"aucune",a:AURAS[f.a]?f.a:"",m:typeof f.m==="string"?f.m.slice(0,60):"",u:Number(f.u)||0,
+      b:[...new Set(Array.isArray(f.b)?f.b:[])].filter(id=>BADGES[id]).slice(0,3),cd:CADRES[f.cd]?f.cd:"",em:EMOTES[f.em]?f.em:"",ef:EFFETS[f.ef]?f.ef:"",th:THEMES[f.th]?f.th:""};
   });
   /* ancien schéma : squats partaient à 20 par paliers. La valeur par défaut est remplacée, un choix personnel est gardé */
   if(!("sMode" in r)) ["A","B"].forEach(p=>{if(s.base[p].s===20) s.base[p].s=1;});
@@ -835,24 +990,34 @@ function status(p,d){
 /* compteurs entre from et to ; la série est toujours calculée depuis le départ */
 function stats(p,from,to,jourCb){
   from=from||C().start; to=to&&to<lastDay()?to:lastDay();
-  const t=today(),f=S.players[p].forfeit,tot={p:0,s:0,g:0}; let streak=0,days=0,missed=0,joker=0,gel=0,paliers=0;
+  const t=today(),f=S.players[p].forfeit,tot={p:0,s:0,g:0}; let streak=0,best=0,days=0,missed=0,joker=0,gel=0,paliers=0;
   for(let d=C().start;d<=to;d=add(d,1)){
     if(f&&d>=f.d) break;
     const e=entry(p,d),n=d>=from?1:0;
+    const brut=S.entries[p+"|"+d]; if(brut?.st==="none"&&brut.parts?.length) tot[brut.ex]+=n*brut.parts.reduce((a,b)=>a+b,0); /* effort réel, même incomplet */
     if(e){
-      if(success(e)){streak++;if(n&&streak%7===0)paliers++;days+=n;tot[e.ex]+=n*(e.st==="valid"?e.val:e.rs.val);}
+      if(success(e)){streak++;best=Math.max(best,streak);if(n&&streak%7===0)paliers++;days+=n;tot[e.ex]+=n*(e.st==="valid"?e.val:e.rs.val);}
       else if(e.st==="joker"||e.rs?.st==="joker") joker+=n;
       else if(e.rs) gel+=n;
       else if(t>deadline(e)){streak=0;missed+=n;}
     }else if(paused(p,d)||inTruce(d)||d<S.players[p].depuis) gel+=n;
     else if(d<t){streak=0;missed+=n;}
-    jourCb?.(d,xpDe(tot,paliers)+100*days+xpQuetes(p,{days,tot},true));
+    jourCb?.(d,xpDe(tot,paliers)+100*days+xpQuetes(p,{days,tot,best},true));
   }
   const plein=from===C().start&&to===lastDay();
-  return{streak,days,missed,joker,gel,tot,paliers,xp:xpDe(tot,paliers)+100*days+(plein?500*moisReussis(p).length+xpQuetes(p,{days,tot}):0)};
+  return{streak,best,days,missed,joker,gel,tot,paliers,xp:xpDe(tot,paliers)+100*days+(plein?500*moisReussis(p).length+xpQuetes(p,{days,tot,best}):0)};
 }
 const xpDe=(t,paliers)=>Math.floor(t.p+t.s*.5+t.g*.35+25*paliers);
-const niveau=xp=>1+Math.floor(Math.sqrt(xp/16)), seuil=n=>16*(n-1)*(n-1);
+/* courbe de niveaux : XP totale à atteindre pour le niveau n */
+const seuil=n=>Math.round(300*(n-1)+6*Math.pow(n-1,2.2));
+const niveau=xp=>{let n=1;while(n<999&&seuil(n+1)<=xp)n++;return n;};
+function xpBloc(x){
+  const n=niveau(x.xp),a=seuil(n),b=seuil(n+1);
+  return `<section class="panel xpbloc" aria-label="Niveau et expérience"><div class="nivg"><small>Niveau</small><b>${n}</b></div><div class="xpd">
+  <div class="kv"><span>XP courante</span><b>${x.xp} XP</b></div>${bar(x.xp-a,b-a,"Progression vers le niveau "+(n+1))}
+  <div class="kv"><span>Avant le niveau ${n+1}</span><b>${b-x.xp} XP</b></div></div></section>`;
+}
+
 const rangDe=n=>n>=50?"S":n>=40?"A":n>=30?"B":n>=20?"C":n>=10?"D":"E";
 const aura=p=>AURAS[S.players[p].profil.a]?.[1]||`${coul(p)}`;
 function equipe(liste,id,x,p){const f=liste.find(y=>y[0]===id);return f&&f[3](x,p)?f[1]:liste[0][1];}
@@ -889,7 +1054,7 @@ function settle(p,e,st,d,val){
 /* ---------- interface ---------- */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let sel=null, unlocked=false, filt={p:"",ex:"",st:""}, chartEx="p", calM=null, toastT, downloads=null;
+let sel=null, unlocked=false, chartEx="p", calM=null, toastT, downloads=null;
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600);}
 function ask(title,html,ok,check){
   return new Promise(res=>{
@@ -1021,9 +1186,6 @@ function progRow(d){
   <span class="pm">${exBadge(rot)}<span class="tags">${tags.map(([c,l])=>`<span class="tag ${c}">${l}</span>`).join("")}</span></span>${vals}</button>
   ${on?`<button class="link" data-a="goto" data-d="${d}">Ouvrir J${n} dans l'onglet Jour ›</button>`:""}</div>`;
 }
-const VSVG={classique:'<path d="M4 36h56M10 34l34-15M43 20v15"/><circle cx="51" cy="16" r="4"/>',
-  surelevee:'<path d="M4 36h56M41 36V26h14v10M10 34l33-22M43 13l5 13"/><circle cx="49" cy="9" r="4"/>',
-  genoux:'<path d="M4 36h56M8 24l12 11 24-15M43 21v14"/><circle cx="51" cy="17" r="4"/>'};
 const VTXT={classique:"Mains au sol, corps aligné des épaules aux talons.",surelevee:"Mains sur un support stable (marche, table lourde). Plus le support est haut, plus c'est doux pour les épaules et les poignets.",genoux:"Genoux au sol, corps aligné des épaules aux genoux."};
 const ligneScan=k=>`<li class="r-${RANG[k]}"><span class="rang">${RANG[k]}</span>${EVS[k]||"Aucun"}</li>`;
 function scanner(){
@@ -1043,25 +1205,58 @@ function animer(type){
   return new Promise(ok=>setTimeout(()=>{reel.classList.add("lock");setTimeout(ok,1100);},3250));
 }
 const catalogue=()=>`<ul class="rules">${TYPES.map(k=>`<li class="r-${RANG[k]}"><span class="rang">${RANG[k]}</span><b>${EVN[k]}.</b> ${EVD[k]}</li>`).join("")}</ul>`;
-function vProgramme(){
+let progSec="cal";
+function calendrier(){
+  if(!calM){const b=today()>C().start?today():C().start;calM=[+b.slice(0,4),+b.slice(5,7)-1];}
+  const[y,m]=calM,first=iso(Date.UTC(y,m,1)),last=new Date(Date.UTC(y,m+1,0)).getUTCDate();
+  let cells="LMMJVSD".split("").map(x=>`<i>${x}</i>`).join("")+"<span></span>".repeat((dow(first)+6)%7);
+  for(let j=1;j<=last;j++){
+    const d=add(first,j-1),on=d>=C().start&&(!C().end||d<=C().end);
+    const marks=on?(lie2()?[moi()]:PL).map(p=>[p,mark(p,d)]).filter(x=>x[1]):[],ck=on&&C().ckpt&&jour(d)%C().ckpt===0;
+    const label=fmt(d)+(on?", "+EX[cycleEx(d)].n:"")+marks.map(([p,k])=>`, ${nm(p)} ${MARK[k][1]}`).join("")+(ck?", checkpoint":"");
+    cells+=`<button data-a="goto" data-d="${d}" class="${isEvent(d)?"ev":""} ${d===today()?"today":""} ${marks.some(x=>x[1]==="debt")?"debt":""}" ${on?"":"disabled"} aria-label="${esc(label)}">${j}${ck?" ⚑":""}<small class="x-${cycleEx(d)}">${on?EX[cycleEx(d)].n.slice(0,4)+".":""}</small><span class="mk">${marks.map(([p,k])=>badge(k,p)).join("")}</span></button>`;
+  }
+  let saison="";
+  if(C().end){const all=diff(C().start,C().end)+1,fait=Math.max(0,Math.min(all,diff(C().start,today())+1));saison=`<div class="gauge"><span class="mute">Saison : jour ${fait} sur ${all}</span>${bar(fait,all,"Avancée de la saison")}</div>`;}
+  return `<div class="panel">${saison}<div class="daybar"><button data-a="mprev" aria-label="Mois précédent">‹</button><h2>${fmt(first,{month:"long",year:"numeric"})}</h2><button data-a="mnext" aria-label="Mois suivant">›</button></div>
+  <div class="cal">${cells}</div>
+  <div class="legend">${Object.keys(MARK).map(k=>`<span>${badge(k)}${MARK[k][1]}</span>`).join("")}<span>⚑ checkpoint</span></div>
+  <p class="mute">Touchez un jour pour l'ouvrir. Couleur du repère : ${PL.map(p=>`<span class="dot" style="background:${coul(p)}"></span>${esc(nm(p))}`).join(" &nbsp; ")}. Fond rouge en pointillés : une dette reste à solder. Cadre orange : événement du mois.</p></div>`;
+}
+function treves(){
+  const from=today()>C().start?today():C().start,list=truces().filter(x=>x.to>=today());
+  return `<div class="panel"><h2>Trêve partagée</h2><p class="mute">Vacances, fêtes ou semaine chargée : les séries sont gelées, sans joker ni jour manqué. Le gainage continue de suivre le calendrier.</p>
+  <div class="grid2"><label class="f">Début<input type="date" id="tfrom" value="${from}"></label><label class="f">Durée (1 à 14 jours)<input type="number" inputmode="numeric" id="tdays" min="1" max="14" value="1"></label></div>
+  <button data-a="truce">Poser une trêve</button>
+  ${list.map(x=>`<p>Du ${fmt(x.from)} au ${fmt(x.to)} <button class="link" data-a="untruce" data-k="${x.id}">Annuler</button></p>`).join("")}</div>`;
+}
+function joursAVenir(){
   const R=progRange(),days=[]; for(let d=R.a;d<=R.b;d=add(d,1)) days.push(d);
-  const events=nextEvents(6).filter(ev=>!C().end||ev[0]<=C().end);
-  const t=today(),cks=[]; if(C().ckpt)for(let n=C().ckpt;cks.length<4&&n<=4000;n+=C().ckpt){const d=add(C().start,n-1);if(C().end&&d>C().end)break;if(d>=t)cks.push([n,d]);}
   const seg=[["14","14 jours"],["30","30 jours"],["sem","Semaine"],["mois","Mois"]];
-  return scanner()+`<div class="panel"><h2>Jours à venir</h2>
+  return `<div class="panel"><h2>Jours à venir</h2>
   <div class="seg" role="group" aria-label="Période">${seg.map(([k,l])=>`<button data-a="pmode" data-k="${k}" aria-pressed="${prog.mode===k}">${l}</button>`).join("")}</div>
   <div class="daybar pnav"><button data-a="pprev" aria-label="Période précédente" ${R.first?"disabled":""}>‹</button>
   <div><b>${R.a<=R.b?`${fmt(R.a,{day:"numeric",month:"short"})} au ${fmt(R.b,{day:"numeric",month:"short"})}`:"Hors du défi"}</b></div>
   <button data-a="pnext" aria-label="Période suivante" ${R.last?"disabled":""}>›</button></div>
   <div class="pgrid phead${lie2()?" solo":""}"><span>Jour</span><span>Exercice</span>${(lie2()?[moi()]:PL.slice(0,2)).map(p=>`<span><i class="dot" style="background:${coul(p)}"></i>${esc(nm(p))}</span>`).join("")}</div>
   <div class="plist">${days.map(progRow).join("")}</div>
-  <p class="mute">Pompes : ${rythme("p")}. Gainage : ${rythme("g")}, sans plafond. Squats : ${rythme("s")}.${C().sMode==="paliers"?" Les squats à venir supposent les séances d'ici là validées.":""}</p></div>
-  <div class="panel"><h2>Agenda des événements</h2>
-  ${events.length?`<ol class="time">${events.map(ev=>{const n=diff(t,ev[0]);return `<li><button data-a="goto" data-d="${ev[0]}"><span>${EVN[evOn(ev[0])]}<br><small>${ev.map(d=>fmt(d)).join(" et ")}</small></span><small>${n>1?`dans ${n} j`:n===1?"demain":"en cours"} ›</small></button></li>`;}).join("")}</ol>`:`<p class="mute">Aucun événement à venir. Le défi se choisit ou se tire au sort dans Règles.</p>`}</div>
-  <div class="panel"><h2>Catalogue des défis</h2>${catalogue()}</div>
-  <div class="panel"><h2>Checkpoints</h2>${cks.length?`<p class="mute">Tous les ${C().ckpt} jours, faites le point à deux : bilan, niveaux, douleurs.</p><div class="chips">${cks.map(([n,d])=>`<button data-a="goto" data-d="${d}">⚑ J${n} · ${fmt(d,{day:"numeric",month:"short"})}</button>`).join("")}</div>`:`<p class="mute">Aucun checkpoint à venir.</p>`}</div>
-  <div class="panel"><h2>Variantes de pompes</h2>${Object.entries(VARS).map(([k,v])=>{const who=PL.filter(p=>S.players[p].variant===k).map(nm);return `<div class="vari"><svg viewBox="0 0 64 40" aria-hidden="true">${VSVG[k]}</svg><div><b>${v}</b>${who.length?` <span class="tag">${esc(who.join(" et "))}</span>`:""}<br><span class="mute">${VTXT[k]}</span></div></div>`;}).join("")}
-  <p class="mute">La variante se change sur la carte du jour, les jours de pompes.</p></div>`;
+  <p class="mute">Pompes : ${rythme("p")}. Gainage : ${rythme("g")}, sans plafond. Squats : ${rythme("s")}.${C().sMode==="paliers"?" Les squats à venir supposent les séances d'ici là validées.":""}</p></div>`;
+}
+function reperes(){
+  const t=today(),cks=[]; if(C().ckpt)for(let n=C().ckpt;cks.length<4&&n<=4000;n+=C().ckpt){const d=add(C().start,n-1);if(C().end&&d>C().end)break;if(d>=t)cks.push([n,d]);}
+  return `<div class="panel"><h2>Checkpoints</h2>${cks.length?`<p class="mute">Tous les ${C().ckpt} jours, faites le point : bilan, niveaux, douleurs.</p><div class="chips">${cks.map(([n,d])=>`<button data-a="goto" data-d="${d}">⚑ J${n} · ${fmt(d,{day:"numeric",month:"short"})}</button>`).join("")}</div>`:`<p class="mute">Aucun checkpoint à venir.</p>`}</div>`;
+}
+function activites(){
+  const t=today(),ev=nextEvents(1)[0],events=nextEvents(6).filter(e=>!C().end||e[0]<=C().end);
+  let h=scanner()+eventStrip();
+  if(ev){const n=diff(t,ev[0]);h+=`<div class="panel"><h2>${EVN[evOn(ev[0])]}</h2><p><b>${ev.map(d=>fmt(d)).join(" et ")}</b>${n>0?` · dans ${n} jours`:" · en ce moment"}</p><p>${EVD[evOn(ev[0])]}</p>
+    <div class="grid2"><button data-a="remind">Copier le rappel</button><button data-a="ics">Fichier agenda</button></div></div>`;}
+  return h+`<div class="panel"><h2>Agenda des événements</h2>
+  ${events.length?`<ol class="time">${events.map(e=>{const n=diff(t,e[0]);return `<li><button data-a="goto" data-d="${e[0]}"><span>${EVN[evOn(e[0])]}<br><small>${e.map(d=>fmt(d)).join(" et ")}</small></span><small>${n>1?`dans ${n} j`:n===1?"demain":"en cours"}</small></button></li>`;}).join("")}</ol>`:`<p class="mute">Aucun événement à venir.</p>`}</div>`;
+}
+function vProgramme(){
+  return `<div class="seg haut" role="group" aria-label="Sections du programme">${[["cal","Calendrier"],["jours","À venir"],["raid","Raid 12 mois"],["evts","Activités"]].map(([k,n])=>`<button data-a="progsec" data-k="${k}" aria-pressed="${progSec===k}">${n}</button>`).join("")}</div>
+  ${progSec==="jours"?joursAVenir():progSec==="raid"?banniereGage()+`<div class="panel"><h2>Les 12 mois du raid</h2>${listePaliers()}</div>`:progSec==="evts"?activites():calendrier()+treves()+reperes()}`;
 }
 const fentes=(p,e)=>e&&(e.st!=="none")?!!e.f:S.players[p].sv==="fentes";
 const exNom=(p,x,e)=>x==="s"?(fentes(p,e)?"Fentes":"Squats"):EX[x].n;
@@ -1245,36 +1440,6 @@ const statutJour=(p,d)=>STL[status(p,d)]||"À faire";
 function selecteur(d){
   return `<div class="who" role="group" aria-label="Joueur affiché">${[moi(),other(moi())].map((p,i)=>`<button data-a="who" data-k="${p}" aria-pressed="${who===p}" style="--c:${coul(p)}"><b>${i?"Rival":"Moi"}</b><small>${esc(nm(p))} · ${statutJour(p,d)}</small></button>`).join("")}</div>`;
 }
-function statusPanel(d){
-  const ps=lie2()?[moi()]:[moi(),other(moi())],st=ps.map(p=>stats(p));
-  const ligne=(t,f,c,tx)=>`<tr ${c?`class="${c}"`:""}><th scope="row">${t}</th>${ps.map((p,i)=>`<td ${tx?'class="tx"':""} style="--c:${coul(p)};--aura:${aura(p)}">${f(p,st[i])}</td>`).join("")}</tr>`;
-  const etat=p=>S.players[p].forfeit?"Forfait":openPause(p)?"Pause santé":inTruce(d)?"Trêve":"Actif";
-  const ratio=p=>{const l=entriesOf(p),v=l.filter(e=>e.st==="valid").length,rp=l.filter(e=>e.st==="report").length;return `${v}<small> / ${rp}</small>`;};
-  const c=lie2()?who||moi():who,x=stats(c),P=S.players[c],n=niveau(x.xp),l=entriesOf(c);
-  const info=(t,v)=>`<div><dt>${t} :</dt><dd>${v}</dd></div>`;
-  return `<section class="panel st" style="--aura:${aura(c)}"><h2>Status</h2>
-  <dl>${info("Nom",esc(nm(c)))}<div><dt>Nv.</dt><dd class="niv">${n}</dd></div></dl>
-  <dl class="large">${info("Rang",rangAff(c,x))}${info("Titre",titreDe(c,x))}${P.profil.m?info("Devise",esc(P.profil.m)):""}</dl><hr>
-  <dl>${info("Série",x.streak+" j")}${info("Jokers",jokersLeft(c,d)+" / "+C().jokers)}</dl><hr>
-  <dl>${info("Pompes",x.tot.p)}${info("Squats",x.tot.s)}${info("Gainage",x.tot.g+" s")}${info("Jours validés",x.days)}${info("Victoires",l.filter(e=>e.st==="valid").length)}${info("Reports",l.filter(e=>e.st==="report").length)}${info("Boucliers",shields(c))}${info("Statut",etat(c))}</dl><hr>
-  <dl class="large">${info("XP",x.xp+" / "+seuil(n+1))}</dl>${bar(x.xp-seuil(n),seuil(n+1)-seuil(n),"Expérience")}
-  <details ${lie2()?"hidden":"open"}><summary>Face à face</summary><table class="status"><thead><tr><th><span class="mute">Duel</span></th>${ps.map(p=>`<th scope="col" style="--c:${coul(p)};--aura:${aura(p)}">${esc(nm(p))}</th>`).join("")}</tr></thead><tbody>
-  ${ligne("Niveau",(p,s)=>niveau(s.xp),"lv")}
-  ${ligne("Rang",(p,s)=>rangAff(p,s))}
-  ${ligne("XP",(p,s)=>{const n=niveau(s.xp);return `${s.xp}<small> / ${seuil(n+1)}</small>${bar(s.xp-seuil(n),seuil(n+1)-seuil(n),"Niveau de "+nm(p))}`;})}
-  ${ligne("Titre",(p,s)=>titreDe(p,s),"",1)}
-  ${ligne("Jours validés",(p,s)=>s.days)}
-  ${ligne("Série",(p,s)=>`${s.streak}<small> / ${palierSerie(s.streak)} j</small>`)}
-  ${ligne("Pompes",(p,s)=>s.tot.p)}${ligne("Squats",(p,s)=>s.tot.s)}${ligne("Gainage",(p,s)=>s.tot.g+"<small> s</small>")}
-  ${ligne("Victoires / reports",p=>ratio(p))}
-  ${ligne("Jokers",p=>`${jokersLeft(p,d)}<small> / ${C().jokers}</small>`)}
-  ${ligne("Jours manqués",(p,s)=>s.missed)}
-  ${ps.some(p=>shields(p)>0)?ligne("Boucliers",p=>shields(p)):""}${coopWins().length?ligne("Demi-jokers",()=>coopWins().length):""}
-  ${ligne("Statut",p=>etat(p),"",1)}
-  ${ps.some(p=>S.players[p].profil.m)?ligne("Devise",p=>esc(S.players[p].profil.m),"",1):""}
-  </tbody></table></details></section>${noyau(c,x)}`;
-}
-/* noyau de rang : anneau d'expérience et six insignes */
 function noyau(p,x){
   const n=niveau(x.xp),rang=rangJ(x.days),frac=(x.xp-seuil(n))/(seuil(n+1)-seuil(n)),R=78,L=2*Math.PI*R;
   const hex=(cx,cy,r)=>Array.from({length:6},(_,i)=>(cx+r*Math.cos(i*Math.PI/3)).toFixed(1)+","+(cy+r*Math.sin(i*Math.PI/3)).toFixed(1)).join(" ");
@@ -1305,7 +1470,7 @@ function avisPseudo(p,v){
 }
 function apercu(p){
   const x=stats(p),m=S.players[p].profil.m;
-  return `<div class="tete">${avatar(p,1)}<div><b id="ap-nom">${esc(pseudoBr??nm(p))}</b><small>Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}</small><em id="ap-devise">${m?`« ${esc(m)} »`:""}</em></div></div>`;
+  return `<div class="tete">${avatar(p,1)}<div><b><span id="ap-nom">${esc(pseudoBr??nm(p))}</span>${emote(p,x)}</b><small>Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}</small><em id="ap-devise">${m?`« ${esc(m)} »`:""}</em></div></div>${insignes(p,x)}`;
 }
 function compteIdentite(p){
   const P=S.players[p],v=pseudoBr??nm(p),[ok,msg]=avisPseudo(p,v);
@@ -1321,13 +1486,18 @@ function compteIdentite(p){
   <label class="f">Ou importer une photo<input type="file" accept="image/*" data-ch="pdp" data-p="${p}"></label>${P.pdp?`<button class="link" data-a="sanspdp" data-p="${p}">Retirer la photo</button>`:""}`}</div>`;
 }
 function compteApparence(p){
-  const x=stats(p),f=S.players[p].profil,ouverts=titresDe(p,x),rangs=RANGS_J.filter(y=>x.days>=y[1]);
-  return `<div class="panel"><h2>Apparence Système</h2>
+  const x=stats(p),f=S.players[p].profil,ouverts=titresDe(p,x),rangs=RANGS_J.filter(y=>x.days>=y[1]),eq=equipes(p,x);
+  const cond=id=>{const q=QQ[id];return q.cat==="jours"?q.but+" jours réussis":q.cat==="series"?"série de "+q.but+" jours":q.cat==="volume"?(q.mesure==="g"?lisible(q.but)+" de gainage":q.but+(q.mesure==="p"?" pompes":" squats")):"quête « "+nomQ(q)+" »";};
+  const choix=(k,titre)=>`<span class="mute">${titre}</span><div class="cosm" data-cosm="${k}">${Object.entries(COSM[k]).map(([v,[n,id,em]])=>{const ok=debloque(id,p,x);return `<button data-a="cosm" data-k="${k}" data-v="${v}" data-p="${p}" aria-pressed="${cosm(p,k,x)===v}" ${ok?"":"disabled"}>${em?em+" ":""}${n}${ok?"":`<small>🔒 ${cond(id)}</small>`}</button>`;}).join("")}</div>`;
+  const badges=Object.keys(BADGES).map(id=>[id,debloque(id,p,x)]).sort((a,b)=>b[1]-a[1]);
+  return `<div class="panel"><h2>Badges équipés : ${eq.length} / 3</h2><p class="mute">Visibles par toute la guilde dans Stats.</p>
+  <div class="badges-choix">${badges.map(([id,ok])=>`<button data-a="badge" data-k="${id}" data-p="${p}" aria-pressed="${eq.includes(id)}" ${ok?"":"disabled"}>${insigne(id,!ok)}<b>${BADGES[id][0]}</b><small>${ok?(eq.includes(id)?"Équipé":"Équiper"):cond(id)}</small></button>`).join("")}</div></div>
+  <div class="panel"><h2>Apparence Système</h2>
   <label class="f">Titre équipé<select data-ch="profil" data-k="t" data-p="${p}"><option value="auto">Le plus haut débloqué</option>${ouverts.map(e=>`<option value="${e.id}" ${f.t===e.id?"selected":""}>${e.titre}</option>`).join("")}</select></label>
   <label class="f">Rang affiché<select data-ch="profil" data-k="c" data-p="${p}"><option value="aucune">Le plus haut débloqué</option>${rangs.map(y=>`<option value="${y[0]}" ${f.c===y[0]?"selected":""}>Rang ${y[0]}</option>`).join("")}</select></label>
-  <span class="mute">Couleur d'aura</span><div class="auras">${Object.entries(AURAS).map(([k,[n,c]])=>{const non=k==="monarque"&&!acquise(QUESTS_CATALOG.find(q=>q.aura===k)||{but:Infinity},p,x);return `<button data-a="aura" data-k="${k}" data-p="${p}" aria-pressed="${f.a===k}" style="--c:${c}" ${non?"disabled":""}>${n}${non?" · 180 j":""}</button>`;}).join("")}</div>
-  <label class="f">Devise personnelle<input type="text" id="cpt-devise" maxlength="60" data-ch="profil" data-k="m" data-p="${p}" value="${esc(f.m)}" placeholder="Votre cri de guerre"></label>
-  <p class="mute">Titres et rangs se débloquent avec les jours réussis.</p></div>
+  <span class="mute">Couleur d'aura</span><div class="auras">${Object.entries(AURAS).map(([k,[n,c]])=>{const ok=debloque(VERROUS[k],p,x);return `<button data-a="aura" data-k="${k}" data-p="${p}" aria-pressed="${f.a===k}" style="--c:${c}" ${ok?"":"disabled"}>${n}${ok?"":`<small> · ${cond(VERROUS[k])}</small>`}</button>`;}).join("")}</div>
+  ${choix("cd","Cadre de fiche")}${choix("em","Émoticône à côté du pseudo")}${choix("ef","Effet des badges")}${choix("th","Thème d'avatar")}
+  <label class="f">Devise personnelle<input type="text" id="cpt-devise" maxlength="60" data-ch="profil" data-k="m" data-p="${p}" value="${esc(f.m)}" placeholder="Votre cri de guerre"></label></div>
   <div class="panel"><h2>Thème de cet appareil</h2><select data-ch="mode" aria-label="Thème">${[["sombre","Sombre"],["clair","Clair"],["systeme","Système (suit l'appareil)"]].map(([k,n])=>`<option value="${k}" ${mode()===k?"selected":""}>${n}</option>`).join("")}</select></div>`;
 }
 /* cadrage de la photo : carré de côté min/zoom, centré sur (x,y) */
@@ -1344,25 +1514,18 @@ function urgencePanel(p){
 function vJour(){
   const sync=lie2(); if(!who||sync||!PL.includes(who)) who=moi();
   const d=sel,n=jour(d),t=today(),v=verdict();
-  let h=`${banniereGage()}<div class="daybar"><button data-a="prev" aria-label="Jour précédent" ${d<=C().start?"disabled":""}>‹</button>
+  let h=`<div class="daybar"><button data-a="prev" aria-label="Jour précédent" ${d<=C().start?"disabled":""}>‹</button>
   <div><div class="dl"><b>J${n}</b>${exBadge(cycleEx(d))}</div><span class="mute">${fmt(d,{weekday:"long",day:"numeric",month:"long"})}${d===t?" · aujourd'hui":""}</span></div>
   <button data-a="next" aria-label="Jour suivant" ${C().end&&d>=C().end?"disabled":""}>›</button></div>`;
   if(t<C().start) h+=`<div class="note">Aperçu du jour ${n}. La saisie ouvre le ${fmt(C().start,{weekday:"long",day:"numeric",month:"long"})}, dans ${diff(t,C().start)} jour${diff(t,C().start)>1?"s":""}.</div>`;
   else if(d!==lastDay()) h+=`<div class="note warn">${d>lastDay()?"Aperçu d'un jour à venir : la saisie n'est pas encore ouverte.":"Vous consultez un jour passé."} <button class="link" data-a="totoday">Revenir ${lastDay()===t?"à aujourd'hui":"au dernier jour"}</button></div>`;
   if(C().end&&t>C().end) h+=`<div class="note"><b>Défi terminé.</b> Attendez que la synchronisation soit à jour avant de lire le résultat.</div>`;
   if(inTruce(d)) h+=`<div class="note warn"><b>Trêve partagée.</b> Les séries sont gelées. Une séance reste possible.</div>`;
-  if(C().ckpt&&n%C().ckpt===0) h+=`<div class="note"><b>Checkpoint J${n}.</b> Faites le point : bilan du mois, niveaux, douleurs.</div>`;
-  if(C().end){const all=diff(C().start,C().end)+1,fait=Math.max(0,Math.min(all,diff(C().start,t)+1));h+=`<div class="gauge"><span class="mute">Saison : jour ${fait} sur ${all}</span>${bar(fait,all,"Avancée de la saison")}</div>`;}
   if(v) h+=gagePanel(v);
   if(!niveauDe(who)) h+=`<div class="note warn">Niveau non choisi pour ${esc(nm(who))} : réglez-le avec le bouton ⏻ en haut de l'écran.</div>`;
   h+=`${sync?"":selecteur(d)}${urgencePanel(who)}<div style="--neon:${aura(who)}">${playerCard(who,d)}</div>
   ${raidPanel(who)}
-  ${eventPanel(d)}
-  ${statusPanel(d)}
-  ${eventStrip()}
-  <button class="cta go" data-a="summary">Copier le résumé du jour</button>
-  <div class="grid2"><button data-a="week">Bilan de la semaine</button><button data-a="month">Bilan du mois</button></div>
-  <p class="mute">Douleur articulaire ou vive : on arrête et on passe en pause santé.</p>`;
+  ${eventPanel(d)}`;
   return h;
 }
 function niveauPanel(p){
@@ -1417,17 +1580,17 @@ function banniereGage(){
   const t=today(),i=moisDe(lastDay()),p=lie2()?moi():who||moi(),g=gageDe(p,i),o=objectif(p,i),f=raidMois(p,i);
   const debut=iso(Date.UTC(+C().start.slice(0,4),+C().start.slice(5,7)-1+i+1,1));
   const quand=t<C().start?`Le défi commence dans ${diff(t,C().start)} j.`:i<11?`Mois ${i+2} dans ${Math.max(1,diff(t,debut))} j : objectif ${objectif(p,i+1)} pt, gage ${gageDe(p,i+1)} pt.`:"Dernier rang : l'épilogue.";
-  return `<button class="menace" data-a="paliers" aria-label="Menace de gage, mois ${i+1}, rang ${RANGS12[i]}. Voir les 12 mois">
+  return `<div class="menace" role="group" aria-label="Menace de gage, mois ${i+1}, rang ${RANGS12[i]}">
   <span class="mt">⚠ Menace de gage · Mois ${i+1} · <span class="rang r-${RANGS12[i]}">Rang ${RANGS12[i]}</span></span>
   <span class="mv">${i<11?`En cas d'abandon : <b>${g} pt</b>`:"<b>Plus de gage</b> : allez au bout"}</span>
   <span class="mv">Objectif du mois : <b>${f} / ${o} pt</b></span>
   <span class="frise" aria-hidden="true">${RANGS12.map((x,k)=>`<span class="r-${x}${k===i?" now":k<i?" past":""}">${x==="Nation"?"N":x}<small>${k<i?"✓":k+1}</small></span>`).join("")}</span>
-  <span class="mq">${quand} Détail des 12 mois ›</span></button>`;
+  <span class="mq">${quand}</span></div>`;
 }
 function listePaliers(){
-  const i=moisDe(lastDay()),p=lie2()?moi():who||moi();
-  return `<ol class="paliers">${RANGS12.map((x,k)=>`<li${k===i?' aria-current="true"':""}><span class="rang r-${x}">Rang ${x}</span><b>Mois ${k+1} : ${objectif(p,k)} pt à faire</b><small>${k<11?`Gage si abandon : ${gageDe(p,k)} pt`:"Aucun gage"}</small></li>`).join("")}</ol>
-  <p class="mute">Valeurs ajustées à votre niveau. 1 pt = 1 km de course, 6 km de vélo, environ 290 m de natation. Gage : 7 jours, prolongeable d'un commun accord, suspendu en pause santé.</p>`;
+  const i=moisDe(lastDay()),p=lie2()?moi():who||moi(),faits=moisReussis(p),parti=today()>=C().start;
+  return `<ol class="paliers">${RANGS12.map((x,k)=>`<li${k===i?' aria-current="true"':""}><span class="rang r-${x}">Rang ${x}</span><b>Mois ${k+1}, ${fmt(moisCle(k)+"-01",{month:"long",year:"numeric"})} : ${objectif(p,k)} pt</b><small>${faits.includes(k)?"✓ Accompli · ":k===i&&parti?`En cours, ${raidMois(p,k)} / ${objectif(p,k)} pt · `:""}${k<11?`Gage si abandon : ${gageDe(p,k)} pt`:"Aucun gage"}</small></li>`).join("")}</ol>
+  <p class="mute">Menace et objectifs ajustés au niveau de ${esc(nm(p))}. 1 pt = 1 km de course, 6 km de vélo, environ 290 m de natation. Gage : 7 jours, prolongeable d'un commun accord, suspendu en pause santé.</p>`;
 }
 function gagePanel(v){
   if(v.tie) return `<div class="note warn"><b>Égalité à la fin du défi.</b> Personne ne paie, on partage l'addition.</div>`;
@@ -1463,7 +1626,7 @@ function chargerPdp(p,file){
   img.onload=()=>{URL.revokeObjectURL(url);cadre={img,z:1,x:img.width/2,y:img.height/2};render();$("cadre")?.scrollIntoView({block:"center"});};
   img.onerror=()=>{URL.revokeObjectURL(url);toast("Image illisible");};img.src=url;
 }
-const avatar=(p,g)=>{const u=S.players[p].pdp,k=S.players[p].em,cl="pdp"+(g?" g":"");return u?`<img class="${cl}" style="--c:${aura(p)}" src="${u}" alt="">`:`<span class="${cl}" style="--c:${aura(p)}" aria-hidden="true">${EMBLEMES[k]?glyphe(k):esc(nm(p).slice(0,1).toUpperCase())}</span>`;};
+const avatar=(p,g)=>{const u=S.players[p].pdp,k=S.players[p].em,th=S.players[p].profil.th?cosm(p,"th"):"",cl="pdp"+(g?" g":"")+(th?" th-"+th:"");return u?`<img class="${cl}" style="--c:${aura(p)}" src="${u}" alt="">`:`<span class="${cl}" style="--c:${aura(p)}" aria-hidden="true">${EMBLEMES[k]?glyphe(k):esc(nm(p).slice(0,1).toUpperCase())}</span>`;};
 /* ---------- onglet Stats : fiches publiques et classement ---------- */
 let fiche="";
 const taux=x=>x.days+x.missed?Math.round(100*x.days/(x.days+x.missed)):null, tx=x=>taux(x)===null?"–":taux(x)+" %";
@@ -1472,7 +1635,7 @@ const classement=()=>PL.map(p=>({p,x:stats(p)})).sort((a,b)=>(taux(b.x)??-1)-(ta
 let qJoueur="",qCat="jours",qSt="";
 const ETATS={ok:"Débloquée",cours:"En cours",non:"Verrouillée"};
 const lisible=t=>{const h=Math.floor(t/3600),m=Math.floor(t%3600/60),z=t%60,d=n=>String(n).padStart(2,"0");return h?h+" h"+(m?" "+d(m):""):m?m+" min"+(z?" "+d(z):""):z+" s";};
-const VOL={p:["Pompes","reps","pompes","classiques, surélevées, sur les genoux"],s:["Squats et fentes","reps","squats et fentes","squats, fentes avant, arrière, bulgares, split squats"],g:["Gainage","s","de gainage","planche, gainage latéral, hollow"]};
+const VOL={p:["Pompes","reps","pompes","classiques, genoux, surélevées, déclinées, diamant, archer"],s:["Squats et fentes","reps","squats et fentes","squat, sumo, fentes avant, arrière, marchées, bulgares, chaise"],g:["Gainage","s","de gainage","planche, avant-bras, latéral, hollow body, Superman"]};
 /* états : la première quête de jours non acquise, et la première de chaque exercice, sont en cours */
 function etatsQ(p,x){
   const parti=today()>=C().start,vus=new Set();
@@ -1485,8 +1648,8 @@ function etatsQ(p,x){
 }
 function carteQuete(p,x,{q,e}){
   const fait=e==="ok"?q.but:Math.min(faitQ(q,p,x),q.but),v=VOL[q.mesure];
-  const cond=q.consigne||(q.cat==="jours"?`Réussir ${q.but} jour${q.but>1?"s":""} : quête du jour validée ou report soldé`:`Cumuler ${q.mesure==="g"?lisible(q.but):q.but} ${v[2]}, toutes variantes`);
-  return `<article class="quete ${e}" data-q="${q.id}"><div class="qt"><h3>${nomQ(q)}</h3><span class="etat">${e==="ok"?"✓ ":e==="non"?"🔒 ":""}${ETATS[e]}</span></div>
+  const cond=q.consigne||(q.cat==="jours"?`Réussir ${q.but} jour${q.but>1?"s":""} : quête du jour validée ou report soldé`:q.cat==="series"?`Enchaîner ${q.but} jours réussis sans jour manqué (un joker ne casse pas la série)`:`Cumuler ${q.mesure==="g"?lisible(q.but):q.but} ${v[2]}, toutes variantes`);
+  return `<article class="quete ${e}" data-q="${q.id}"><div class="qt">${BADGES[q.id]?insigne(q.id,e!=="ok"):""}<h3>${nomQ(q)}</h3><span class="etat">${e==="ok"?"✓ ":e==="non"?"🔒 ":""}${ETATS[e]}</span></div>
   <p class="mute">${cond}</p><div class="kv"><span>Progression${q.mesure==="g"?` · ${lisible(fait)} sur ${lisible(q.but)}`:""}</span><b>[${fait}/${q.but}]</b></div>${bar(fait,q.but,nomQ(q))}
   <div class="puces">${gainsQ(q).map(g=>`<span>${g}</span>`).join("")}</div></article>`;
 }
@@ -1497,11 +1660,13 @@ function vQuetes(){
   const cartes=l=>l.map(y=>carteQuete(p,x,y)).join("");
   const corps=qCat!=="volume"?cartes(vus):Object.entries(VOL).map(([m,[n,u,,variantes]])=>{const l=vus.filter(y=>y.q.mesure===m);
     return l.length?`<h3 class="qg">${n} · toutes variantes</h3><p class="mute">Cumul : <b>${m==="g"?`${x.tot.g} s (${lisible(x.tot.g)})`:`${x.tot[m]} ${u}`}</b> · ${variantes} : tout compte.</p>${cartes(l)}`:"";}).join("");
+  const nb=Object.keys(BADGES).filter(id=>debloque(id,p,x)).length;
   return `<div class="panel"><h2>Quêtes</h2>
   <label class="f">Joueur<select data-ch="qj">${PL.map(q=>`<option value="${q}" ${q===p?"selected":""}>${esc(nm(q))}${q===moi()?" (moi)":""}</option>`).join("")}</select></label>
-  <p><b>${esc(nm(p))}</b> · Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}<br><span class="mute">${x.days} jour${x.days>1?"s":""} réussi${x.days>1?"s":""} · ${finies} quête${finies>1?"s":""} débloquée${finies>1?"s":""} sur ${QUESTS_CATALOG.length}</span></p>
-  <div class="qf" role="group" aria-label="Type de quêtes">${btn("qcat","jours",qCat,"Jours réussis<small>Équité</small>")}${btn("qcat","volume",qCat,"Volume cumulé<small>Variantes incluses</small>")}${btn("qcat","bonus",qCat,"Bonus<small>Défis spéciaux</small>")}</div>
-  <div class="qf qs" role="group" aria-label="Statut">${[["","Toutes"],["cours","En cours"],["ok","Débloquées"],["non","Verrouillées"]].map(([k,n])=>btn("qst",k,qSt,n)).join("")}</div></div>
+  <p><b>${esc(nm(p))}</b> · Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}<br><span class="mute">${x.days} jour${x.days>1?"s":""} réussi${x.days>1?"s":""} · meilleure série ${x.best} j · ${finies} quête${finies>1?"s":""} débloquée${finies>1?"s":""} sur ${QUESTS_CATALOG.length} · ${nb} badge${nb>1?"s":""} sur ${Object.keys(BADGES).length}</span></p>
+  <div class="qf qc" role="group" aria-label="Type de quêtes">${btn("qcat","jours",qCat,"Jours réussis<small>Équité</small>")}${btn("qcat","series",qCat,"Séries<small>Régularité</small>")}${btn("qcat","volume",qCat,"Volume cumulé<small>Variantes incluses</small>")}${btn("qcat","bonus",qCat,"Bonus<small>Défis spéciaux</small>")}</div>
+  <div class="qf qs" role="group" aria-label="Statut">${[["","Toutes"],["cours","En cours"],["ok","Débloquées"],["non","Verrouillées"]].map(([k,n])=>btn("qst",k,qSt,n)).join("")}</div>
+  <p class="mute">Badges, cadres, auras et avatars débloqués s'équipent avec le bouton ⏻.</p></div>
   <div class="panel">${qCat==="jours"?`<p class="mute">Mêmes seuils pour les trois niveaux : seul le nombre de jours réussis compte.</p>`:""}${corps||`<p class="mute">Aucune quête avec ce statut${today()<C().start?" : tout s'ouvre le "+fmt(C().start,{day:"numeric",month:"long"}):""}.</p>`}</div>`;
 }
 /* notification du Système et ligne de journal au premier déblocage */
@@ -1532,6 +1697,7 @@ function majQuetes(){
     if(vu.size!==avant){P.fx=[...vu].sort();save();}
   });
   if(!neuves.length&&!fins.length) return;
+  if(fins.length&&typeof signalerExploits==="function") signalerExploits(fins);
   save(); fins.length?tache(fins,neuves):annoncer(neuves);
 }
 function tache(fins,neuves){
@@ -1575,23 +1741,26 @@ function vStats(){
 }
 function vFiche(p,x){
   const P=S.players[p],n=niveau(x.xp),fin=lastDay();
-  const info=(t,v)=>`<div><dt>${t} :</dt><dd>${v}</dd></div>`;
-  return `<section class="panel st fiche" style="--aura:${aura(p)}"><h2>Fiche Status</h2>
-  <div class="tete">${avatar(p,1)}<div><b>${esc(nm(p))}</b><small>Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}</small>${P.profil.m?`<em>« ${esc(P.profil.m)} »</em>`:""}</div></div>
-  <dl>${info("Niveau",n)}${info("Rang",rangAff(p,x))}${info("Difficulté",niveauDe(p)?NIVEAUX[niveauDe(p)][0]:"Pas encore choisie")}${info("Pompes",x.tot.p)}${info("Squats",x.tot.s)}${info("Gainage",x.tot.g+" s")}${info("XP",x.xp+" / "+seuil(n+1))}${info("Série",x.streak+" j")}${info("Jours validés",x.days)}${info("Jours manqués",x.missed)}${info("Validation",tx(x))}${info("Jokers",jokersLeft(p,fin)+" / "+C().jokers)}${info("Raid du mois",raidPct(p)+" %")}${info("Aujourd'hui",statutJour(p,today()<C().start?C().start:today()))}</dl>
-  ${bar(x.xp-seuil(n),seuil(n+1)-seuil(n),"Expérience")}
+  const info=(t,v)=>`<div><dt>${t} :</dt><dd>${v}</dd></div>`,l=entriesOf(p);
+  return xpBloc(x)+`<section class="panel st fiche cadre-${cosm(p,"cd",x)||"aucun"}" style="--aura:${aura(p)}"><h2>Fiche Status</h2>
+  <div class="tete">${avatar(p,1)}<div><b>${esc(nm(p))}${emote(p,x)}</b><small>Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}</small>${P.profil.m?`<em>« ${esc(P.profil.m)} »</em>`:""}</div></div>
+  ${insignes(p,x)||`<p class="mute">Aucun badge équipé${p===moi()?" : choisissez-en jusqu'à 3 avec le bouton ⏻":""}.</p>`}
+  <dl>${info("Niveau",n)}${info("Rang",rangAff(p,x))}${info("Difficulté",niveauDe(p)?NIVEAUX[niveauDe(p)][0]:"Pas encore choisie")}${info("Pompes",x.tot.p)}${info("Squats",x.tot.s)}${info("Gainage",x.tot.g+" s")}${info("Série",x.streak+" j")}${info("Meilleure série",x.best+" j")}${info("Jours validés",x.days)}${info("Jours manqués",x.missed)}${info("Validation",tx(x))}${info("Jokers",jokersLeft(p,fin)+" / "+C().jokers)}${info("Raid du mois",raidPct(p)+" %")}${info("Aujourd'hui",statutJour(p,today()<C().start?C().start:today()))}</dl>
+  <dl>${info("Victoires",l.filter(e=>e.st==="valid").length)}${info("Reports",l.filter(e=>e.st==="report").length)}${info("Boucliers",shields(p))}${coopWins().length?info("Demi-jokers",coopWins().length):""}${info("Statut",P.forfeit?"Forfait":openPause(p)?"Pause santé":inTruce(today())?"Trêve":"Actif")}</dl>
   <p class="mute">Titres débloqués</p><div class="puces">${titresDe(p,x).map(e=>`<span>${e.titre}</span>`).join("")||"<span class='off'>Aucun pour l'instant</span>"}</div>
-  ${badgesDe(p,x).length?`<p class="mute">Badges</p><div class="puces">${badgesDe(p,x).map(b=>`<span>★ ${b}</span>`).join("")}</div>`:""}</section>`;
+  <p class="mute">Badges débloqués : ${Object.keys(BADGES).filter(id=>debloque(id,p,x)).length} sur ${Object.keys(BADGES).length}</p>
+  <div class="collection">${Object.keys(BADGES).filter(id=>debloque(id,p,x)).map(id=>insigne(id)).join("")}</div></section>${noyau(p,x)}`;
 }
 function vClassement(p){
   const l=classement(),forme=PL.length===2?"duo":PL.length<=6?"grille":"liste",me=moi(),riv=rivalDe(),now=lastDay();
-  const ligne=({p:q,x:y},i)=>`<li><button data-a="fiche" data-k="${q}" aria-pressed="${q===p}"><b class="pos">${i+1}</b>${avatar(q)}<span><b>${esc(nm(q))}</b><small>${tx(y)} · série ${y.streak} · ${y.xp} XP</small></span></button></li>`;
+  const ligne=({p:q,x:y},i)=>`<li><button data-a="fiche" data-k="${q}" aria-pressed="${q===p}" class="cadre-${cosm(q,"cd",y)||"aucun"}"><b class="pos">${i+1}</b>${avatar(q)}<span><b>${esc(nm(q))}${emote(q,y)}</b><small>${esc(titreDe(q,y))}</small><small>Niv. ${niveau(y.xp)} · ${tx(y)} · série ${y.streak} · ${y.xp} XP</small>${insignes(q,y,true)}</span></button></li>`;
   let h=`<div class="panel"><h2>Compétition</h2><p class="mute">Classement par taux de validation, puis série, puis XP. ${PL.length} joueurs. Touchez un membre pour voir sa fiche.</p>
-  ${l.length>6?`<div class="podium">${l.slice(0,3).map((y,i)=>`<button data-a="fiche" data-k="${y.p}">${avatar(y.p)}<b>${["🥇","🥈","🥉"][i]} ${esc(nm(y.p))}</b><small>${tx(y.x)}</small></button>`).join("")}</div>`:""}
+  ${l.length>6?`<div class="podium">${l.slice(0,3).map((y,i)=>`<button data-a="fiche" data-k="${y.p}">${avatar(y.p)}<b>${["🥇","🥈","🥉"][i]} ${esc(nm(y.p))}${emote(y.p,y.x)}</b><small>${tx(y.x)}</small></button>`).join("")}</div>`:""}
   <ol class="classement ${forme}">${l.map(ligne).join("")}</ol></div>`;
+  h+=guilde();
   if(!riv) return h;
   const ps=[me,riv],st=ps.map(q=>stats(q));
-  const rows=[["Jours validés",st.map(x=>x.days)],["Jours manqués",st.map(x=>x.missed)],["Série en cours",st.map(x=>x.streak)],...EXS.map(k=>[EX[k].n+(k==="g"?" (s)":""),st.map(x=>x.tot[k])]),["XP",st.map(x=>x.xp)],["Jokers restants",ps.map(q=>jokersLeft(q,now))],["Boucliers",ps.map(shields)],["Reports en cours",ps.map(q=>pendings(q).length)]];
+  const rows=[["Jours validés",st.map(x=>x.days)],["Jours manqués",st.map(x=>x.missed)],["Série en cours",st.map(x=>x.streak)],...EXS.map(k=>[EX[k].n+(k==="g"?" (s)":""),st.map(x=>x.tot[k])]),["XP",st.map(x=>x.xp)],["Jokers restants",ps.map(q=>jokersLeft(q,now))],["Boucliers",ps.map(shields)],["Niveau",st.map(x=>niveau(x.xp))],["Rang",ps.map((q,i)=>rangAff(q,st[i]))],["Reports en cours",ps.map(q=>pendings(q).length)]];
   const ck=C().ckpt,next=ck?Math.ceil(Math.max(1,jour(now))/ck)*ck:0,nd=next?add(C().start,next-1):"";
   return h+`<div class="panel"><h2>Face à face</h2><p>${esc(gapText())}</p><div class="scroll"><table><tr><th></th>${ps.map(q=>`<th><span class="dot" style="background:${coul(q)}"></span>${esc(nm(q))}</th>`).join("")}</tr>
   ${rows.map(([t,v])=>`<tr><td>${t}</td>${v.map(y=>`<td>${y}</td>`).join("")}</tr>`).join("")}</table></div>
@@ -1643,7 +1812,7 @@ function fantome(){
   const jours=Array.from({length:n},(_,i)=>add(fin,i-n+1)),a=jours.map(d=>A.get(d)??0),b=jours.map(d=>B.get(add(d,-7))??0);
   const max=Math.max(10,...a,...b),pts=l=>l.map((v,i)=>(6+i*308/(n-1))+","+(118-v/max*108)).join(" "),e=a[n-1]-b[n-1];
   return `<div class="panel"><h2>Fantôme J-7</h2><p>${e>=0?`Vous avez <b>${e} XP d'avance</b>`:`Il vous manque <b>${-e} XP</b>`} sur ${esc(nm(riv))} d'il y a 7 jours.</p>
-  <svg viewBox="0 0 320 124" width="100%" role="img" aria-label="XP cumulée, vous et le rival à J moins 7"><line x1="6" x2="314" y1="118" y2="118" stroke="var(--line)"/>
+  <svg class="graphe" viewBox="0 0 320 124" width="100%" role="img" aria-label="XP cumulée, vous et le rival à J moins 7"><line x1="6" x2="314" y1="118" y2="118" stroke="var(--line)"/>
   <polyline fill="none" stroke="${coul(me)}" stroke-width="2.5" points="${pts(a)}"/><polyline fill="none" stroke="${coul(riv)}" stroke-width="2" stroke-dasharray="5 5" points="${pts(b)}"/></svg>
   <p class="mute">Trait plein : ${esc(nm(me))} (${a[n-1]} XP). Pointillés : ${esc(nm(riv))} à J−7 (${b[n-1]} XP). ${n} derniers jours.</p></div>`;
 }
@@ -1664,29 +1833,6 @@ function guilde(){
   }).join("");
   return `<div class="panel"><h2>Guilde</h2>${lignes}<button data-a="summary">Copier le résumé du jour</button><div class="grid2"><button data-a="week">Bilan de la semaine</button><button data-a="month">Bilan du mois</button></div></div>`;
 }
-function vJournal(){
-  const rows=[];
-  Object.values(S.entries).filter(e=>e.st!=="none").forEach(e=>{
-    const st=e.st==="report"&&e.rs?.st==="valid"?"valid":e.st;
-    let txt=STL[e.st];
-    if(cache(e.p)){}
-    else if(e.st==="valid") txt+=` · ${e.val} ${EX[e.ex].u}${e.val!==e.t?` (objectif ${e.t})`:""}${e.v?" · "+VARS[e.v].toLowerCase():""}`;
-    if(e.st==="report"&&!cache(e.p)) txt+=e.rs?` → ${STL[e.rs.st].toLowerCase()} le ${fmt(e.rs.d)}${e.rs.st==="valid"?` · ${e.rs.val} ${EX[e.ex].u}`:""}`:" · à solder";
-    if(e.rs?.sh) txt+=" · bouclier utilisé";
-    rows.push({d:e.d,p:e.p,ex:e.ex,sts:[st,e.st,e.rs?.st],txt});
-  });
-  PL.forEach(p=>{
-    S.players[p].pauses.filter(x=>!x.del).forEach(x=>rows.push({d:x.from,p,ex:"",sts:["pause"],txt:"Pause santé"+(x.to?` jusqu'au ${fmt(x.to)}`:" en cours")}));
-    const f=S.players[p].forfeit; if(f) rows.push({d:f.d,p,ex:"",sts:["abandon"],txt:"Abandon (forfait)"});
-  });
-  truces().forEach(x=>rows.push({d:x.from,p:"",ex:"",sts:["treve"],txt:`Trêve partagée jusqu'au ${fmt(x.to)}`}));
-  S.log.forEach(l=>{const n=new Date(l.at);rows.push({d:iso(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())),p:l.p||"",ex:"",sts:[l.q?"quete":"regles"],txt:l.txt});});
-  const list=rows.filter(r=>(!filt.p||r.p===filt.p)&&(!filt.ex||r.ex===filt.ex)&&(!filt.st||r.sts.includes(filt.st))).sort((x,y)=>y.d.localeCompare(x.d)||x.p.localeCompare(y.p));
-  const opt=(k,all,o)=>`<select data-ch="filt" data-k="${k}" aria-label="${all}"><option value="">${all}</option>${o.map(([v,l])=>`<option value="${v}" ${filt[k]===v?"selected":""}>${esc(l)}</option>`).join("")}</select>`;
-  return guilde()+`<div class="panel"><h2>Journal</h2><div class="filters">${opt("p","Tous",PL.map(p=>[p,nm(p)]))}${opt("ex","Exercices",EXS.map(x=>[x,EX[x].n]))}${opt("st","Statuts",[["valid","Validé"],["report","Reporté"],["joker","Joker"],["quete","Quêtes"],["pause","Pause santé"],["abandon","Abandon"],["treve","Trêve"],["regles","Règles"]])}</div>
-  ${list.length?`<ul class="log">${list.map(r=>`<li><b>${fmt(r.d)}</b>${r.p?` · <span class="dot" style="background:${coul(r.p)}"></span>${esc(nm(r.p))}`:""}${r.ex?" · "+EX[r.ex].n:""}<br><span class="mute">${esc(r.txt)}</span></li>`).join("")}</ul>`
-  :`<p class="mute">Aucune saisie pour ce filtre. La première apparaîtra ici dès qu'un joueur valide sa séance.</p>`}</div>`;
-}
 const MARK={ok:["✓","validé"],joker:["J","joker"],pause:["P","pause santé"],debt:["!","report à solder"],miss:["×","manqué"],treve:["T","trêve"],abandon:["F","forfait"]};
 function mark(p,d){
   const f=S.players[p].forfeit; if(f&&d===f.d) return "abandon"; if(f&&d>f.d) return "";
@@ -1698,31 +1844,6 @@ function mark(p,d){
   return d<today()?"miss":"";
 }
 const badge=(k,p)=>`<i class="g ${k}" ${p?`style="--c:${coul(p)}"`:""}>${MARK[k][0]}</i>`;
-function vMois(){
-  if(!calM){const b=today()>C().start?today():C().start;calM=[+b.slice(0,4),+b.slice(5,7)-1];}
-  const[y,m]=calM,first=iso(Date.UTC(y,m,1)),last=new Date(Date.UTC(y,m+1,0)).getUTCDate(),ev=nextEvents(1)[0];
-  let cells="LMMJVSD".split("").map(x=>`<i>${x}</i>`).join("")+"<span></span>".repeat((dow(first)+6)%7);
-  for(let j=1;j<=last;j++){
-    const d=add(first,j-1),on=d>=C().start&&(!C().end||d<=C().end);
-    const marks=on?(lie2()?[moi()]:PL).map(p=>[p,mark(p,d)]).filter(x=>x[1]):[],ck=on&&C().ckpt&&jour(d)%C().ckpt===0;
-    const label=fmt(d)+(on?", "+EX[cycleEx(d)].n:"")+marks.map(([p,k])=>`, ${nm(p)} ${MARK[k][1]}`).join("")+(ck?", checkpoint":"");
-    cells+=`<button data-a="goto" data-d="${d}" class="${isEvent(d)?"ev":""} ${d===today()?"today":""} ${marks.some(x=>x[1]==="debt")?"debt":""}" ${on?"":"disabled"} aria-label="${esc(label)}">${j}${ck?" ⚑":""}<small class="x-${cycleEx(d)}">${on?EX[cycleEx(d)].n.slice(0,4)+".":""}</small><span class="mk">${marks.map(([p,k])=>badge(k,p)).join("")}</span></button>`;
-  }
-  let h=`<div class="panel"><div class="daybar"><button data-a="mprev" aria-label="Mois précédent">‹</button><h2>${fmt(first,{month:"long",year:"numeric"})}</h2><button data-a="mnext" aria-label="Mois suivant">›</button></div>
-  <div class="cal">${cells}</div>
-  <div class="legend">${Object.keys(MARK).map(k=>`<span>${badge(k)}${MARK[k][1]}</span>`).join("")}<span>⚑ checkpoint</span></div>
-  <p class="mute">Couleur du repère : ${PL.map(p=>`<span class="dot" style="background:${coul(p)}"></span>${esc(nm(p))}`).join(" &nbsp; ")}. Fond rouge en pointillés : une dette reste à solder. Cadre orange : événement du mois.</p></div>
-  <div class="panel"><h2>${ev?EVN[evOn(ev[0])]:"Défi du mois"}</h2>`;
-  if(ev){const n=diff(today(),ev[0]);h+=`<p><b>${ev.map(d=>fmt(d)).join(" et ")}</b>${n>0?` · dans ${n} jours`:" · en ce moment"}</p><p>${EVD[evOn(ev[0])]}</p>
-    <div class="grid2"><button data-a="remind">Copier le rappel</button><button data-a="ics">Fichier agenda</button></div>`;}
-  else h+=`<p class="mute">Choisissez un événement dans Règles.</p>`;
-  const from=today()>C().start?today():C().start,list=truces().filter(x=>x.to>=today());
-  h+=`</div><div class="panel"><h2>Trêve partagée</h2><p class="mute">Vacances, fêtes ou semaine chargée : les deux séries sont gelées, sans joker ni jour manqué. Le gainage continue de suivre le calendrier.</p>
-  <div class="grid2"><label class="f">Début<input type="date" id="tfrom" value="${from}"></label><label class="f">Durée (1 à 14 jours)<input type="number" inputmode="numeric" id="tdays" min="1" max="14" value="1"></label></div>
-  <button data-a="truce">Poser une trêve</button>
-  ${list.map(x=>`<p>Du ${fmt(x.from)} au ${fmt(x.to)} <button class="link" data-a="untruce" data-k="${x.id}">Annuler</button></p>`).join("")}</div>`;
-  return h;
-}
 function sauvegarde(){
   return `<div class="panel"><h2>Sauvegarde de secours</h2><p class="mute">Inutile au quotidien : la synchronisation est automatique. L'export contient tout l'historique, sans troncature.</p>
   <div class="grid2"><button data-a="dljson">Télécharger (.json)</button><button data-a="copyall">Copier</button></div>
@@ -1730,27 +1851,43 @@ function sauvegarde(){
   <div class="grid2"><button data-a="import">Restaurer</button><label class="f">ou un fichier<input type="file" id="file" accept=".json,application/json,.txt"></label></div></div>`;
 }
 /* </sauvegarde> */
-function vRegles(){
-  const c=C();
-  const txt=`<div class="panel"><h2>La règle du jeu</h2><ul class="rules">
-  <li>Un exercice par jour : pompes, squats, gainage, puis on recommence. Chacun ses compteurs.</li>
-  <li><b>Pompes : ${rythme("p")}</b> (J1 = ${c.pRate}, J10 = ${10*c.pRate}, J100 = ${100*c.pRate}), quel que soit le nombre de séances faites.</li>
-  <li><b>Squats : ${rythme("s")}</b>${c.sMode==="jour"?"":", après les séances validées seulement"}.</li>
-  <li><b>Gainage : ${c.gRate} s × le numéro du jour du défi, sans plafond</b> (J20 = ${duree(20*c.gRate)}, J40 = ${duree(40*c.gRate)}). Il suit le calendrier et non le cycle de 3 jours : il monte aussi les jours de pompes ou de squats, et pendant les pauses, jokers et trêves.${c.gBloc?` Au-delà de ${c.gBloc} s, un découpage en blocs est proposé à titre indicatif.`:""}</li>
-  <li>Le réalisé est modifiable à la validation. La séance compte comme validée quel que soit le chiffre ; l'objectif reste visible dans le journal.</li>
-  <li>${c.jokers} jokers ${JPER[c.jokerPer]} et par joueur${c.jokerPer==="defi"?"":", non reportables"} : jour annulé, série conservée.</li>
-  <li>Report à J+1 : +${c.malus} % arrondi au supérieur, en plus de la séance du jour. Jamais deux reports d'affilée. Si ça ne passe pas : joker, pause santé ou forfait.</li>
-  <li>Pause santé : série gelée, historique intact. Reprise douce possible à ${c.soft} % pendant ${c.softN} séances.</li>
-  <li>Trêve partagée : posée à deux, elle gèle les deux séries. Elle est notée dans le journal.${c.ckpt?` Checkpoint tous les ${c.ckpt} jours.`:""}</li>
-  <li>Un jour passé sans saisie compte comme manqué et remet la série à zéro. On peut le saisir après coup.</li>
-  <li>Le perdant est le premier qui déclare forfait${c.end?`, sinon celui qui a le plus de jours manqués au ${fmt(c.end,{day:"numeric",month:"long"})}. Jokers, pauses et trêves ne comptent pas. À égalité, l'addition est partagée`:". Sans date de fin, le gage ne tombe qu'en cas de forfait"}.</li>
-  <li><b>XP</b> : volume réalisé (1 par pompe, 0,5 par squat, 0,35 par seconde de gainage), +25 tous les 7 jours de série, <b>+100 par quête du jour accomplie</b>, <b>+500 par objectif ou gage du mois atteint</b>, et les quêtes débloquées.</li><li><b>Niveau</b>, visible par la guilde : débutant 0,5 ×, intermédiaire 0,75 ×, sportif 1 × sur la quête du jour ; 0,75 ×, 1 × et 1,25 × sur le raid. Les chiffres ci-dessus sont ceux du niveau sportif.</li><li><b>Quêtes, rangs et titres</b> : ils dépendent des jours réussis, jamais du volume. Les trois niveaux progressent à la même vitesse.</li><li><b>Raid mensuel</b> : de 7 pt au mois 1 à 40 pt au mois 12 (course, vélo, natation, corde).</li><li><b>Gage</b> : en cas d'abandon, repas (max ${c.budget} €) et les points restant jusqu'à 40 (33 au mois 1, 0 au mois 12). 7 jours, prolongeables, suspendus en pause santé.</li></ul></div>
-  <div class="panel"><h2>Les défis du mois</h2><p class="mute">Un seul par mois.</p>${catalogue()}</div>`;
-  const tirage=scanner();
-  if(!unlocked) return tirage+txt+`<div class="panel"><h2>Paramètres</h2><p class="mute">Verrouillés pour éviter de changer les règles à chaud.</p><button class="cta" data-a="unlock">Modifier les règles</button></div>`;
+let regSec="jeu";
+/* schémas des variantes : silhouettes dessinées pour l'application (viewBox 120 × 72, sol à y = 66) */
+const EXOS=[["Pompes","1 répétition = 1 pompe. Le corps reste droit, la poitrine descend près du support. Variante à choisir sur la carte du jour.",[
+  ["Classique","Mains sous les épaules","M34 64V43L70 52 106 64",[25,38]],
+  ["Sur les genoux","Plus facile : hanches alignées","M34 64V42L60 52 80 63 102 54",[25,37]],
+  ["Surélevée","Mains sur un banc : plus facile","M34 48V30L68 46 106 64",[25,25],'<path class="meuble" d="M16 50h28v16H16z"/>'],
+  ["Déclinée","Pieds sur un banc : plus dur","M34 64V43L68 45 101 44",[25,45],'<path class="meuble" d="M92 46h22v20H92z"/>'],
+  ["Diamant / serrée","Mains rapprochées, coudes près du corps","M57 63L38 52 44 36H76L82 52 63 63M60 36V52",[60,24],'<path class="acc" d="M60 56l7 7-7 4-7-4z"/>'],
+  ["Archer","Mains très larges, on va d'un côté puis de l'autre","M14 63L22 46 44 42H66L106 63M55 42L72 54",[36,31],'<path class="acc" d="M70 20H50m6-5l-6 5 6 5"/>']]],
+ ["Squats et jambes","1 répétition = 1 descente complète ; en fentes on compte le total des deux jambes. Choisissez Squats ou Fentes sur la carte du jour. Chaise : 3 secondes tenues = 1 répétition.",[
+  ["Squat classique","Fesses en arrière, talons au sol","M56 65L44 49 70 47 55 24 30 30",[52,13]],
+  ["Fente avant","Un grand pas vers l'avant","M36 65V47L58 40 74 60 92 64M58 40V21",[58,11],'<path class="acc" d="M30 70H10m5-4l-5 4 5 4"/>'],
+  ["Fente arrière","Un grand pas vers l'arrière","M36 65V47L58 40 74 60 92 64M58 40V21",[58,11],'<path class="acc" d="M90 70h20m-5-4l5 4-5 4"/>'],
+  ["Fentes marchées","On avance d'une jambe à l'autre","M40 65V47L60 40 76 60 92 64M60 40V21M60 26L48 38",[60,11],'<path class="acc" d="M30 34l-8 6 8 6M18 34l-8 6 8 6"/>'],
+  ["Fente bulgare","Pied arrière posé sur un banc","M44 65L42 47 62 42 74 58 96 46M62 42L55 21",[53,11],'<path class="meuble" d="M86 48h24v18H86z"/>'],
+  ["Squat sumo","Pieds très écartés, pointes ouvertes","M24 65L34 46 60 40 86 46 96 65M60 40V22M60 24L48 32 60 36 72 32 60 24",[60,12]],
+  ["Chaise au mur","Dos au mur, cuisses à l'horizontale","M50 65V46H78V22M78 26L66 42",[76,12],'<path class="meuble" d="M84 6h8v60h-8z"/>']]],
+ ["Gainage","On compte les secondes tenues, fractionnables. Bassin aligné, on respire.",[
+  ["Planche","Bras tendus, corps en ligne","M32 64V42L70 53 106 64",[23,37]],
+  ["Sur avant-bras","Coudes sous les épaules","M18 64H34V49L72 56 106 64",[24,45]],
+  ["Latéral","Sur un avant-bras ; on additionne les deux côtés","M50 64H32L36 45 72 55 106 64M36 45V16",[25,39]],
+  ["Hollow body","Sur le dos, bas du dos plaqué au sol","M10 46L36 55Q52 66 68 62L108 46",[27,45],'<path class="acc" d="M60 30v20m-5-5l5 5 5-5"/>'],
+  ["Superman","Sur le ventre, poitrine et jambes décollées","M8 46L40 55Q58 68 76 62L108 50",[38,42],'<path class="acc" d="M18 34V18m-5 5l5-5 5 5M100 36V20m-5 5l5-5 5 5"/>']]]];
+const schema=([n,c,corps,[x,y],extra])=>`<figure class="exo"><svg viewBox="0 0 120 76" aria-hidden="true">${extra||""}<path class="sol" d="M6 67h108"/><path class="corps" d="${corps}"/><circle class="tete-f" cx="${x}" cy="${y}" r="7"/></svg><figcaption><b>${n}</b><small>${c}</small></figcaption></figure>`;
+const vExercices=()=>`<div class="panel"><h2>Exercices autorisés</h2><p class="mute">Toutes ces variantes comptent pour la quête, l'XP et les quêtes de volume. Arrêtez à la douleur.</p></div>
+  ${EXOS.map(([t,regle,l])=>`<div class="panel"><h2>${t}</h2><p class="mute">${regle}</p><div class="exos">${l.map(schema).join("")}</div></div>`).join("")}`;
+function vBaremes(){
+  const tab=(t,l,note)=>`<div class="panel"><h2>${t}</h2><table class="bareme">${l.map((r,i)=>`<tr>${r.map(v=>i?`<td>${v}</td>`:`<th scope="col">${v}</th>`).join("")}</tr>`).join("")}</table>${note?`<p class="mute">${note}</p>`:""}</div>`;
+  return tab("Gagner de l'XP",[["Action","XP"],["1 pompe","1"],["1 squat ou 1 fente","0,5"],["1 seconde de gainage","0,35"],["Quête du jour validée","+100"],["Raid ou gage du mois","+500"],["7 jours de série","+25"],["Micro-quête ou bonus","50 à 120"],["Palier intermédiaire","150 à 350"],["Grand jalon ou variantes","450 à 900"]],"L'XP de volume suit ce que vous faites réellement.")
+  +tab("Niveaux",[["Niveau","XP totale"],...[2,5,10,20,30,40,60,80].map(n=>[n,seuil(n)])],"Environ un niveau tous les 2 jours au début, puis tous les 4 à 6 jours.")
+  +tab("Multiplicateurs",[["Niveau","Quête","Raid"],...Object.values(NIVEAUX).map(v=>[v[0],"× "+String(v[2]).replace(".",","),"× "+String(v[3]).replace(".",",")])],"Le niveau se choisit avec le bouton ⏻ et reste visible par la guilde.")
+  +tab("Conversions du raid",[["Sport","Pour 1 point"],["Course à pied","1 km"],["Vélo","6 km"],["Natation","environ 290 m"],["Corde à sauter","environ 835 tours"]],"100 tours de corde = 0,12 pt. Raid : de 7 pt au mois 1 à 40 pt au mois 12, avant multiplicateur.");
+}
+function parametres(c){
   const nIn=(id,l,v)=>`<label class="f">${l}<input type="number" inputmode="numeric" id="${id}" value="${v}"></label>`;
   const sIn=(id,l,v,o)=>`<label class="f">${l}<select id="${id}">${o.map(([k,n])=>`<option value="${k}" ${String(v)===String(k)?"selected":""}>${n}</option>`).join("")}</select></label>`;
-  return tirage+`<div class="panel"><h2>Paramètres</h2>
+  return `<div class="panel"><h2>Paramètres</h2>
   <div class="grid2">
   <label class="f">Date de départ<input type="date" id="start" value="${c.start}"></label><label class="f">Date de fin (facultative)<input type="date" id="end" value="${c.end}"></label></div>
   <h3>Pompes et gainage (calendaires)</h3><div class="grid2">${nIn("pRate","Pompes par jour du défi",c.pRate)}${nIn("gRate","Gainage : secondes par jour",c.gRate)}</div>
@@ -1761,13 +1898,45 @@ function vRegles(){
   ${nIn("jokers","Jokers par joueur",c.jokers)}${sIn("jokerPer","Jokers rechargés",c.jokerPer,Object.entries(JPER))}${nIn("malus","Malus report (%)",c.malus)}${nIn("soft","Reprise douce (%)",c.soft)}${nIn("softN","Séances en douceur",c.softN)}</div>
   <h3>Gage et événement</h3><div class="grid2">${nIn("budget","Budget repas max (€)",c.budget)}${sIn("event","Défi par défaut",c.event,Object.entries(EVN))}${sIn("week","Lequel dans le mois",c.week,[[1,"1er"],[2,"2e"],[3,"3e"],[4,"4e"]])}</div>
   <button class="cta go" data-a="saverules">Enregistrer les règles</button>
-  <button class="danger" data-a="reset">Effacer tout le défi</button></div>`+txt;
+  <button class="danger" data-a="reset">Effacer tout le défi</button></div>`;
+}
+function vReglages(c){
+  const hist=S.log.filter(l=>!l.q).slice(-8).reverse();
+  return sauvegarde()+(unlocked?parametres(c):`<div class="panel"><h2>Paramètres</h2><p class="mute">Verrouillés pour éviter de changer les règles à chaud.</p><button class="cta" data-a="unlock">Modifier les règles</button></div>`)
+  +`<div class="panel"><h2>Dernières modifications</h2>${hist.length?`<ul class="log">${hist.map(l=>`<li><b>${fmt(iso(l.at))}</b><br><span class="mute">${esc(l.txt)}</span></li>`).join("")}</ul>`:`<p class="mute">Aucune modification des règles.</p>`}</div>`;
+}
+function vRegles(){
+  const c=C();
+  const txt=`<div class="panel"><h2>La règle du jeu</h2><ul class="rules">
+  <li>Un exercice par jour : pompes, squats, gainage, puis on recommence. Chacun ses compteurs.</li>
+  <li><b>Pompes : ${rythme("p")}</b> (J1 = ${c.pRate}, J10 = ${10*c.pRate}, J100 = ${100*c.pRate}), quel que soit le nombre de séances faites.</li>
+  <li><b>Squats : ${rythme("s")}</b>${c.sMode==="jour"?"":", après les séances validées seulement"}.</li>
+  <li><b>Gainage : ${c.gRate} s × le numéro du jour du défi, sans plafond</b> (J20 = ${duree(20*c.gRate)}, J40 = ${duree(40*c.gRate)}). Il suit le calendrier et non le cycle de 3 jours : il monte aussi les jours de pompes ou de squats, et pendant les pauses, jokers et trêves.${c.gBloc?` Au-delà de ${c.gBloc} s, un découpage en blocs est proposé à titre indicatif.`:""}</li>
+  <li>Le réalisé est modifiable à la validation. La séance compte comme validée quel que soit le chiffre ; l'objectif reste visible dans l'historique.</li>
+  <li>${c.jokers} jokers ${JPER[c.jokerPer]} et par joueur${c.jokerPer==="defi"?"":", non reportables"} : jour annulé, série conservée.</li>
+  <li>Report à J+1 : +${c.malus} % arrondi au supérieur, en plus de la séance du jour. Jamais deux reports d'affilée. Si ça ne passe pas : joker, pause santé ou forfait.</li>
+  <li>Pause santé : série gelée, historique intact. Reprise douce possible à ${c.soft} % pendant ${c.softN} séances.</li>
+  <li>Trêve partagée : posée à deux, elle gèle les deux séries. Elle apparaît dans le calendrier.${c.ckpt?` Checkpoint tous les ${c.ckpt} jours.`:""}</li>
+  <li>Un jour passé sans saisie compte comme manqué et remet la série à zéro. On peut le saisir après coup.</li>
+  <li>Le perdant est le premier qui déclare forfait${c.end?`, sinon celui qui a le plus de jours manqués au ${fmt(c.end,{day:"numeric",month:"long"})}. Jokers, pauses et trêves ne comptent pas. À égalité, l'addition est partagée`:". Sans date de fin, le gage ne tombe qu'en cas de forfait"}.</li>
+  <li><b>XP</b> : 1 par pompe, 0,5 par squat ou fente, 0,35 par seconde de gainage réellement faits (même si la quête reste incomplète), <b>+100 par quête du jour accomplie</b>, <b>+500 par objectif ou gage du mois atteint</b>, +25 tous les 7 jours de série, plus les quêtes débloquées. Détail dans Barèmes.</li><li><b>Niveau</b>, visible par la guilde : débutant 0,5 ×, intermédiaire 0,75 ×, sportif 1 × sur la quête du jour ; 0,75 ×, 1 × et 1,25 × sur le raid. Les chiffres ci-dessus sont ceux du niveau sportif.</li><li><b>Rangs</b> : ils dépendent des jours réussis, jamais du volume, les trois niveaux avancent donc à la même vitesse. <b>Titres, badges et cosmétiques</b> viennent des quêtes : jours, séries, volume et défis bonus.</li><li><b>Raid mensuel</b> : de 7 pt au mois 1 à 40 pt au mois 12 (course, vélo, natation, corde).</li><li><b>Gage</b> : en cas d'abandon, repas (max ${c.budget} €) et les points restant jusqu'à 40 (33 au mois 1, 0 au mois 12). 7 jours, prolongeables, suspendus en pause santé<li>Douleur articulaire ou vive : on arrête et on passe en pause santé.</li></ul></div>
+  <div class="panel"><h2>Les défis du mois</h2><p class="mute">Un seul par mois.</p>${catalogue()}</div>`;
+  return `<div class="seg haut" role="group" aria-label="Sections des règles">${[["jeu","Le jeu"],["exos","Exercices"],["baremes","Barèmes"],["reglages","Réglages"]].map(([k,n])=>`<button data-a="regsec" data-k="${k}" aria-pressed="${regSec===k}">${n}</button>`).join("")}</div>
+  ${regSec==="exos"?vExercices():regSec==="baremes"?vBaremes():regSec==="reglages"?vReglages(c):txt}`;
 }
 
-const VIEWS={compte:vCompte,jour:vJour,programme:vProgramme,quetes:vQuetes,stats:vStats,journal:vJournal,mois:vMois,regles:vRegles};
-const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:h==="suivi"?"stats":"jour";};
+const VIEWS={compte:vCompte,jour:vJour,programme:vProgramme,quetes:vQuetes,stats:vStats,regles:vRegles};
+const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:"jour";};
+/* anciens liens (notifications, favoris) : journal et suivi sont dans Stats, mois dans Programme */
+function ancienOnglet(){
+  const h=location.hash.slice(1),n={journal:"stats",suivi:"stats",mois:"programme"}[h];
+  if(!n) return;
+  if(h==="journal") statSec="histo";
+  history.replaceState(null,"","#"+n);
+}
+
 function render(){
-  const t=today(),r=route();
+  const t=today();ancienOnglet();const r=route();
   if(sel===null||sel<C().start) sel=t<C().start?C().start:t;
   if(C().end&&sel>C().end) sel=C().end;
   $("sub").textContent=`${PL.length>2?"Guilde de "+PL.length:nm("A")+" contre "+nm("B")} · départ le ${fmt(C().start,{day:"numeric",month:"long",year:"numeric"})}${C().end?`, fin le ${fmt(C().end,{day:"numeric",month:"long"})}`:""}`;
@@ -1815,6 +1984,15 @@ async function act(a,p,el){
   else if(a==="cadrenon") cadre=null;
   else if(a==="cptsec"){cptSec=k;cadre=null;pseudoBr=null;window.scrollTo(0,0);}
   else if(a==="statsec") statSec=k;
+  else if(a==="progsec") progSec=k;
+  else if(a==="regsec") regSec=k;
+  else if(a==="badge"){
+    const l=equipes(p);
+    if(l.includes(k)) setProfil(p,"b",l.filter(y=>y!==k));
+    else if(l.length>=3){toast("3 badges au maximum : retirez-en un d'abord");return;}
+    else setProfil(p,"b",[...l,k]);
+  }
+  else if(a==="cosm") setProfil(p,k,el.dataset.v);
   else if(a==="fermer"){location.hash=retour;window.scrollTo(0,0);return;}
   else if(a==="sanspdp"){Object.assign(S.players[p],{pdp:"",pdu:Date.now()});touch(p);}
   else if(a==="niveau"){
@@ -1846,7 +2024,6 @@ async function act(a,p,el){
   else if(a==="unadd"){annulerAjout(p,d);}
   else if(a==="sv"){const e=entry(p,d);if(e){const o={...e};k==="fentes"?o.f=true:delete o.f;put(p,d,o);}else{S.players[p].sv=k;S.players[p].svu=Date.now();touch(p);}}
   else if(a==="libre"){const c=document.querySelector(`[data-player="${p}"] .chrono[data-chr^="v|"]`);if(c){c.scrollIntoView({block:"center",behavior:"smooth"});return;}libreOuvert=libreOuvert===p?"":p;}
-  else if(a==="paliers"){await ask("Les 12 mois du raid",listePaliers(),"Fermer");return;}
   else if(a==="gdone"){majGage(p,{done:!S.gages[p]?.done});}
   else if(a==="gplus"){if(!await ask("Prolonger de 7 jours ?","<p>Seulement d'un commun accord. L'important est que le gage soit fait.</p>","Prolonger","Nous sommes d'accord"))return;majGage(p,{add:(S.gages[p]?.add||0)+7});}
   else if(a==="gpause"){startPause(p,today());}
@@ -1860,7 +2037,7 @@ async function act(a,p,el){
   else if(a==="roulette"){if(!S.roulettes[d]){S.roulettes[d]={i:Math.floor(Math.random()*MICRO.length),u:Date.now()};save();}}
   else if(a==="draw"){
     const ym=drawTarget(); if(!ym) return; const again=!!S.months[ym];
-    if(!await ask(again?"Relancer le scan ?":"Lancer le scan ?",`<p>Défi ${de(ym)}. Il sera noté dans le journal.</p>`,"Lancer le scan",again?"Nous sommes d'accord tous les deux":""))return;
+    if(!await ask(again?"Relancer le scan ?":"Lancer le scan ?",`<p>Défi ${de(ym)}. Il sera visible par tous.</p>`,"Lancer le scan",again?"Nous sommes d'accord tous les deux":""))return;
     const prev=new Date(ms(ym+"-01")); prev.setUTCMonth(prev.getUTCMonth()-1);
     const pool=TYPES.filter(x=>x!==evType(prev.toISOString().slice(0,7))&&!(again&&x===S.months[ym].type)),type=pool[Math.floor(Math.random()*pool.length)];
     S.months[ym]={type,u:Date.now()};S.log.push({at:Date.now(),txt:`Scan ${de(ym)} : ${EVN[type]} (rang ${RANG[type]})`});save();await animer(type);toast(EVN[type]);
@@ -1870,7 +2047,7 @@ async function act(a,p,el){
     const from=$("tfrom").value,n=num($("tdays").value,1,1,14);
     if(!isDate(from)||from<C().start||(C().end&&from>C().end)){toast("Choisissez une date pendant le défi");return;}
     const to=add(from,n-1);
-    if(!await ask("Trêve partagée",`<p>Du ${fmt(from)} au ${fmt(to)}, les deux séries sont gelées. Ce sera noté dans le journal.</p>`,"Poser la trêve","Nous sommes d'accord tous les deux"))return;
+    if(!await ask("Trêve partagée",`<p>Du ${fmt(from)} au ${fmt(to)}, les deux séries sont gelées. Elle apparaîtra dans le calendrier.</p>`,"Poser la trêve","Nous sommes d'accord tous les deux"))return;
     const id="t"+Date.now();S.truces[id]={id,from,to,u:Date.now(),del:false};save();
   }
   else if(a==="untruce"){const x=S.truces[k];if(!await ask("Annuler la trêve ?",`<p>Du ${fmt(x.from)} au ${fmt(x.to)}. Les jours passés sans saisie redeviendront manqués.</p>`,"Annuler la trêve","Nous sommes d'accord tous les deux"))return;x.del=true;x.u=Date.now();S.log.push({at:Date.now(),txt:`Trêve du ${fmt(x.from)} au ${fmt(x.to)} annulée`});save();}
@@ -1900,7 +2077,7 @@ async function act(a,p,el){
   else if(a==="mprev"||a==="mnext"){const n=new Date(Date.UTC(calM[0],calM[1]+(a==="mnext"?1:-1),1));calM=[n.getUTCFullYear(),n.getUTCMonth()];}
   else if(a==="remind"){const ev=nextEvents(1)[0];copy(`Rappel Épreuves d'Éveil : ${EVN[evOn(ev[0])]}, ${ev.map(x=>fmt(x)).join(" et ")}. ${EVD[evOn(ev[0])]}`,"Rappel copié");return;}
   else if(a==="ics"){dl("epreuves-eveil-evenements.ics",ics());return;}
-  else if(a==="unlock"){if(!await ask("Modifier les règles ?","<p>Un changement s'applique aux prochains objectifs des deux joueurs. Il sera noté dans le journal.</p>","Déverrouiller","Nous en avons parlé tous les deux"))return;unlocked=true;}
+  else if(a==="unlock"){if(!await ask("Modifier les règles ?","<p>Un changement s'applique aux prochains objectifs des deux joueurs. Il sera inscrit dans les dernières modifications, visibles par tous.</p>","Déverrouiller","Nous en avons parlé tous les deux"))return;unlocked=true;}
   else if(a==="saverules"){saveRules();}
   else if(a==="reset"){if(!await ask("Effacer tout le défi ?","<p>Historique, règles et compteurs seront supprimés, <b>pour vous deux</b> si le défi est synchronisé. Téléchargez une sauvegarde avant si vous voulez le garder.</p>","Tout effacer","J'ai compris que c'est définitif"))return;S=defaults();S.epoch=Date.now();sel=null;calM=null;unlocked=false;save();}
   render();
@@ -1951,7 +2128,6 @@ $("view").addEventListener("change",e=>{
   }
   else if(k==="mirror"){S.mirror[el.dataset.p+"|"+sel]={ex:el.value,u:Date.now()};save();}
   else if(k==="chartex") chartEx=el.value;
-  else if(k==="filt") filt[el.dataset.k]=el.value;
   else return;
   render();
 });
@@ -2015,7 +2191,41 @@ $("gform").addEventListener("submit",async e=>{
   if(typeof gateAuth!=="undefined"&&gateAuth.aConfigurer()){cptSec="session";location.hash="compte";}
 });
 $("gno").onclick=()=>{memo("sessionStorage","-refus","1");fermerNotif();render();toast("Aperçu local sur cet appareil");};
-window.addEventListener("hashchange",()=>{unlocked=false;render();});
+/* balayage horizontal entre les 5 onglets */
+const ONGLETS=["stats","quetes","jour","programme","regles"];
+let sensGlisse="",glisse=null;
+window.addEventListener("hashchange",()=>{
+  unlocked=false;render();
+  if(ONGLETS.includes(route())) window.scrollTo(0,0);
+  if(sensGlisse){const v=$("view");v.classList.remove("entre-g","entre-d");void v.offsetWidth;v.classList.add("entre-"+sensGlisse);sensGlisse="";}
+});
+/* un geste parti d'un champ, d'un graphique ou d'une zone qui défile ne change pas d'onglet */
+const figee=el=>{for(;el&&el!==document.body;el=el.parentElement){
+  if(el.matches("input,textarea,select,canvas,table,[contenteditable],.scroll,.reel,#cv,.noyau svg,svg.graphe,#cadre")) return true;
+  if(el.scrollWidth>el.clientWidth+1&&/(auto|scroll)/.test(getComputedStyle(el).overflowX)) return true;
+}return false;};
+const occupe=()=>!$("gate").hidden||!$("modal").hidden||document.getElementById("task")?.hidden===false;
+document.addEventListener("touchstart",e=>{
+  glisse=null;
+  if(e.touches.length!==1||occupe()||!ONGLETS.includes(route())) return;
+  const t=e.touches[0];
+  /* les bords de l'écran restent au geste « retour » du téléphone */
+  if(t.clientX<24||t.clientX>innerWidth-24||figee(e.target)) return;
+  glisse={x:t.clientX,y:t.clientY,t:Date.now()};
+},{passive:true});
+document.addEventListener("touchmove",e=>{if(e.touches.length!==1) glisse=null;},{passive:true});
+document.addEventListener("touchcancel",()=>{glisse=null;},{passive:true});
+document.addEventListener("touchend",e=>{
+  const g=glisse; glisse=null;
+  if(!g||occupe()) return;
+  const t=e.changedTouches[0],dx=t.clientX-g.x,dy=t.clientY-g.y;
+  if(Date.now()-g.t>700||Math.abs(dx)<60||Math.abs(dx)<2*Math.abs(dy)) return;
+  const i=ONGLETS.indexOf(route())+(dx<0?1:-1);
+  if(i<0||i>=ONGLETS.length) return;
+  sensGlisse=dx<0?"g":"d";
+  location.hash=ONGLETS[i];
+},{passive:true});
+
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&$("modal").hidden&&!unlocked)render();});
 if(!storeOK) $("storewarn").hidden=false;
 
@@ -2079,19 +2289,106 @@ function alerteRival(r){
     try{navigator.vibrate?.([120,60,120]);audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume();
       [660,990].forEach((f,i)=>{const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime+i*.16;o.frequency.value=f;g.gain.value=.12;o.connect(g);g.connect(audio.destination);o.start(t);o.stop(t+.14);});}catch(e){}
   }
-  if(document.hidden&&window.Notification?.permission==="granted"){
+  if(document.hidden&&!pushActif()&&window.Notification?.permission==="granted"){
     const opts={body:texte,tag:"rival-"+r,icon:"icon-192.png"};
     (navigator.serviceWorker?.ready.then(x=>x.showNotification("Épreuves d'Éveil",opts))||Promise.reject()).catch(()=>{try{new Notification("Épreuves d'Éveil",opts);}catch(e){}});
   }
 }
 function vAlertes(){
-  const n=window.Notification, etat=!n?"indisponibles sur ce navigateur":n.permission==="granted"?"activées":n.permission==="denied"?"refusées dans les réglages du navigateur":"non activées";
-  return `<div class="panel"><h2>Notifications</h2><p>Vous êtes prévenu dans l'application quand un membre valide sa quête.</p>
+  let p=`<h3>Application fermée (push)</h3><p class="mute">Une notification quand un membre réussit sa quête du jour ou son objectif du mois.</p>
+    <div class="note warn"><b>iPhone et iPad :</b> l'installation sur l'écran d'accueil est obligatoire (iOS 16.4 ou plus). Dans Safari : <b>Partager</b>, puis <b>Sur l'écran d'accueil</b>, et ouvrez l'application depuis son icône.</div>`;
+  if(!lie()) p+=`<p class="mute">Connectez-vous et rejoignez la guilde (section Session) pour les activer.</p>`;
+  else if(surIos()&&!autonome()) p+=`<p class="mute">Indisponibles dans Safari : installez d'abord l'application.</p>`;
+  else if(!pushDispo()) p+=`<p class="mute">Ce navigateur ne gère pas les notifications push.</p>`;
+  else if(pushActif()) p+=`<p>✓ Activées sur cet appareil.</p><div class="grid2"><button data-a="pushessai">Envoyer un essai</button><button data-a="pushnon">Désactiver</button></div>`;
+  else p+=`<button class="cta" data-a="pushoui">Activer les notifications push</button>`;
+  return `<div class="panel"><h2>Notifications</h2>
     <label class="mute"><input type="checkbox" data-ch="alerteson" ${sonAlerte?"checked":""}> Bip et vibration quand un membre valide</label>
     <label class="mute"><input type="checkbox" data-ch="son" ${son?"checked":""}> Signal sonore du chronomètre</label>
-    ${n&&n.permission==="default"?`<button class="cta" data-a="alertes">Activer les alertes navigateur</button>`:""}
-    <p class="mute">Alertes navigateur : ${etat}. Sans serveur d'envoi dédié, elles ne sont garanties que si l'application est ouverte ou passée en arrière-plan récemment. Sur iPhone, installez d'abord l'application.</p></div>`;
+    ${p}<p class="mute" id="pushmsg" role="status">${esc(pushMsg)}</p></div>`;
 }
+
+/* ---------- notifications push (application fermée) ---------- */
+const PUSH_KEY=KEY+"-push", FILE_KEY=KEY+"-push-file";
+var pushMsg="", pushRelu=false, envoiPush=false;
+const surIos=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+const autonome=()=>matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+const pushDispo=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const pushActif=()=>!!lie()&&lire(PUSH_KEY)===lien.defiId&&window.Notification?.permission==="granted";
+const octets=t=>Uint8Array.from(atob((t+"=".repeat((4-t.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
+const pushErreur=e=>e?.name==="FunctionsFetchError"||e?.context?.status===404?"Serveur de notifications injoignable : vérifiez l'étape 9 du guide, ou le réseau.":"Notifications push indisponibles : "+(e?.message||e);
+async function notifier(corps){
+  const{data,error}=await sb.functions.invoke("notifier",{body:{room:lien.defiId,...corps}});
+  if(error) throw error; return data;
+}
+async function abonner(){
+  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,ko)=>setTimeout(()=>ko(new Error("application pas encore installée, rechargez la page")),8000))]);
+  const cle=octets((await notifier({action:"cle"})).cle);
+  let abo=await reg.pushManager.getSubscription();
+  const ancienne=abo?.options?.applicationServerKey;
+  if(ancienne&&new Uint8Array(ancienne).join()!==cle.join()){await abo.unsubscribe();abo=null;}
+  abo=abo||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:cle});
+  const j=abo.toJSON();
+  const{error}=await sb.rpc("enregistrer_push",{p_room:lien.defiId,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});
+  if(error) throw error;
+  ecrire(PUSH_KEY,lien.defiId);
+}
+const direPush=t=>{pushMsg=t;render();};
+async function activerPush(){
+  /* la demande d'autorisation doit suivre directement le toucher */
+  if(await Notification.requestPermission()!=="granted"){direPush("Autorisation refusée : réactivez les notifications de ce site dans les réglages du navigateur.");return;}
+  direPush("Activation…");
+  try{await abonner();direPush("");}catch(e){direPush(pushErreur(e));}
+}
+async function desactiverPush(){
+  try{
+    const reg=await navigator.serviceWorker.getRegistration(),abo=await reg?.pushManager.getSubscription();
+    if(abo){await sb.from("push_subscriptions").delete().eq("endpoint",abo.endpoint);await abo.unsubscribe();}
+  }catch(e){}
+  ecrire(PUSH_KEY,null);
+}
+async function essaiPush(){
+  direPush("Envoi…");
+  try{const r=await notifier({action:"essai"});direPush(r.envoyes?"Notification d'essai envoyée.":"Aucun appareil joint : désactivez puis réactivez.");}
+  catch(e){direPush(pushErreur(e));}
+}
+/* à chaque ouverture : l'abonnement est redéclaré (il peut changer) */
+function rafraichirPush(){if(!pushRelu&&pushDispo()&&pushActif()){pushRelu=true;abonner().catch(()=>pushRelu=false);}}
+
+/* exploits à annoncer : gardés jusqu'à ce que le serveur les ait vus dans la synchro */
+function signalerExploits(fins){
+  if(!lie()) return;
+  const file=lire(FILE_KEY)||[];
+  fins.filter(f=>f.p===lien.player).forEach(f=>{
+    const x=f.t==="j"?{kind:"jour",cle:f.d}:{kind:"mois",cle:moisCle(f.i)};
+    if(x.kind==="jour"&&x.cle<add(today(),-2)) return;
+    if(!file.some(y=>y.kind===x.kind&&y.cle===x.cle)) file.push({...x,room:lien.defiId,n:0,t:Date.now()});
+  });
+  ecrire(FILE_KEY,file.length?file:null); schedule(300);
+}
+async function viderFile(){
+  if(envoiPush||!lie()) return; envoiPush=true;
+  const noter=(x,fini)=>{const l=(lire(FILE_KEY)||[]).flatMap(y=>y.kind!==x.kind||y.cle!==x.cle?[y]:fini||y.n>=5?[]:[{...y,n:y.n+1}]);ecrire(FILE_KEY,l.length?l:null);};
+  try{
+    for(const x of lire(FILE_KEY)||[]){
+      if(x.room!==lien.defiId||Date.now()-x.t>2*864e5){noter(x,true);continue;}
+      try{const r=await notifier({action:"exploit",kind:x.kind,cle:x.cle});noter(x,r.statut!=="non_verifie");}
+      catch(e){noter(x,false);break;}
+    }
+  }finally{envoiPush=false;}
+}
+$("view").addEventListener("click",e=>{
+  const a=e.target.closest("[data-a]")?.dataset.a;
+  if(a==="pushoui") activerPush();
+  else if(a==="pushnon") desactiverPush().then(()=>direPush("Désactivées sur cet appareil."));
+  else if(a==="pushessai") essaiPush();
+});
+/* toucher une notification ouvre le bon onglet */
+navigator.serviceWorker?.addEventListener("message",e=>{
+  const o=e.data?.onglet; if(o!=="stats"&&o!=="journal") return;
+  if(o==="stats") statSec="classement"; else statSec="histo";
+  location.hash=o; render();
+});
 
 /* lire, fusionner (le plus récent gagne), écrire si la version n'a pas bougé entre-temps */
 let vuV=-1, vuS="";
@@ -2122,7 +2419,7 @@ async function sync(){
       if(ok.length){vuV=ok[0].version;vuS=stable(S);break;}
       if(essai>=3) throw new Error("écritures simultanées, nouvel essai dans un instant.");
     }
-    dernier=Date.now(); setSync("ok"); ecouter();
+    dernier=Date.now(); setSync("ok"); ecouter(); rafraichirPush(); viderFile();
   }catch(e){setSync(horsLigne(e)?"offline":"error",e.message);}
   finally{syncing=false; if(encore){encore=false;schedule(1500);}}
 }
@@ -2201,12 +2498,11 @@ function compteSession(){
     <div class="grid2"><button data-a="copycode">Copier le code</button><button data-a="syncnow">Synchroniser</button></div>`;
   if(!lie2()) h+=`<label class="f">Sur cet appareil, je suis<select data-ch="jesuis">${["A","B"].map(q=>`<option value="${q}" ${p0()===q?"selected":""}>${esc(nm(q))}</option>`).join("")}</select></label>`;
   if(c&&!SUPABASE_URL&&!session) h+=`<button class="link" data-a="oublier">Changer de projet Supabase</button>`;
-  return h+`</div>`+`<details class="secours" data-seance="secours" ${seancesOuvertes.has("secours")?"open":""}><summary>Sauvegarde de secours (export et import)</summary>${sauvegarde()}</details>`;
+  return h+`</div>`; /* la sauvegarde de secours est dans Règles, onglet Réglages */
 }
 const p0=()=>moi();
 $("view").addEventListener("change",e=>{if(e.target.dataset.ch==="jesuis"){memo("localStorage","-moi",e.target.value);who=null;fiche="";pseudoBr=null;cadre=null;render();}});
 $("view").addEventListener("change",e=>{if(e.target.dataset.ch==="alerteson"){sonAlerte=e.target.checked;ecrire(SON_KEY,sonAlerte?"oui":"non");}});
-$("view").addEventListener("click",async e=>{if(e.target.closest('[data-a="alertes"]')){await Notification.requestPermission();render();}});
 $("view").addEventListener("submit",async e=>{
   e.preventDefault(); const id=e.target.id, btn=e.target.querySelector("button");
   if(id==="fcfg"){
@@ -2251,6 +2547,7 @@ window.addEventListener("offline",()=>setSync("offline"));
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)reprendre();});
 setInterval(()=>{if(!document.hidden){if(aRendre)rafraichir();reprendre();}},30000);
 async function deconnecter(){
+  if(lire(PUSH_KEY)) await desactiverPush(); ecrire(FILE_KEY,null); pushMsg=""; pushRelu=false;
   await sb.auth.signOut({scope:"local"}); const{data}=await sb.auth.getSession(); session=data.session;
   if(session){toast("Déconnexion impossible sans réseau");return;}
   who=null; setSync("off"); render(); ouvrirNotif();
