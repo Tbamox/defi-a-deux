@@ -558,6 +558,9 @@ html body .fiche.cadre-ombre,html body .classement button.cadre-ombre{box-shadow
 .exo .acc{stroke:#46b4ff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .exo .meuble{fill:rgba(70,180,255,.2);stroke:#46b4ff;stroke-width:1.5}
 .exo figcaption{display:grid;gap:2px}.exo b{font:700 15px/1.2 var(--disp)}.exo small{color:var(--mute);font-size:11.5px;line-height:1.3}
+.ip{width:1.1em;height:1.1em;vertical-align:-.18em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.power .ip{width:21px;height:21px;display:block;margin:auto}
+.ajout.plein button:disabled{opacity:.35;cursor:default}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#111a2b" media="(prefers-color-scheme: light)">
@@ -574,7 +577,7 @@ html body .fiche.cadre-ombre,html body .classement button.cadre-ombre{box-shadow
 <div class="wrap">
   <div class="top"><div><h1><svg class="eveil" id="eveil" data-t="cyan" viewBox="62 62 388 388" role="img" aria-label="Emblème d'éveil"><defs><linearGradient id="ev-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--e1)"/><stop offset="1" style="stop-color:var(--e2)"/></linearGradient>
 <radialGradient id="ev-p" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#173a7a"/><stop offset=".55" stop-color="#0d2150"/><stop offset="1" stop-color="#081230"/></radialGradient></defs><g><polygon points="232,78 280,78 434,232 434,280 280,434 232,434 78,280 78,232" fill="url(#ev-p)" stroke="url(#ev-g)" stroke-width="22" stroke-linejoin="bevel"/></g>
-<polygon points="240,118 272,118 394,240 394,272 272,394 240,394 118,272 118,240" fill="none" stroke="url(#ev-g)" stroke-width="8.8" opacity=".55"/><path d="M372 108l32 32M140 108l-32 32M404 372l-32 32M108 372l32 32" fill="none" stroke="url(#ev-g)" stroke-width="14.3" stroke-linecap="square"/><g class="etin"><polygon points="286.6,151.6 202,274 248.8,274 225.4,360.4 310,238 263.2,238" style="fill:#eafdff;stroke:var(--e1)" stroke-width="9.9" stroke-linejoin="miter"/><path d="M322 292L327.3 308.7L344 314L327.3 319.3L322 336L316.7 319.3L300 314L316.7 308.7ZM194 183L197.6 194.4L209 198L197.6 201.6L194 213L190.4 201.6L179 198L190.4 194.4Z" style="fill:var(--e1)"/></g></svg><span>Épreuves d'Éveil</span></h1><p class="mute" id="sub"></p></div><div class="sys"><button class="power" id="out" type="button" aria-label="Mon compte et système" title="Mon compte">⏻</button><span class="acct" id="acct">Non connecté</span></div></div>
+<polygon points="240,118 272,118 394,240 394,272 272,394 240,394 118,272 118,240" fill="none" stroke="url(#ev-g)" stroke-width="8.8" opacity=".55"/><path d="M372 108l32 32M140 108l-32 32M404 372l-32 32M108 372l32 32" fill="none" stroke="url(#ev-g)" stroke-width="14.3" stroke-linecap="square"/><g class="etin"><polygon points="286.6,151.6 202,274 248.8,274 225.4,360.4 310,238 263.2,238" style="fill:#eafdff;stroke:var(--e1)" stroke-width="9.9" stroke-linejoin="miter"/><path d="M322 292L327.3 308.7L344 314L327.3 319.3L322 336L316.7 319.3L300 314L316.7 308.7ZM194 183L197.6 194.4L209 198L197.6 201.6L194 213L190.4 201.6L179 198L190.4 194.4Z" style="fill:var(--e1)"/></g></svg><span>Épreuves d'Éveil</span></h1><p class="mute" id="sub"></p></div><div class="sys"><button class="power" id="out" type="button" aria-label="Mon compte et système" title="Mon compte"><svg class="ip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.8 5.6a8.5 8.5 0 1 0 8.4 0"/><path d="M12 2.5v9"/></svg></button><span class="acct" id="acct">Non connecté</span></div></div>
   <nav id="nav" aria-label="Sections">
     <a href="#stats"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16M7 17v-6M12 17V5M17 17v-9"/></svg><span>Stats</span></a><a href="#quetes"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM9 10h6M9 14h6"/></svg><span>Quêtes</span></a><a href="#jour" class="centre"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Jour</span></a><a href="#programme"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Programme</span></a><a href="#regles"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span>Règles</span></a>
   </nav>
@@ -994,9 +997,9 @@ function stats(p,from,to,jourCb){
   for(let d=C().start;d<=to;d=add(d,1)){
     if(f&&d>=f.d) break;
     const e=entry(p,d),n=d>=from?1:0;
-    const brut=S.entries[p+"|"+d]; if(brut?.st==="none"&&brut.parts?.length) tot[brut.ex]+=n*brut.parts.reduce((a,b)=>a+b,0); /* effort réel, même incomplet */
+    const brut=S.entries[p+"|"+d]; if(brut?.st==="none"&&brut.parts?.length) tot[brut.ex]+=n*borne(brut.parts.reduce((a,b)=>a+b,0),brut.t); /* effort réel, même incomplet */
     if(e){
-      if(success(e)){streak++;best=Math.max(best,streak);if(n&&streak%7===0)paliers++;days+=n;tot[e.ex]+=n*(e.st==="valid"?e.val:e.rs.val);}
+      if(success(e)){streak++;best=Math.max(best,streak);if(n&&streak%7===0)paliers++;days+=n;tot[e.ex]+=n*(e.st==="valid"?borne(e.val,e.t):borne(e.rs.val,e.rs.t));}
       else if(e.st==="joker"||e.rs?.st==="joker") joker+=n;
       else if(e.rs) gel+=n;
       else if(t>deadline(e)){streak=0;missed+=n;}
@@ -1047,12 +1050,15 @@ function endPause(p,d,soft){
 function dropPause(p,d){S.players[p].pauses.filter(x=>x.from===d).forEach(x=>{x.del=true;x.u=Date.now();});touch(p);}
 function settle(p,e,st,d,val){
   const t=debtTarget(e),sh=st==="valid"&&!gratuit(e)&&shields(p)>0;
-  put(p,e.d,{...e,rs:{st,d,t,val:st==="valid"?val||t:0,v:e.ex==="p"?S.players[p].variant:"",...(sh?{sh:true}:{})}});
+  put(p,e.d,{...e,rs:{st,d,t,val:st==="valid"?borne(val||t,t):0,v:e.ex==="p"?S.players[p].variant:"",...(sh?{sh:true}:{})}});
   if(st==="pause") startPause(p,d);
 }
 
 /* ---------- interface ---------- */
 const $=id=>document.getElementById(id);
+const VERSION="7", POWER='<svg class="ip" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.8 5.6a8.5 8.5 0 1 0 8.4 0"/><path d="M12 2.5v9"/></svg>';
+/* jamais plus que le quota du jour, ni à l'écran ni dans l'XP (but 0 : ancienne donnée sans objectif) */
+const borne=(v,but)=>but>0?Math.min(v,but):v;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let sel=null, unlocked=false, chartEx="p", calM=null, toastT, downloads=null;
 function toast(m){const t=$("toast");t.textContent=m;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(()=>t.hidden=true,2600);}
@@ -1075,10 +1081,10 @@ async function copy(text,msg){
 
 const draft={};
 const readDraft=(k,def)=>{const v=num(draft[k],def,1,100000);delete draft[k];return v;};
-function stepper(k,def,ex,label){
-  const inc=ex==="g"?5:1,a=`data-k="${k}" data-def="${def}"`;
+function stepper(k,def,ex,label,max){
+  const inc=ex==="g"?5:1,a=`data-k="${k}" data-def="${def}" data-max="${max||""}"`;
   return `<div class="step"><span class="mute">${label} (${EX[ex].u})</span><div><button data-a="minus" ${a} data-inc="${inc}" aria-label="Retirer ${inc}">−</button>
-  <input type="number" inputmode="numeric" min="1" id="in-${k}" data-draft="${k}" value="${esc(draft[k]??def)}" aria-label="${label}, ${esc(nm(k.split("|")[1]))}">
+  <input type="number" inputmode="numeric" min="1" ${max?`max="${max}"`:""} id="in-${k}" data-draft="${k}" value="${esc(draft[k]??def)}" aria-label="${label}, ${esc(nm(k.split("|")[1]))}">
   <button data-a="plus" ${a} data-inc="${inc}" aria-label="Ajouter ${inc}">+</button></div></div>`;
 }
 /* chrono : clé = type|joueur|date */
@@ -1267,14 +1273,15 @@ const temps=(p,d,x)=>{const e=S.entries[p+"|"+d];return compteur(p,d,x).map((_,i
 const heure=t=>t?new Intl.DateTimeFormat("fr-FR",{hour:"2-digit",minute:"2-digit"}).format(t):"—";
 function ecrireParts(p,d,x,t,parts,pt){
   const tot=somme(parts),f=x==="s"&&S.players[p].sv==="fentes"?{f:true}:{};
-  if(tot>=t){put(p,d,{ex:x,st:"valid",t,val:tot,v:x==="p"?S.players[p].variant:"",parts,pt,...f});return true;}
+  if(tot>=t){put(p,d,{ex:x,st:"valid",t,val:borne(tot,t),v:x==="p"?S.players[p].variant:"",parts,pt,...f});return true;}
   put(p,d,{ex:x,st:"none",t,val:0,v:"",parts,pt,...f});return false;
 }
 function ajouter(p,d,n){
   if(!(n>0)) return;
-  const x=dayEx(p,d),t=target(p,x,d);
-  const fini=ecrireParts(p,d,x,t,[...compteur(p,d,x),n],[...temps(p,d,x),Date.now()]);
-  toast(fini?`Quête accomplie : ${nm(p)}`:`+${n} · reste ${t-somme(compteur(p,d,x))}`);
+  if(entry(p,d)){toast("Quota du jour déjà atteint ou jour déjà réglé");return;}
+  const x=dayEx(p,d),t=target(p,x,d),parts=compteur(p,d,x),pris=Math.max(0,Math.min(n,t-somme(parts)));
+  const fini=ecrireParts(p,d,x,t,pris?[...parts,pris]:parts,pris?[...temps(p,d,x),Date.now()]:temps(p,d,x));
+  toast(fini?`Quête accomplie : ${nm(p)}`:`+${pris} · reste ${t-somme(compteur(p,d,x))}`);
 }
 function annulerAjout(p,d){
   const e=S.entries[p+"|"+d]; if(!e?.parts?.length) return;
@@ -1290,11 +1297,13 @@ let libreOuvert="";
 function saisie(p,d,x,reste){
   const u=x==="g"?" s":"",parts=compteur(p,d,x),k="add|"+p+"|"+d;
   const fait=somme(parts);
-  return `<div class="ajout"><div class="reste"><span>Reste à faire</span><b>${reste}${u}</b><small>${unite(p,{ex:x})} · [${fait}/${fait+reste}]</small></div><label class="f">Ce que vous venez de faire (${EX[x].u})<input type="number" inputmode="numeric" min="1" id="in-${k}" data-draft="${k}" value="${esc(draft[k]??"")}" placeholder="ex. ${x==="g"?20:10}"></label>
+  return `<div class="ajout"><div class="reste"><span>Reste à faire</span><b>${reste}${u}</b><small>${unite(p,{ex:x})} · [${fait}/${fait+reste}]</small></div><label class="f">Ce que vous venez de faire (${EX[x].u})<input type="number" inputmode="numeric" min="1" max="${reste}" id="in-${k}" data-draft="${k}" value="${esc(draft[k]??"")}" placeholder="ex. ${x==="g"?20:10}"></label>
   <button class="cta" data-a="add" data-p="${p}">Valider / Ajouter</button>
   <div class="rapides">${[5,10,15].map(n=>`<button data-a="quick" data-p="${p}" data-k="${n}">+${n}${u}</button>`).join("")}</div>
   ${parts.length?`<button class="link" data-a="unadd" data-p="${p}">Annuler le dernier ajout (+${parts[parts.length-1]}${u})</button>`:""}</div>`;
 }
+const quotaPlein=(e,x)=>`<div class="ajout plein"><div class="reste"><span>Quota du jour atteint</span><b>0${x==="g"?" s":""}</b><small>reste à faire · [${borne(e.val,e.t)}/${e.t}]</small></div>
+  <div class="rapides">${[5,10,15].map(n=>`<button disabled>+${n}${x==="g"?" s":""}</button>`).join("")}</div><button class="cta" disabled>Valider / Ajouter</button></div>`;
 function playerCard(p,d){
   const live=d<=lastDay()&&d>=C().start,e=entry(p,d),st=status(p,d),ex=e?e.ex:dayEx(p,d),stt=stats(p),P=S.players[p];
   const fut=isFuture(d), debt=pending(p), od=!fut&&debt&&debt.d<d?debt:null, dis=live?"":"disabled";
@@ -1331,13 +1340,13 @@ function playerCard(p,d){
       const late=d>deadline(od), dt=debtTarget(od), k="r|"+p+"|"+od.d;
       h+=`<div class="debt"><div><b>Report du ${fmt(od.d,{day:"numeric",month:"short"})}${late?" en retard":""}</b><br>${esc(qte(od.ex,dt))}</div>
       ${od.ex==="g"&&live&&!late?chrono(k,dt):""}
-      ${live?stepper(k,dt,od.ex,"Réalisé"):""}
+      ${live?stepper(k,dt,od.ex,"Réalisé",dt):""}
       <button class="cta" data-a="${late?"dlate":"dvalid"}" data-p="${p}" ${dis}>${late?"Je l'avais fait à temps":"Report fait ✓"}</button>
       <div class="row2"><button data-a="djoker" data-p="${p}" ${dis||(left?"":"disabled")}>Joker (${left})</button><button data-a="dpause" data-p="${p}" ${dis}>Pause santé</button></div>
       <button class="danger" data-a="forfeit" data-p="${p}" ${dis}>Forfait</button></div>`;
     }
     if(e){
-      if(done) h+=histoJour(p,d)+`<details><summary>Corriger le réalisé</summary>${stepper("c|"+p+"|"+d,e.val,ex,"Réalisé")}<button data-a="fix" data-p="${p}">Enregistrer</button></details>`;
+      if(done) h+=(live?quotaPlein(e,ex):"")+histoJour(p,d)+`<details><summary>Corriger le réalisé</summary>${stepper("c|"+p+"|"+d,borne(e.val,e.t),ex,"Réalisé",e.t)}<button data-a="fix" data-p="${p}">Enregistrer</button></details>`;
       if(e.st==="report") h+=e.rs
         ?`<p class="mute">Report soldé le ${fmt(e.rs.d)} : ${STL[e.rs.st]}${e.rs.st==="valid"?`, ${e.rs.val} ${EX[ex].u}`:""}</p><button class="link" data-a="undors" data-p="${p}">Annuler ce solde</button>`
         :`<p class="mute">À faire le ${fmt(deadline(e))} : ${esc(qte(e.ex,debtTarget(e)))}, en plus de la séance du jour</p>`;
@@ -1457,7 +1466,7 @@ function noyau(p,x){
   <p class="sync">PROGRESSION : ${Math.floor(frac*100)}%</p>
   <div class="hud"><small>Désignation du Système</small><b>RANG ${rang}</b><div class="trois"><div><small>Dès le jour</small>${RGS[i][1]}</div><div><small>Jusqu'au</small>${max}</div><div><small>XP</small>${x.xp}</div></div></div></section>`;
 }
-/* ---------- compte (bouton ⏻) : seul endroit où l'on modifie son profil ---------- */
+/* ---------- compte (bouton Power) : seul endroit où l'on modifie son profil ---------- */
 let cptSec="",pseudoBr=null,cadre=null,retour="jour";
 const sectionCompte=()=>cptSec||(config()&&!lie()?"session":"identite");
 function setProfil(p,k,v){S.players[p].profil={...S.players[p].profil,[k]:v,u:Date.now()};save();}
@@ -1522,7 +1531,7 @@ function vJour(){
   if(C().end&&t>C().end) h+=`<div class="note"><b>Défi terminé.</b> Attendez que la synchronisation soit à jour avant de lire le résultat.</div>`;
   if(inTruce(d)) h+=`<div class="note warn"><b>Trêve partagée.</b> Les séries sont gelées. Une séance reste possible.</div>`;
   if(v) h+=gagePanel(v);
-  if(!niveauDe(who)) h+=`<div class="note warn">Niveau non choisi pour ${esc(nm(who))} : réglez-le avec le bouton ⏻ en haut de l'écran.</div>`;
+  if(!niveauDe(who)) h+=`<div class="note warn">Niveau non choisi pour ${esc(nm(who))} : réglez-le avec le bouton ${POWER} en haut de l'écran.</div>`;
   h+=`${sync?"":selecteur(d)}${urgencePanel(who)}<div style="--neon:${aura(who)}">${playerCard(who,d)}</div>
   ${raidPanel(who)}
   ${eventPanel(d)}`;
@@ -1666,7 +1675,7 @@ function vQuetes(){
   <p><b>${esc(nm(p))}</b> · Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}<br><span class="mute">${x.days} jour${x.days>1?"s":""} réussi${x.days>1?"s":""} · meilleure série ${x.best} j · ${finies} quête${finies>1?"s":""} débloquée${finies>1?"s":""} sur ${QUESTS_CATALOG.length} · ${nb} badge${nb>1?"s":""} sur ${Object.keys(BADGES).length}</span></p>
   <div class="qf qc" role="group" aria-label="Type de quêtes">${btn("qcat","jours",qCat,"Jours réussis<small>Équité</small>")}${btn("qcat","series",qCat,"Séries<small>Régularité</small>")}${btn("qcat","volume",qCat,"Volume cumulé<small>Variantes incluses</small>")}${btn("qcat","bonus",qCat,"Bonus<small>Défis spéciaux</small>")}</div>
   <div class="qf qs" role="group" aria-label="Statut">${[["","Toutes"],["cours","En cours"],["ok","Débloquées"],["non","Verrouillées"]].map(([k,n])=>btn("qst",k,qSt,n)).join("")}</div>
-  <p class="mute">Badges, cadres, auras et avatars débloqués s'équipent avec le bouton ⏻.</p></div>
+  <p class="mute">Badges, cadres, auras et avatars débloqués s'équipent avec le bouton ${POWER}.</p></div>
   <div class="panel">${qCat==="jours"?`<p class="mute">Mêmes seuils pour les trois niveaux : seul le nombre de jours réussis compte.</p>`:""}${corps||`<p class="mute">Aucune quête avec ce statut${today()<C().start?" : tout s'ouvre le "+fmt(C().start,{day:"numeric",month:"long"}):""}.</p>`}</div>`;
 }
 /* notification du Système et ligne de journal au premier déblocage */
@@ -1744,7 +1753,7 @@ function vFiche(p,x){
   const info=(t,v)=>`<div><dt>${t} :</dt><dd>${v}</dd></div>`,l=entriesOf(p);
   return xpBloc(x)+`<section class="panel st fiche cadre-${cosm(p,"cd",x)||"aucun"}" style="--aura:${aura(p)}"><h2>Fiche Status</h2>
   <div class="tete">${avatar(p,1)}<div><b>${esc(nm(p))}${emote(p,x)}</b><small>Rang ${rangAff(p,x)} · ${esc(titreDe(p,x))}</small>${P.profil.m?`<em>« ${esc(P.profil.m)} »</em>`:""}</div></div>
-  ${insignes(p,x)||`<p class="mute">Aucun badge équipé${p===moi()?" : choisissez-en jusqu'à 3 avec le bouton ⏻":""}.</p>`}
+  ${insignes(p,x)||`<p class="mute">Aucun badge équipé${p===moi()?" : choisissez-en jusqu'à 3 avec le bouton ${POWER}":""}.</p>`}
   <dl>${info("Niveau",n)}${info("Rang",rangAff(p,x))}${info("Difficulté",niveauDe(p)?NIVEAUX[niveauDe(p)][0]:"Pas encore choisie")}${info("Pompes",x.tot.p)}${info("Squats",x.tot.s)}${info("Gainage",x.tot.g+" s")}${info("Série",x.streak+" j")}${info("Meilleure série",x.best+" j")}${info("Jours validés",x.days)}${info("Jours manqués",x.missed)}${info("Validation",tx(x))}${info("Jokers",jokersLeft(p,fin)+" / "+C().jokers)}${info("Raid du mois",raidPct(p)+" %")}${info("Aujourd'hui",statutJour(p,today()<C().start?C().start:today()))}</dl>
   <dl>${info("Victoires",l.filter(e=>e.st==="valid").length)}${info("Reports",l.filter(e=>e.st==="report").length)}${info("Boucliers",shields(p))}${coopWins().length?info("Demi-jokers",coopWins().length):""}${info("Statut",P.forfeit?"Forfait":openPause(p)?"Pause santé":inTruce(today())?"Trêve":"Actif")}</dl>
   <p class="mute">Titres débloqués</p><div class="puces">${titresDe(p,x).map(e=>`<span>${e.titre}</span>`).join("")||"<span class='off'>Aucun pour l'instant</span>"}</div>
@@ -1881,7 +1890,7 @@ function vBaremes(){
   const tab=(t,l,note)=>`<div class="panel"><h2>${t}</h2><table class="bareme">${l.map((r,i)=>`<tr>${r.map(v=>i?`<td>${v}</td>`:`<th scope="col">${v}</th>`).join("")}</tr>`).join("")}</table>${note?`<p class="mute">${note}</p>`:""}</div>`;
   return tab("Gagner de l'XP",[["Action","XP"],["1 pompe","1"],["1 squat ou 1 fente","0,5"],["1 seconde de gainage","0,35"],["Quête du jour validée","+100"],["Raid ou gage du mois","+500"],["7 jours de série","+25"],["Micro-quête ou bonus","50 à 120"],["Palier intermédiaire","150 à 350"],["Grand jalon ou variantes","450 à 900"]],"L'XP de volume suit ce que vous faites réellement.")
   +tab("Niveaux",[["Niveau","XP totale"],...[2,5,10,20,30,40,60,80].map(n=>[n,seuil(n)])],"Environ un niveau tous les 2 jours au début, puis tous les 4 à 6 jours.")
-  +tab("Multiplicateurs",[["Niveau","Quête","Raid"],...Object.values(NIVEAUX).map(v=>[v[0],"× "+String(v[2]).replace(".",","),"× "+String(v[3]).replace(".",",")])],"Le niveau se choisit avec le bouton ⏻ et reste visible par la guilde.")
+  +tab("Multiplicateurs",[["Niveau","Quête","Raid"],...Object.values(NIVEAUX).map(v=>[v[0],"× "+String(v[2]).replace(".",","),"× "+String(v[3]).replace(".",",")])],`Le niveau se choisit avec le bouton ${POWER} et reste visible par la guilde.`)
   +tab("Conversions du raid",[["Sport","Pour 1 point"],["Course à pied","1 km"],["Vélo","6 km"],["Natation","environ 290 m"],["Corde à sauter","environ 835 tours"]],"100 tours de corde = 0,12 pt. Raid : de 7 pt au mois 1 à 40 pt au mois 12, avant multiplicateur.");
 }
 function parametres(c){
@@ -1900,10 +1909,28 @@ function parametres(c){
   <button class="cta go" data-a="saverules">Enregistrer les règles</button>
   <button class="danger" data-a="reset">Effacer tout le défi</button></div>`;
 }
+const departPossible=()=>today()<=add(C().start,6);
+function nouveauDepart(){
+  const n=defaults(),maintenant=Date.now();
+  ["entries","mirror","truces","months","duels","roulettes","videos","reactions","raids","gages","gage"].forEach(k=>S[k]=n[k]);
+  Object.keys(S.players).forEach(p=>{
+    const a=S.players[p],b=newPlayer();
+    ["variant","vu","sv","svu","nom","nu","pdp","pdu","niv","nivu","em","inscrit"].forEach(k=>b[k]=a[k]);
+    b.profil={...b.profil,m:a.profil.m,th:a.profil.th,u:maintenant}; b.u=maintenant;
+    /* relancé après le 1er jour : les jours d'avant ne comptent contre personne */
+    b.depuis=today()>C().start?today():""; S.players[p]=b;
+  });
+  S.log=[{at:maintenant,txt:"Nouveau départ : saisies, XP et quêtes remis à zéro"}];
+  S.epoch=maintenant; sel=null; calM=null; libreOuvert="";
+  Object.keys(chr).forEach(k=>delete chr[k]); Object.keys(draft).forEach(k=>delete draft[k]);
+  save();
+}
+const panneauDepart=()=>departPossible()?`<div class="panel"><h2>Nouveau départ</h2><p class="mute">Disponible jusqu'au ${fmt(add(C().start,6),{day:"numeric",month:"long"})}. Remet les saisies, l'XP, les quêtes et le raid à zéro pour <b>toute la guilde</b>. Les comptes, pseudos, niveaux et règles restent.</p>
+  <button class="danger" data-a="depart">Repartir à zéro</button></div>`:"";
 function vReglages(c){
   const hist=S.log.filter(l=>!l.q).slice(-8).reverse();
-  return sauvegarde()+(unlocked?parametres(c):`<div class="panel"><h2>Paramètres</h2><p class="mute">Verrouillés pour éviter de changer les règles à chaud.</p><button class="cta" data-a="unlock">Modifier les règles</button></div>`)
-  +`<div class="panel"><h2>Dernières modifications</h2>${hist.length?`<ul class="log">${hist.map(l=>`<li><b>${fmt(iso(l.at))}</b><br><span class="mute">${esc(l.txt)}</span></li>`).join("")}</ul>`:`<p class="mute">Aucune modification des règles.</p>`}</div>`;
+  return panneauDepart()+sauvegarde()+(unlocked?parametres(c):`<div class="panel"><h2>Paramètres</h2><p class="mute">Verrouillés pour éviter de changer les règles à chaud.</p><button class="cta" data-a="unlock">Modifier les règles</button></div>`)
+  +`<div class="panel"><h2>Dernières modifications</h2>${hist.length?`<ul class="log">${hist.map(l=>`<li><b>${fmt(iso(l.at))}</b><br><span class="mute">${esc(l.txt)}</span></li>`).join("")}</ul>`:`<p class="mute">Aucune modification des règles.</p>`}</div><p class="mute">Épreuves d'Éveil · version ${VERSION}</p>`;
 }
 function vRegles(){
   const c=C();
@@ -1974,7 +2001,7 @@ function ics(){
 
 async function act(a,p,el){
   const d=sel, k=el.dataset.k;
-  if(a==="plus"||a==="minus"){const i=$("in-"+k),v=Math.max(1,num(i.value,+el.dataset.def,1,100000)+(a==="plus"?1:-1)*+el.dataset.inc);i.value=draft[k]=v;return;}
+  if(a==="plus"||a==="minus"){const i=$("in-"+k),v=borne(Math.max(1,num(i.value,+el.dataset.def,1,100000)+(a==="plus"?1:-1)*+el.dataset.inc),+el.dataset.max);i.value=draft[k]=v;return;}
   if(a==="who") who=k;
   else if(a==="fiche"){fiche=k;statSec="profil";window.scrollTo(0,0);}
   else if(a==="qcat") qCat=k;
@@ -2011,11 +2038,11 @@ async function act(a,p,el){
   else if(a==="react"){const y=el.dataset.r;S.reactions[k]={r:S.reactions[k]?.r===y?"":y,u:Date.now()};save();}
   else if(a==="prev") sel=add(d,-1);
   else if(a==="next") sel=add(d,1);
-  else if(a==="valid"){const x=dayEx(p,d),t=target(p,x,d),key="v|"+p+"|"+d;stopChrono(key);const av=compteur(p,d,x);
-    if(av.length) ecrireParts(p,d,x,t,[...av,Math.max(1,t-somme(av))],[...temps(p,d,x),Date.now()]);
-    else{const val=readDraft(key,t);put(p,d,{ex:x,st:"valid",t,val,v:x==="p"?S.players[p].variant:"",parts:[val],pt:[Date.now()],...(x==="s"&&S.players[p].sv==="fentes"?{f:true}:{})});}
+  else if(a==="valid"){if(entry(p,d))return;const x=dayEx(p,d),t=target(p,x,d),key="v|"+p+"|"+d;stopChrono(key);const av=compteur(p,d,x),manque=t-somme(av);
+    if(av.length) ecrireParts(p,d,x,t,manque>0?[...av,manque]:av,manque>0?[...temps(p,d,x),Date.now()]:temps(p,d,x));
+    else{const val=borne(readDraft(key,t),t);put(p,d,{ex:x,st:"valid",t,val,v:x==="p"?S.players[p].variant:"",parts:[val],pt:[Date.now()],...(x==="s"&&S.players[p].sv==="fentes"?{f:true}:{})});}
     toast(`${nm(p)} : validé`);}
-  else if(a==="fix"){const e=entry(p,d),val=readDraft("c|"+p+"|"+d,e.val);put(p,d,{...e,val,parts:[val],pt:[Date.now()]});toast("Réalisé corrigé");}
+  else if(a==="fix"){const e=entry(p,d),val=borne(readDraft("c|"+p+"|"+d,e.val),e.t);put(p,d,{...e,val,parts:[val],pt:[Date.now()]});toast("Réalisé corrigé");}
   else if(a==="cgo"){startChrono(k,+el.dataset.def);}
   else if(a==="creset"){delete chr[k];}
   else if(a==="cuse"){const n=elapsed(chr[k]);delete chr[k];if(k.startsWith("v|"))ajouter(k.split("|")[1],d,n);}
@@ -2079,6 +2106,7 @@ async function act(a,p,el){
   else if(a==="ics"){dl("epreuves-eveil-evenements.ics",ics());return;}
   else if(a==="unlock"){if(!await ask("Modifier les règles ?","<p>Un changement s'applique aux prochains objectifs des deux joueurs. Il sera inscrit dans les dernières modifications, visibles par tous.</p>","Déverrouiller","Nous en avons parlé tous les deux"))return;unlocked=true;}
   else if(a==="saverules"){saveRules();}
+  else if(a==="depart"){if(!departPossible()||!await ask("Repartir à zéro ?","<p>Saisies, XP, quêtes et raid effacés pour <b>tous les membres</b>. Les comptes, pseudos, niveaux et règles sont conservés.</p>","Repartir à zéro","Toute la guilde est d'accord"))return;nouveauDepart();if(typeof publier==="function")publier();toast("Nouveau départ : jour "+Math.max(1,jour(today())));}
   else if(a==="reset"){if(!await ask("Effacer tout le défi ?","<p>Historique, règles et compteurs seront supprimés, <b>pour vous deux</b> si le défi est synchronisé. Téléchargez une sauvegarde avant si vous voulez le garder.</p>","Tout effacer","J'ai compris que c'est définitif"))return;S=defaults();S.epoch=Date.now();sel=null;calM=null;unlocked=false;save();}
   render();
 }
@@ -2163,7 +2191,7 @@ function ouvrirNotif(){
   $("grouge").textContent=n>0?`La quête commence dans ${n} jour${n>1?"s":""}.`:`La quête du jour ${jour(today())} vous attend.`;
   const deja=document.querySelector('input[name="gniv"]:checked')?.value, choix=deja||(auth?memo("localStorage","-niv"):niveauDe(moi()));
   const connexion=auth&&typeof inscription!=="undefined"&&!inscription;
-  $("gniv").innerHTML=`<fieldset class="gniv"><legend>Votre niveau</legend>${Object.entries(NIVEAUX).map(([k,[n,x]])=>`<label><input type="radio" name="gniv" value="${k}" ${choix===k?"checked":""}><span><b>${n}</b><small>${x}</small></span></label>`).join("")}<p class="mute">${connexion?"Compte déjà créé avec un niveau ? Laissez vide.":"Visible par la guilde."} Modifiable ensuite avec le bouton ⏻.</p></fieldset>`;
+  $("gniv").innerHTML=`<fieldset class="gniv"><legend>Votre niveau</legend>${Object.entries(NIVEAUX).map(([k,[n,x]])=>`<label><input type="radio" name="gniv" value="${k}" ${choix===k?"checked":""}><span><b>${n}</b><small>${x}</small></span></label>`).join("")}<p class="mute">${connexion?"Compte déjà créé avec un niveau ? Laissez vide.":"Visible par la guilde."} Modifiable ensuite avec le bouton Mon compte, en haut à droite.</p></fieldset>`;
   $("gerr").textContent=""; $("gate").hidden=false; document.querySelector(".wrap").inert=true; $("gform").focus();
 }
 $("gbody").addEventListener("change",e=>{if(e.target.id!=="gmoi") return;const k=niveauDe(e.target.value);document.querySelectorAll('input[name="gniv"]').forEach(i=>i.checked=i.value===k);});
@@ -2172,7 +2200,7 @@ function appliquerNiveau(p){
   const k=memo("localStorage","-niv"),P=S.players[p]; if(!k||!P) return;
   if(NIVEAUX[k]){
     if(!P.niv){P.niv=k;P.nivu=Date.now();touch(p);}
-    else if(P.niv!==k) toast("Niveau déjà enregistré : "+NIVEAUX[P.niv][0]+". Modifiable avec le bouton ⏻.");
+    else if(P.niv!==k) toast("Niveau déjà enregistré : "+NIVEAUX[P.niv][0]+". Modifiable avec le bouton Mon compte, en haut à droite.");
   }
   memo("localStorage","-niv","");
 }
@@ -2316,21 +2344,43 @@ const autonome=()=>matchMedia("(display-mode: standalone)").matches||navigator.s
 const pushDispo=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
 const pushActif=()=>!!lie()&&lire(PUSH_KEY)===lien.defiId&&window.Notification?.permission==="granted";
 const octets=t=>Uint8Array.from(atob((t+"=".repeat((4-t.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/")),c=>c.charCodeAt(0));
-const pushErreur=e=>e?.name==="FunctionsFetchError"||e?.context?.status===404?"Serveur de notifications injoignable : vérifiez l'étape 9 du guide, ou le réseau.":"Notifications push indisponibles : "+(e?.message||e);
+/* message d'échec : étape, code HTTP et réponse exacte du serveur */
+const etape=async(nom,f)=>{try{return await f();}catch(e){if(e&&typeof e==="object"&&!e.etape)e.etape=nom;throw e;}};
+async function pushErreur(e){
+  const c=e?.context; let d="", aide="";
+  if(typeof c?.status==="number"){
+    let t=""; try{t=await c.clone().text();}catch(x){}
+    try{const j=JSON.parse(t);t=[j.etape,j.erreur||j.message||j.msg,j.code].filter(Boolean).join(" · ")||t;}catch(x){}
+    d=`HTTP ${c.status} · ${t.slice(0,300)||c.statusText||e.message}`;
+    if(c.status===404) aide="La fonction « notifier » n'est pas déployée sous ce nom.";
+    else if(c.status===401&&/jwt/i.test(t)) aide="Désactivez « Verify JWT » sur la fonction notifier.";
+  }else if(e?.name==="FunctionsFetchError"){
+    d=`Aucune réponse HTTP de /functions/v1/notifier · ${c?.name||e.name} : ${c?.message||e.message}`;
+    aide="Vérifiez le réseau, puis que la fonction « notifier » est déployée.";
+  }else{
+    d=[e?.status?"HTTP "+e.status:"",e?.code||(e?.name!=="Error"?e?.name:""),e?.message||String(e),e?.details,e?.hint].filter(Boolean).join(" · ");
+    if(["PGRST202","42883","42P01","PGRST205"].includes(e?.code)) aide="Exécutez le script SQL 5 dans Supabase.";
+  }
+  return `Échec${e?.etape?" ("+e.etape+")":""} : ${d}${aide?" → "+aide:""}`;
+}
 async function notifier(corps){
   const{data,error}=await sb.functions.invoke("notifier",{body:{room:lien.defiId,...corps}});
   if(error) throw error; return data;
 }
 async function abonner(){
-  const reg=await Promise.race([navigator.serviceWorker.ready,new Promise((_,ko)=>setTimeout(()=>ko(new Error("application pas encore installée, rechargez la page")),8000))]);
-  const cle=octets((await notifier({action:"cle"})).cle);
-  let abo=await reg.pushManager.getSubscription();
-  const ancienne=abo?.options?.applicationServerKey;
-  if(ancienne&&new Uint8Array(ancienne).join()!==cle.join()){await abo.unsubscribe();abo=null;}
-  abo=abo||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:cle});
-  const j=abo.toJSON();
-  const{error}=await sb.rpc("enregistrer_push",{p_room:lien.defiId,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});
-  if(error) throw error;
+  const reg=await etape("application",()=>Promise.race([navigator.serviceWorker.ready,new Promise((_,ko)=>setTimeout(()=>ko(new Error("service worker absent, rechargez la page")),8000))]));
+  const cle=await etape("clé du serveur",async()=>octets((await notifier({action:"cle"})).cle));
+  const abo=await etape("abonnement du navigateur",async()=>{
+    let a=await reg.pushManager.getSubscription();
+    const ancienne=a?.options?.applicationServerKey;
+    if(ancienne&&new Uint8Array(ancienne).join()!==cle.join()){await a.unsubscribe();a=null;}
+    return a||reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:cle});
+  });
+  await etape("enregistrement en base",async()=>{
+    const j=abo.toJSON();
+    const{error,status}=await sb.rpc("enregistrer_push",{p_room:lien.defiId,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth});
+    if(error) throw Object.assign(error,{status});
+  });
   ecrire(PUSH_KEY,lien.defiId);
 }
 const direPush=t=>{pushMsg=t;render();};
@@ -2338,7 +2388,7 @@ async function activerPush(){
   /* la demande d'autorisation doit suivre directement le toucher */
   if(await Notification.requestPermission()!=="granted"){direPush("Autorisation refusée : réactivez les notifications de ce site dans les réglages du navigateur.");return;}
   direPush("Activation…");
-  try{await abonner();direPush("");}catch(e){direPush(pushErreur(e));}
+  try{await abonner();direPush("");}catch(e){direPush(await pushErreur(e));}
 }
 async function desactiverPush(){
   try{
@@ -2349,8 +2399,12 @@ async function desactiverPush(){
 }
 async function essaiPush(){
   direPush("Envoi…");
-  try{const r=await notifier({action:"essai"});direPush(r.envoyes?"Notification d'essai envoyée.":"Aucun appareil joint : désactivez puis réactivez.");}
-  catch(e){direPush(pushErreur(e));}
+  try{
+    const r=await etape("envoi d'essai",()=>notifier({action:"essai"}));
+    if(r.envoyes){direPush("Notification d'essai envoyée.");return;}
+    const refus=(r.erreurs||[]).map(x=>`HTTP ${x.code??"?"} (${x.service}) ${x.message}`).join(" ; ");
+    direPush(refus?`Échec (envoi) : ${refus} → désactivez puis réactivez.`:r.supprimes?`Échec : abonnement expiré (HTTP 410), ${r.supprimes} supprimé(s) → désactivez puis réactivez.`:"Échec : 0 abonnement enregistré pour ce compte → désactivez puis réactivez.");
+  }catch(e){direPush(await pushErreur(e));}
 }
 /* à chaque ouverture : l'abonnement est redéclaré (il peut changer) */
 function rafraichirPush(){if(!pushRelu&&pushDispo()&&pushActif()){pushRelu=true;abonner().catch(()=>pushRelu=false);}}
@@ -2473,11 +2527,11 @@ function connecter(){
   })().then(ok=>{if(!ok)connexion=null;return ok;},e=>{connexion=null;setSync(horsLigne(e)?"offline":"error",e.message);return false;});
 }
 
-/* écran Compte, ouvert par le bouton ⏻ */
+/* écran Compte, ouvert par le bouton Power */
 function vCompte(){
   const p=moi(),sec=sectionCompte();
   if(!S.players[p]) return compteSession(); /* joueur tout juste relié : sa fiche arrive avec la synchro */
-  return `<section class="panel fiche compte" style="--aura:${aura(p)}"><div class="sysq-t"><h2>⏻ Mon compte</h2><button data-a="fermer">Fermer</button></div>${apercu(p)}
+  return `<section class="panel fiche compte" style="--aura:${aura(p)}"><div class="sysq-t"><h2>${POWER} Mon compte</h2><button data-a="fermer">Fermer</button></div>${apercu(p)}
   ${session?`<button class="danger" data-a="logout">Se déconnecter</button>`:""}</section>
   <div class="seg cptseg" role="group" aria-label="Sections du compte">${[["identite","Identité"],["apparence","Apparence"],["reglages","Réglages"],["session","Session"]].map(([k,n])=>`<button data-a="cptsec" data-k="${k}" aria-pressed="${sec===k}">${n}</button>`).join("")}</div>
   ${sec==="identite"?compteIdentite(p):sec==="apparence"?compteApparence(p):sec==="reglages"?niveauPanel(p)+vAlertes():compteSession()}`;
@@ -2552,7 +2606,7 @@ async function deconnecter(){
   if(session){toast("Déconnexion impossible sans réseau");return;}
   who=null; setSync("off"); render(); ouvrirNotif();
 }
-/* ⏻ : unique entrée vers le compte ; un second appui revient à l'onglet précédent */
+/* bouton Power : unique entrée vers le compte ; un second appui revient à l'onglet précédent */
 $("out").onclick=()=>{
   if(route()==="compte") location.hash=retour;
   else{retour=route();cptSec="";pseudoBr=null;cadre=null;location.hash="compte";}
